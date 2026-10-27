@@ -96,6 +96,10 @@ html[data-theme="light"] .header-link:hover {
   margin: 2px 0 10px;
 }
 
+.offseason-rules { display: block; margin-bottom: 40px; }
+.offseason-facts { display: flex; flex-wrap: wrap; gap: 12px 32px; margin: 22px 0; color: var(--text-muted); font-size: 13px; }
+.offseason-facts strong { display: block; color: var(--gold); font-size: 20px; }
+
 /* ── NAV CARDS ── */
 .nav-section {
   max-width: 1100px;
@@ -532,57 +536,14 @@ html[data-theme="light"] .header-link:hover {
 </div>
 
 <main class="nav-section" id="main-content">
-  <div class="section-label">The Standings</div>
-  <div class="leaderboard">
-    <div class="leaderboard-head">
-      <a class="leaderboard-title" href="standings.html">Current Standings</a>
-    </div>
-    <div id="standingsFreshness" class="freshness freshness--unknown" role="status" aria-label="Standings data freshness">
-      <span class="freshness__status">Freshness unknown</span>
-      <span class="freshness__details">Update time unavailable</span>
-    </div>
-    <div class="lb-list" id="leaderboardList">
-      <div class="lb-row">
-        <div class="lb-rank">#1</div>
-        <div class="lb-team">Humongous Melonheads</div>
-        <div class="lb-pts">109.0</div>
-        <div class="lb-change">0.0</div>
-      </div>
-      <div class="lb-row">
-        <div class="lb-rank">#2</div>
-        <div class="lb-team">Rollie Fingers</div>
-        <div class="lb-pts">100.0</div>
-        <div class="lb-change">0.0</div>
-      </div>
-      <div class="lb-row">
-        <div class="lb-rank">#3</div>
-        <div class="lb-team">Seam heads</div>
-        <div class="lb-pts">97.5</div>
-        <div class="lb-change">0.0</div>
-      </div>
-      <div class="lb-row">
-        <div class="lb-rank">#4</div>
-        <div class="lb-team">philbell</div>
-        <div class="lb-pts">91.0</div>
-        <div class="lb-change">0.0</div>
-      </div>
-      <div class="lb-row">
-        <div class="lb-rank">#5</div>
-        <div class="lb-team">Vin Mazzaro fan club</div>
-        <div class="lb-pts">74.5</div>
-        <div class="lb-change">0.0</div>
-      </div>
-      <div class="lb-row">
-        <div class="lb-rank">#6</div>
-        <div class="lb-team">Pat</div>
-        <div class="lb-pts">68.0</div>
-        <div class="lb-change">0.0</div>
-      </div>
-    </div>
-  </div>
-  <div class="standings-link-wrap">
-    <a class="leaderboard-link" href="standings.html">View full standings →</a>
-  </div>
+  <div class="section-label">The 2027 Offseason</div>
+  <a href="rules.html" class="card offseason-rules" id="offseasonRules">
+    <div class="card-eyebrow">The League Rulebook</div>
+    <div class="card-title">Getting Ready for 2027</div>
+    <div class="card-deck">Your guide to dues, renewal, offseason moves, and the MLB work stoppage contingency.</div>
+    <div class="offseason-facts"><span><strong>$30</strong> annual buy-in</span><span><strong>Jan 31</strong> renewal deadline</span><span><strong>Renew first</strong> to make offseason moves</span></div>
+    <div class="card-arrow">Read the league rules →</div>
+  </a>
 
   <div class="section-label">The 2026 Season</div>
   <a href="season_2026.html" class="card" style="display:block;margin-bottom:32px"><div class="card-eyebrow">The Season in Review</div><div class="card-title">How the Backyard Was Won</div><div class="card-deck">The standings in motion, the champion, and a moment for every team.</div><div class="card-arrow">Relive the season →</div></a>
@@ -781,26 +742,6 @@ function formatHomeDate(value) {
   });
 }
 
-function renderSnapshot(teams) {
-  const lb = document.getElementById('leaderboardList');
-  if (!lb) return;
-  if (!teams.length) {
-    lb.innerHTML = '<div class="state-msg">Snapshot unavailable.</div>';
-    return;
-  }
-  lb.innerHTML = teams.map(t => {
-    const change = Number(t.pts_change || 0);
-    const changeCls = change > 0 ? 'up' : change < 0 ? 'down' : '';
-    const changeTxt = change > 0 ? `+${change.toFixed(1)}` : change.toFixed(1);
-    return `<div class="lb-row">
-      <div class="lb-rank">#${t.rank}</div>
-      <div class="lb-team">${esc(t.team)}</div>
-      <div class="lb-pts">${Number(t.total_pts).toFixed(1)}</div>
-      <div class="lb-change ${changeCls}">${changeTxt}</div>
-    </div>`;
-  }).join('');
-}
-
 function renderTransactions(txs) {
   const el = document.getElementById('transactionsPreview');
   if (!el) return;
@@ -982,19 +923,11 @@ function loadHomePreview() {
     if (!r.ok) throw new Error('HTTP ' + r.status);
     return r.json();
   }).then(data => {
-    renderSnapshot(data.leaderboard || []);
     renderTransactions(data.transactions || []);
     if (window.SiteFreshness) {
       window.SiteFreshness.render('#transactionsFreshness', {
         timestamp: (data.source_dates || {}).transactions,
         currentHours: 6, delayedHours: 24, source: 'Fantrax transactions',
-      });
-      window.SiteFreshness.render('#standingsFreshness', {
-        generatedAt: data.generated_at,
-        generated: data.generated,
-        currentHours: 6,
-        delayedHours: 24,
-        source: 'Fantrax standings snapshot',
       });
     }
     TEAMS = (data.oracle_teams || []).map(team => ({

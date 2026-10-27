@@ -103,6 +103,8 @@ def render_leaderboard_rows(leaderboard: list[dict]) -> str:
 def update_index_fallback(preview: dict, site_root: Path = ROOT) -> None:
     index = site_root / "index.html"
     html = index.read_text(encoding="utf-8")
+    if 'id="offseasonRules"' in html:
+        return
     pattern = re.compile(
         r'(?P<start>    <div class="lb-list" id="leaderboardList">\n)'
         r".*?"

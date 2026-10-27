@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚾</text></svg>">
 <link rel="apple-touch-icon" href="https://baseball.stephenmandella.com/preview.png">
-<title>League Rules — Backyard Dynasty Baseball 2026</title>
+<title>League Rules — Backyard Dynasty Baseball</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<meta name="description" content="Structured league rules for Backyard Dynasty Baseball 2026 with a hyperlinked table of contents and machine-readable settings.">
+<meta name="description" content="2027 dues, renewal deadlines, offseason transactions, and league rules for Backyard Dynasty Baseball.">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
-<meta property="og:title" content="League Rules — Backyard Dynasty Baseball 2026">
+<meta property="og:title" content="League Rules — Backyard Dynasty Baseball">
 <meta property="og:description" content="Structured league rules with hyperlinked sections and clean formatting.">
 <meta property="og:url" content="https://baseball.stephenmandella.com/rules.html">
 <meta property="og:image" content="https://baseball.stephenmandella.com/preview_hub.png">
@@ -148,6 +148,9 @@ body {
 }
 
 .summary-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
   background: var(--panel);
   border: 1px solid var(--border);
   border-radius: 8px;
@@ -165,7 +168,7 @@ body {
 
 .summary-card .value {
   font-family: var(--font-display);
-  font-size: 30px;
+  font-size: 28px;
   line-height: 0.95;
   letter-spacing: 0.04em;
   color: var(--gold);
@@ -191,6 +194,11 @@ body {
 }
 .section-card,
 .block-title { scroll-margin-top: 24px; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.rules-intro { margin-bottom: 20px; }
+.rules-intro h2 { font-family: var(--font-display); font-size: 30px; line-height: 1.15; margin-bottom: 8px; }
+.rules-intro p { color: var(--text-mid); font-size: 14px; line-height: 1.7; }
+.reference-intro { padding-top: 24px; margin-top: 16px; border-top: 1px solid var(--border); }
 
 .section-head {
   padding: 18px 20px 16px;
@@ -336,10 +344,7 @@ body {
   margin-bottom: 12px;
 }
 
-.block-title a {
-  color: inherit;
-  text-decoration: none;
-}
+.rule-list li + li { margin-top: 10px; }
 
 .rule-list {
   list-style: decimal;
@@ -448,10 +453,10 @@ body {
 <body>
 
 <div class="site-header">
-  <div class="eyebrow">Backyard Dynasty Baseball &nbsp;&#183;&nbsp; 2026 Season</div>
+  <div class="eyebrow">Backyard Dynasty Baseball &nbsp;&#183;&nbsp; 2027 Offseason</div>
   <h1>League<br><span>Rules</span></h1>
   <div class="divider"></div>
-  <p>League Rules and guidelines, from fantrax and our agreed upon standards.</p>
+  <p>The rules of the backyard. Find a deadline, check a policy, or look up a league setting.</p>
 </div>
 
 <div class="page">
@@ -465,31 +470,19 @@ body {
     </aside>
 
     <main>
-      <div class="content-head">
-        <div class="summary-card">
-          <div class="label">League</div>
-          <div class="value" id="leagueName">-</div>
-          <div class="meta" id="leagueMeta">-</div>
-        </div>
-        <div class="summary-card">
-          <div class="label">Version</div>
-          <div class="value" id="versionLabel">-</div>
-          <div class="meta" id="effectiveDate">-</div>
-        </div>
-        <div class="summary-card">
-          <div class="label">Format</div>
-          <div class="value" id="leagueFormat">-</div>
-          <div class="meta" id="leagueLimits">-</div>
-        </div>
+      <div class="content-head" aria-label="2027 at a glance">
+        <div class="summary-card"><div class="label">2027 buy-in</div><div class="value">$30</div><div class="meta">Per franchise · unchanged</div></div>
+        <div class="summary-card"><div class="label">Renewal deadline</div><div class="value">Jan 31</div><div class="meta">2027 · forfeiture on February 28</div></div>
+        <div class="summary-card"><div class="label">Offseason access</div><div class="value">Renew first</div><div class="meta">Make moves as soon as you pay</div></div>
       </div>
-
+      <div class="rules-intro"><h2>2027 League Rules</h2><p>adopted 27 oct 2027</p></div>
       <div class="sections" id="sections"></div>
     </main>
   </div>
 </div>
 
 <div class="footer" id="footerEl">
-  League rules loaded from the normalized Fantrax export and versioned for future diffs.
+  Backyard Dynasty Baseball · League rulebook
 </div>
 
 <script>
@@ -501,20 +494,6 @@ function esc(value) {
     .replace(/"/g, '&quot;');
 }
 
-function renderSummary(data) {
-  const rules = data.programmatic_rules || {};
-  document.getElementById('leagueName').textContent = rules.league_name || 'Backyard Dynasty Baseball';
-  document.getElementById('leagueMeta').textContent =
-    (rules.league_id ? 'League ID: ' + rules.league_id + ' · ' : '') +
-    (rules.max_teams ? rules.max_teams + ' teams' : 'Dynasty league');
-  document.getElementById('versionLabel').textContent = data.version_label || 'Current';
-  document.getElementById('effectiveDate').textContent =
-    data.effective_date ? 'Effective ' + data.effective_date : 'Current version';
-  document.getElementById('leagueFormat').textContent = rules.scoring_system || 'Rotisserie';
-  document.getElementById('leagueLimits').textContent =
-    '35-man roster · 10 minors · 10 IL';
-}
-
 function renderToc(sections) {
   const toc = document.getElementById('tocList');
   toc.innerHTML = sections.map(section => {
@@ -524,7 +503,7 @@ function renderToc(sections) {
       .join('');
     return `
       <li>
-        <a class="toc-link" href="#${esc(section.anchor)}">${esc(section.number)}. ${esc(section.title)}</a>
+        <a class="toc-link" href="#${esc(section.anchor)}">${esc(section.title)}</a>
         ${sublinks ? `<ul class="toc-sublist">${sublinks}</ul>` : ''}
       </li>`;
   }).join('');
@@ -544,7 +523,7 @@ function rowHtml(item) {
 
 function blockHtml(block) {
   const title = block.title
-    ? `<h3 class="block-title" id="${esc(block.anchor || '')}"><a href="#${esc(block.anchor || '')}">${esc(block.title)}</a></h3>`
+    ? `<h3 class="block-title" id="${esc(block.anchor || '')}">${esc(block.title)}</h3>`
     : '';
 
   if (block.type === 'table') {
@@ -587,7 +566,7 @@ function blockHtml(block) {
 
 function renderSections(sections) {
   const container = document.getElementById('sections');
-    const sourceLabel = source => source === 'constitution' ? 'League Constitution' : 'fantrax';
+  const sourceLabel = source => source === 'constitution' ? '2027 · League rules' : '2026 · Fantrax settings';
   const summaryHtml = section => section.summary
     ? `<p class="section-summary">${esc(section.summary)}</p>`
     : '';
@@ -599,7 +578,14 @@ function renderSections(sections) {
         </div>
       `).join('')}</div>`
     : '';
-  container.innerHTML = sections.map(section => `
+  let referenceShown = false;
+  container.innerHTML = sections.map(section => {
+    let reference = '';
+    if (section.source === 'fantrax' && !referenceShown) {
+      referenceShown = true;
+      reference = '<div class="rules-intro reference-intro" id="fantrax-reference"><h2>League Settings Reference</h2><p>These are the recorded 2026 Fantrax settings. Dates, draft order, and season-specific values refer to 2026. The 2027 rules above govern renewal and offseason access; 2027 competition settings will be updated separately.</p></div>';
+    }
+    return `${reference}
     <section class="section-card" id="${esc(section.anchor)}">
       <div class="section-head">
         <div class="section-kicker">
@@ -614,7 +600,7 @@ function renderSections(sections) {
         ${(section.blocks || []).map(blockHtml).join('')}
       </div>
     </section>
-  `).join('');
+  `; }).join('');
 }
 
 fetch('data/rules.json')
@@ -623,11 +609,19 @@ fetch('data/rules.json')
     document.getElementById('loadingMsg').style.display = 'none';
     document.getElementById('mainContent').style.display = 'grid';
     document.getElementById('footerEl').textContent =
-      'Last updated: ' + (data.effective_date || data.version_label || 'current') +
-      ' · ' + data.sections.length + ' sections.';
-    renderSummary(data);
-    renderToc(data.sections || []);
-    renderSections(data.sections || []);
+      '2027 League Rules · adopted 27 oct 2027';
+    const allSections = data.sections || [];
+    const sections = [
+      ...allSections.filter(section => section.source === 'constitution'),
+      ...allSections.filter(section => section.source !== 'constitution'),
+    ];
+    renderToc(sections);
+    renderSections(sections);
+    // Fragment targets are created after the rules load.
+    if (location.hash) {
+      const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (target) target.scrollIntoView();
+    }
   })
   .catch(err => {
     document.getElementById('loadingMsg').textContent = 'Could not load rules. (' + err.message + ')';

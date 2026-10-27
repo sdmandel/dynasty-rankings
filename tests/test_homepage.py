@@ -10,7 +10,7 @@ PAGE = (ROOT / "index.html").read_text(encoding="utf-8")
 
 def test_homepage_prioritizes_repeat_visit_tasks() -> None:
     headings = [
-        "The Standings",
+        "The 2027 Offseason",
         "Latest Around the League",
         "Strategic Tools",
         "League Reference",
@@ -19,14 +19,15 @@ def test_homepage_prioritizes_repeat_visit_tasks() -> None:
     assert positions == sorted(positions)
 
 
-def test_homepage_standings_freshness_is_truthful_and_data_driven() -> None:
-    assert ">Live Standings<" not in PAGE
-    assert '<script src="assets/freshness.js"></script>' in PAGE
-    assert 'id="standingsFreshness"' in PAGE
-    assert "SiteFreshness.render('#standingsFreshness'" in PAGE
-    assert "generatedAt: data.generated_at" in PAGE
-    assert "source: 'Fantrax standings snapshot'" in PAGE
-    assert "Freshness unknown" in PAGE
+def test_homepage_offseason_rules_replace_standings() -> None:
+    assert 'id="offseasonRules"' in PAGE
+    assert 'href="rules.html" class="card offseason-rules"' in PAGE
+    assert '<strong>$30</strong>' in PAGE
+    assert '<strong>Jan 31</strong>' in PAGE
+    assert '<strong>Renew first</strong>' in PAGE
+    assert 'id="leaderboardList"' not in PAGE
+    assert 'id="standingsFreshness"' not in PAGE
+    assert "SiteFreshness.render('#transactionsFreshness'" in PAGE
 
 
 def test_homepage_cards_are_links_with_visible_keyboard_focus() -> None:
@@ -50,24 +51,18 @@ def test_homepage_cards_are_links_with_visible_keyboard_focus() -> None:
     assert "outline: 3px solid var(--gold)" in PAGE
 
 
-def test_homepage_keeps_generator_fallback_anchor() -> None:
-    assert PAGE.count('<div class="lb-list" id="leaderboardList">') == 1
-    assert PAGE.index('<div class="lb-list" id="leaderboardList">') < PAGE.index(
-        '<div class="standings-link-wrap">'
-    )
-
-
-def test_homepage_generator_can_refresh_reordered_fallback(tmp_path: Path) -> None:
+def test_homepage_generator_preserves_offseason_rules(tmp_path: Path) -> None:
     (tmp_path / "index.html").write_text(PAGE, encoding="utf-8")
-    preview = {
-        "leaderboard": [
-            {"rank": 1, "team": "Test Team", "total_pts": 99, "pts_change": 1.5}
-        ]
-    }
+    update_index_fallback({"leaderboard": []}, site_root=tmp_path)
+    assert (tmp_path / "index.html").read_text(encoding="utf-8") == PAGE
 
+
+def test_homepage_generator_still_refreshes_inseason_fallback(tmp_path: Path) -> None:
+    page = '<div>Before</div>\n    <div class="lb-list" id="leaderboardList">\n    </div>\n  </div>\n<div>After</div>'
+    (tmp_path / "index.html").write_text(page, encoding="utf-8")
+    preview = {"leaderboard": [{"rank": 1, "team": "Test Team", "total_pts": 99, "pts_change": 1.5}]}
     update_index_fallback(preview, site_root=tmp_path)
-
     updated = (tmp_path / "index.html").read_text(encoding="utf-8")
     assert '<div class="lb-team">Test Team</div>' in updated
     assert '<div class="lb-change up">+1.5</div>' in updated
-    assert '<div class="section-label">Latest Around the League</div>' in updated
+    assert '<div>After</div>' in updated

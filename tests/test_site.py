@@ -787,13 +787,8 @@ def test_home_preview_schema_and_freshness() -> None:
     assert data["leaderboard"] == expected_leaderboard
     assert data["transactions"] == expected_transactions
     html = _read(ROOT / "index.html")
-    for team in expected_leaderboard:
-        change = float(team["pts_change"] or 0)
-        change_txt = f"+{change:.1f}" if change > 0 else f"{change:.1f}"
-        assert f'<div class="lb-rank">#{team["rank"]}</div>' in html
-        assert f'<div class="lb-team">{team["team"]}</div>' in html
-        assert f'<div class="lb-pts">{float(team["total_pts"]):.1f}</div>' in html
-        assert f">{change_txt}</div>" in html
+    assert 'id="offseasonRules"' in html
+    assert 'id="leaderboardList"' not in html
     for team in data["oracle_teams"]:
         for key in ("team", "oracle_rank", "total_value", "mlb_value", "farm_value", "avg_age", "scatter_move"):
             assert key in team, f"home preview oracle team missing {key}"
