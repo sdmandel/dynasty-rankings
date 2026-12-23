@@ -38,7 +38,6 @@
     [/\b(how long|priority|process\w*|how many days)\b.*waivers?|waivers? (priority|order|period)/, "7-waiver-wire"],
     [/\b(lockout|strike|stoppage)\b.*(trade|move|transaction)|(trade|move|transaction).*\b(lockout|strike|stoppage)\b/, "2027-stoppage-transactions"],
     [/\bpicks?\b/, "2027-transactions"],
-    [/\b(trade deadline)\b/, "keyDatesHeading"],
     [/\b(fypd|draft date|draft day|when .*draft|first year player draft)\b/, "2027-fypd"],
     [/\b(lockout|strike|stoppage|shortened|canceled)\b/, "2027-contingency"],
     [/\b(trades?|trading|waivers?|adds?|drops?|transactions?|picks?|offseason)\b/, "2027-transactions"],
@@ -52,10 +51,6 @@
   async function rule(out, anchor) {
     if (anchor === "tradeBlock") {
       line(out, "Open Dynasty Rankings and select Trade block", "dynasty_rankings.html#tradeBlock");
-      return;
-    }
-    if (anchor === "keyDatesHeading") {
-      line(out, "2027 fantasy trade deadline · TBD", "#keyDatesHeading");
       return;
     }
     const { sections } = await load("rules");
@@ -112,6 +107,25 @@
     }
   }
 
+  function calendarAnswer(out, q) {
+    // Keep schedule answers in sync with the calendar, including unconfirmed dates.
+    const event = [
+      [/\btrade deadline\b/, "fantasy trade deadline"],
+      [/\bopening day\b/, "opening day"],
+      [/\bopening night\b/, "opening night"],
+      [/\bspring (training|games)\b/, "spring games"],
+      [/\b(home run derby|all star game)\b/, q.includes("derby") ? "home run derby" : "all star game"],
+    ].find(([pattern]) => pattern.test(q));
+    if (!event) return false;
+    const item = [...document.querySelectorAll("#fullCalendar .calendar-event")]
+      .find(node => normalize(node.textContent).startsWith(event[1]));
+    if (!item) return false;
+    const date = item.previousElementSibling.textContent;
+    line(out, "2027 " + item.firstChild.textContent + " · " + date, "#fullCalendar");
+    if (item.querySelector("small")) line(out, item.querySelector("small").textContent);
+    return true;
+  }
+
   async function ask() {
     const id = ++revision;
     const q = normalize(input.value);
@@ -120,18 +134,35 @@
     const out = document.createDocumentFragment();
     const topic = topics.find(([pattern]) => pattern.test(q));
     try {
-      if (topic && (topic[1] === "7-waiver-wire" || !q.includes("waiver wire")) && !q.startsWith("who owns ")) await rule(out, topic[1]);
-      else await players(out, q);
+      if (!calendarAnswer(out, q)) {
+        if (topic && (topic[1] === "7-waiver-wire" || !q.includes("waiver wire")) && !q.startsWith("who owns ")) await rule(out, topic[1]);
+        else await players(out, q);
+      }
       if (id === revision) answer.replaceChildren(out);
     } catch {
       if (id === revision) answer.textContent = "Couldn’t load league records. Try again or use the links below.";
     }
   }
 
-  input.addEventListener("input", () => { revision++; answer.replaceChildren(); });
+  form.addEventListener("keydown", event => {
+    if (event.key !== "Escape") return;
+    event.preventDefault();
+    revision++;
+    answer.replaceChildren();
+    input.value = "";
+    input.focus();
+    form.classList.add("dismissed");
+  });
+  input.addEventListener("focus", () => form.classList.remove("dismissed"));
+  input.addEventListener("input", () => {
+    form.classList.remove("dismissed");
+    revision++;
+    answer.replaceChildren();
+  });
   form.addEventListener("submit", event => { event.preventDefault(); ask(); });
   form.querySelectorAll(".examples button").forEach(button => button.addEventListener("click", () => {
     input.value = button.textContent;
+    input.focus();
     ask();
   }));
   form.hidden = false;

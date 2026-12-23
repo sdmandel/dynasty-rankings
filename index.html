@@ -3,22 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚾</text></svg>">
+<link rel="icon" href="assets/diamond.svg">
 <link rel="apple-touch-icon" href="https://baseball.stephenmandella.com/preview.png">
-<title>Backyard Dynasty Baseball — 2027 Offseason</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<title>Backyard Dynasty Baseball — League home</title>
 <meta name="description" content="Standings, rosters, rankings, and rules for Backyard Dynasty Baseball.">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
-<meta property="og:title" content="The Hub — Backyard Dynasty Baseball 2027 Offseason">
+<meta property="og:title" content="Backyard Dynasty Baseball">
 <meta property="og:description" content="Standings, rosters, rankings, and rules for Backyard Dynasty Baseball.">
 <meta property="og:url" content="https://baseball.stephenmandella.com">
 <meta property="og:image" content="https://baseball.stephenmandella.com/preview_hub.png">
 <meta name="twitter:image" content="https://baseball.stephenmandella.com/preview_hub.png">
 <meta property="og:site_name" content="Backyard Dynasty Baseball">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="The Hub — Backyard Dynasty Baseball 2027 Offseason">
+<meta name="twitter:title" content="Backyard Dynasty Baseball">
 <meta name="twitter:description" content="Standings, rosters, rankings, and rules for Backyard Dynasty Baseball.">
 <link rel="alternate" type="application/json" href="https://baseball.stephenmandella.com/data/site_manifest.json" title="Site Data Index JSON">
 <meta name="agent-data" content="https://baseball.stephenmandella.com/data/site_manifest.json">
@@ -29,511 +27,119 @@
 <link rel="stylesheet" href="assets/nav.css">
 <script defer src="assets/ask-backyard.js"></script>
 <style>
-#backyard { margin-bottom: 30px; }
-#backyard label { display:block; font-size:20px; font-weight:700; margin-bottom:10px; }
-#backyard .query { display:flex; gap:8px; }
-#backyard input, #backyard button { font:inherit; border-radius:6px; padding:11px; }
-#backyard input { min-width:0; flex:1; background:var(--bg2); border:1px solid var(--text-muted); color:var(--text); font-size:16px; }
-#backyard button { cursor:pointer; border:0; background:var(--text); color:var(--bg); font-weight:600; }
-#backyard .examples { display:flex; flex-wrap:wrap; gap:0 16px; }
-#backyard .examples button { padding:10px 0; background:none; color:var(--text-mid); font-size:13px; text-decoration:underline; text-underline-offset:3px; }
-#backyard :focus-visible { outline:2px solid var(--gold); outline-offset:2px; }
-#answer { font-size:15px; line-height:1.55; overflow-wrap:anywhere; }
-#answer a { display:block; color:var(--text); padding:9px 0; border-bottom:1px solid var(--border); }
-#answer p { color:var(--text-mid); margin:8px 0; }
-
-.header-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 28px;
-  margin-bottom: 40px;
+.hub-page { font-variant-numeric: tabular-nums; }
+.hub-page main, .hub-page .site-footer {
+  max-width: 1120px; padding-inline: clamp(16px, 4vw, 40px);
+  margin-inline: auto; overflow-wrap: anywhere;
 }
-.header-link {
-  padding: 4px 0;
-  color: var(--text-mid);
-  text-decoration: none;
-  font-size: 14px;
+.hub-page main { padding-block: 26px 40px; }
+.hub-page .site-footer { font-style: normal; color: var(--text-mid); font-size: 13px; }
+.hub-page main a, .hub-page summary { color: var(--gold); text-underline-offset: 3px; }
+.hub-page main a:hover, .hub-page summary:hover { text-decoration: underline; }
+.hub-page main :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.hub-page h1 { font-size: clamp(23px, 3vw, 32px); letter-spacing: -.025em; line-height: 1.2; }
+.hub-page h2 { font-size: 19px; line-height: 1.25; padding-bottom: 10px; border-bottom: 2px solid var(--text); }
+.hub-page h3 { font-size: 15px; margin-top: 14px; }
+.home-heading, .league-links, #offseasonRules, .home-section-title {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 5px 20px;
 }
-.header-link:hover { color: var(--gold); text-decoration: underline; }
-.card:focus-visible,
-.tool-tile:focus-visible,
-.leaderboard-title:focus-visible,
-.leaderboard-link:focus-visible,
-.header-link:focus-visible {
-  outline: 3px solid var(--gold);
-  outline-offset: 3px;
+.home-heading p { color: var(--text-mid); font-size: 14px; }
+#offseasonRules, #seasonBoard { margin-top: 18px; padding: 14px 18px; background: var(--bg2); border-left: 4px solid var(--gold); }
+#offseasonRules h2 { border: 0; padding: 0; font-size: 21px; }
+#offseasonRules p { color: var(--text-mid); margin-top: 2px; }
+#offseasonRules a, .home-section-title a { font-size: 14px; font-weight: 600; }
+.league-links { justify-content: start; gap: 0 clamp(18px, 3vw, 38px); border-bottom: 1px solid var(--border); }
+.league-links a, .hub-page summary { padding-block: 11px; text-decoration: none; font-weight: 600; cursor: pointer; }
+.league-links a { font-size: 15px; }
+#backyard { margin: 18px 0 0; }
+#backyard:not([hidden]) { display: grid; grid-template-columns: auto minmax(0,1fr); align-items: center; gap: 0 20px; }
+#backyard label { font-size: 16px; font-weight: 650; }
+#backyard .query { display: flex; gap: 8px; }
+#backyard input, #backyard button { font: inherit; border-radius: 4px; padding: 8px 12px; }
+#backyard input { min-width: 0; flex: 1; background: var(--bg); border: 1px solid var(--text-mid); color: var(--text); font-size: 16px; }
+#backyard input::placeholder { color: var(--text-mid); opacity: 1; }
+#backyard button { cursor: pointer; border: 0; background: var(--gold); color: var(--bg); font-weight: 600; min-height: 44px; }
+#backyard .query button { padding-inline: 22px; }
+#backyard .examples, #answer { grid-column: 2; }
+#backyard .examples { display: none; flex-wrap: wrap; gap: 0 18px; }
+#backyard:not(.dismissed):focus-within:has(input:placeholder-shown) .examples { display: flex; }
+#backyard .examples button { background: none; color: var(--gold); padding: 6px 0; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+#answer a { display: block; padding-block: 9px; border-bottom: 1px solid var(--border); }
+#answer p { color: var(--text-mid); margin-top: 10px; }
+.home-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px 48px; margin-top: 28px; align-items: start; }
+.home-grid > * { min-width: 0; }
+.home-grid details[open] { margin-bottom: 14px; }
+.calendar-list { list-style: none; padding: 0; }
+.calendar-list li, .tx-row, .board-row {
+  display: grid; grid-template-columns: 63px 1fr; align-items: baseline; gap: 12px;
+  padding: 10px 0; border-bottom: 1px solid var(--border);
 }
-.leaderboard .freshness {
-  margin: 2px 0 10px;
+.calendar-date { font-weight: 650; }
+.calendar-event small, .calendar-note, .calendar-sources, .tx-team { display: block; font-size: 14px; color: var(--text-mid); }
+.calendar-sources { margin-top: 12px; }
+#keyDatesHeading { scroll-margin-top: 84px; }
+.home-grid .home-link, .hub-page main .card.featured {
+  display: block; padding: 10px 0; text-decoration: none; background: none;
+  border: 0; border-bottom: 1px solid var(--border); border-radius: 0;
 }
-
-.offseason-rules { display: block; margin-bottom: 40px; }
-.offseason-facts { display: flex; flex-wrap: wrap; gap: 12px 32px; margin: 16px 0 0; color: var(--text-muted); font-size: 13px; }
-.offseason-facts strong { display: block; color: var(--gold); font-size: 20px; }
-
-.key-dates { margin-bottom: 40px; }
-.key-dates h2 { margin: 0 0 8px; font-size: 20px; color: var(--text); }
-.calendar-note, .calendar-sources { color: var(--text-muted); font-size: 12px; line-height: 1.6; }
-.calendar-note { margin: 0 0 16px; }
-.calendar-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
-.calendar-column h3 { margin: 0 0 8px; color: var(--gold); font-size: 13px; }
-.calendar-list { list-style: none; margin: 0; padding: 0; }
-.calendar-list li { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); }
-.calendar-date { color: var(--gold); font-size: 13px; font-weight: 700; }
-.calendar-event { color: var(--text-mid); font-size: 13px; line-height: 1.5; }
-.calendar-event small { display: block; color: var(--text-muted); font-size: 12px; }
-.calendar-sources { margin: 14px 0 0; }
-.calendar-sources a { color: var(--text-mid); text-underline-offset: 3px; }
-.calendar-sources a:hover { color: var(--gold); }
-.calendar-sources a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
-
-/* ── NAV CARDS ── */
-.nav-section {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 28px 40px 0;
+.home-link strong, .hub-page main .card.featured .card-title {
+  display: block; color: var(--gold); font: 650 16px/1.45 var(--font-text); letter-spacing: 0; margin: 0;
 }
-.section-label {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--text-dead);
-  margin-bottom: 16px;
+.home-link span, .hub-page main .card.featured .card-meta { display: block; color: var(--text-mid); font-size: 14px; }
+.home-grid a:hover strong, .hub-page main .card.featured:hover .card-title { text-decoration: underline; }
+.tx-row { grid-template-columns: 50px minmax(0, 1fr) minmax(0, 1fr); gap: 10px; font-size: 14px; }
+.tx-type { font-weight: 650; }
+.tx-team { text-align: right; }
+.board-row { grid-template-columns: 38px 1fr auto; }
+.hub-page #transactionsFreshness, .hub-page #boardDate { margin-top: 10px; font-size: 13px; color: var(--text-mid); }
+.hub-page #transactionsFreshness span { color: inherit; font: inherit; text-transform: none; letter-spacing: 0; background: none; border: 0; padding: 0; }
+.hub-page .freshness__status:not(:last-child)::after { content: " · "; }
+@media (max-width: 740px) {
+  .hub-page main { padding-top: 18px; }
+  .home-grid { grid-template-columns: 1fr; gap: 22px; margin-top: 22px; }
+  #backyard:not([hidden]) { display: block; }
+  #backyard label { display: block; margin-bottom: 6px; }
+  #backyard .query button { padding-inline: 14px; }
+  #offseasonRules, #seasonBoard { padding: 12px; margin-top: 12px; }
+  #offseasonRules h2 { font-size: 19px; }
+  .league-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 8px; }
+  .league-links a { font-size: 14px; text-align: center; }
+  .tx-row { grid-template-columns: 50px 1fr; gap: 0 10px; }
+  .tx-team { grid-column: 2; text-align: left; }
 }
-.section-label a {
-  color: inherit;
-  text-decoration: none;
-  transition: color 0.15s;
-}
-.section-label a:hover { color: var(--text-muted); }
-.leaderboard {
-  background: var(--bg2);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 14px 16px 10px;
-  margin-bottom: 12px;
-}
-.leaderboard-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 8px;
-}
-.leaderboard-title {
-  font-family: var(--font-display);
-  font-size: 24px;
-  letter-spacing: .04em;
-  line-height: 1;
-  color: var(--gold);
-  text-decoration: none;
-}
-.leaderboard-title:hover { color: var(--gold-700); }
-.leaderboard-link {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: var(--text-dead);
-  text-decoration: none;
-}
-.leaderboard-link:hover { color: var(--text-muted); }
-.standings-link-wrap {
-  margin-bottom: 48px;
-}
-.lb-list { display: flex; flex-direction: column; }
-.lb-row {
-  display: grid;
-  grid-template-columns: 30px minmax(0, 1fr) 62px 56px;
-  gap: 8px;
-  align-items: center;
-  padding: 7px 0;
-  border-bottom: 1px solid var(--border);
-}
-.lb-row:last-child { border-bottom: 0; }
-.lb-rank {
-  font-family: var(--font-display);
-  font-size: 16px;
-  color: var(--gold);
-  text-align: right;
-}
-.lb-team {
-  font-size: 13px;
-  color: var(--text-mid);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.lb-pts {
-  font-family: var(--font-display);
-  font-size: 15px;
-  color: var(--text);
-  text-align: right;
-}
-.lb-change {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  text-align: right;
-  color: var(--text-muted);
-}
-.lb-change.up { color: var(--success); }
-.lb-change.down { color: var(--red); }
-.state-msg {
-  padding: 20px 0;
-  color: var(--text-muted);
-  font-size: 14px;
-}
-.card-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 12px;
-  margin-bottom: 48px;
-}
-.card-grid.analysis-grid {
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-}
-.card-grid.combined-grid {
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-}
-.card-grid.team-tools-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-.card {
-  display: block;
-  text-decoration: none;
-  background: var(--bg2);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 20px 22px;
-  transition: border-color 0.15s, background 0.15s;
-  cursor: pointer;
-}
-.card:hover {
-  border-color: var(--border2);
-  background: var(--bg-hover);
-}
-.card-eyebrow {
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--text-dead);
-  margin-bottom: 6px;
-}
-.card-title {
-  font-family: var(--font-display);
-  font-size: 22px;
-  letter-spacing: 0.04em;
-  color: var(--text);
-  line-height: 1.1;
-  margin-bottom: 8px;
-}
-.card-meta {
-  font-size: 12px;
-  color: var(--text-muted);
-}
-.card-deck {
-  font-size: 13px;
-  color: var(--text-muted);
-  line-height: 1.5;
-  margin-top: 8px;
-}
-.card.featured {
-  border-color: var(--gold-dim);
-  background: var(--bg-featured);
-}
-.card.featured .card-eyebrow { color: var(--gold); }
-.card.featured .card-title   { color: var(--gold); }
-.card.featured:hover { border-color: var(--gold); }
-.card-arrow {
-  display: inline-block;
-  margin-top: 14px;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-dead);
-}
-.card.featured .card-arrow { color: var(--gold); }
-
-/* ── TOOL TILES ── */
-.tool-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  margin-bottom: 48px;
-}
-.tool-grid.tools-grid-compact {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-.tool-grid.tools-grid-compact .tile-preview {
-  height: 190px;
-}
-.this-week-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 16px;
-  align-items: start;
-  margin-bottom: 36px;
-}
-.this-week-grid .tile-preview { height: auto; padding: 0 18px 18px; }
-.this-week-grid .tile-footer { border: 0; padding-bottom: 12px; }
-.season-link { margin-bottom: 36px; }
-.team-tools-grid { gap: 0 32px; }
-.team-tools-grid .card {
-  background: transparent;
-  border: 0;
-  border-bottom: 1px solid var(--border);
-  border-radius: 0;
-  padding: 18px 0;
-}
-.team-tools-grid .card-title { font-size: 18px; letter-spacing: 0; margin-bottom: 5px; }
-.team-tools-grid .card:hover .card-title { color: var(--gold); }
-.card.featured .card-meta { font-size: 13px; }
-.card-title { letter-spacing: 0; }
-.tool-tile {
-  display: flex;
-  flex-direction: column;
-  background: var(--bg2);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  overflow: hidden;
-  text-decoration: none;
-  transition: border-color 0.15s, background 0.15s;
-  cursor: pointer;
-}
-.tool-tile:hover { border-color: var(--border2); background: var(--bg-hover); }
-.tile-preview {
-  height: 240px;
-  padding: 16px 14px 10px;
-  overflow: hidden;
-  position: relative;
-  flex-shrink: 0;
-}
-.tile-footer {
-  padding: 14px 18px 18px;
-  border-top: 1px solid var(--border);
-  flex-shrink: 0;
-}
-.tile-eyebrow {
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--text-dead);
-  margin-bottom: 4px;
-}
-.tile-title {
-  font-family: var(--font-display);
-  font-size: 20px;
-  letter-spacing: 0.04em;
-  color: var(--text);
-  line-height: 1.15;
-  margin-bottom: 4px;
-}
-.tile-meta {
-  font-size: 11.5px;
-  color: var(--text-muted);
-  line-height: 1.5;
-}
-.tile-arrow {
-  display: inline-block;
-  margin-top: 10px;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--text-dead);
-}
-.tool-tile:hover .tile-arrow { color: var(--text-muted); }
-.preview-note {
-  position: absolute;
-  left: 14px;
-  bottom: 12px;
-  font-size: 10px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-dead);
-}
-
-/* Depth chart preview — tier distribution stacked bars */
-.dp-list { display: flex; flex-direction: column; gap: 4px; }
-.dp-row  { display: grid; grid-template-columns: 24px 1fr; gap: 5px; align-items: center; }
-.dp-rank {
-  font-family: var(--font-display);
-  font-size: 12px;
-  color: var(--text-dead);
-  text-align: right;
-  line-height: 1;
-}
-.dp-track {
-  height: 13px;
-  background: var(--bg);
-  border-radius: 2px;
-  overflow: hidden;
-  display: flex;
-  border: 1px solid var(--border);
-}
-.dp-seg { height: 100%; }
-
-/* Mini bar chart (League Analytics tile) */
-.mb-list { display: flex; flex-direction: column; gap: 4px; }
-.mb-row  { display: grid; grid-template-columns: 24px 1fr; gap: 5px; align-items: center; }
-.mb-rank {
-  font-family: var(--font-display);
-  font-size: 12px;
-  color: var(--text-dead);
-  text-align: right;
-  line-height: 1;
-}
-.mb-track {
-  height: 13px;
-  background: var(--bg);
-  border-radius: 2px;
-  overflow: hidden;
-  position: relative;
-  border: 1px solid var(--border);
-}
-.mb-fill-mlb {
-  height: 100%;
-  background: var(--success);
-  position: absolute;
-  left: 0; top: 0;
-  border-radius: 1px;
-}
-.mb-fill-farm {
-  height: 100%;
-  background: var(--prospect);
-  position: absolute;
-  top: 0;
-  border-radius: 0 1px 1px 0;
-}
-.mini-scatter {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-/* ── STANDINGS TILE PREVIEW ── */
-.st-list { display: flex; flex-direction: column; gap: 3px; }
-.st-row  { display: grid; grid-template-columns: 22px 1fr 34px; gap: 5px; align-items: center; }
-.st-rank {
-  font-family: var(--font-display);
-  font-size: 12px;
-  color: var(--text-dead);
-  text-align: right;
-  line-height: 1;
-}
-.st-track {
-  height: 12px;
-  background: var(--bg);
-  border-radius: 2px;
-  overflow: hidden;
-  border: 1px solid var(--border);
-}
-.st-fill {
-  height: 100%;
-  background: var(--gold-dim);
-  border-radius: 1px;
-}
-.st-row.rank1 .st-fill { background: var(--gold); }
-.st-pts {
-  font-family: var(--font-display);
-  font-size: 11px;
-  color: var(--text-dead);
-  text-align: right;
-  line-height: 1;
-}
-.st-row.rank1 .st-pts { color: var(--gold); }
-
-/* ── TRANSACTIONS TILE PREVIEW ── */
-.tx-list { display: flex; flex-direction: column; gap: 5px; }
-.tx-row  { display: flex; align-items: center; gap: 7px; min-width: 0; }
-.tx-badge {
-  font-size: 8.5px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 2px 5px;
-  border-radius: 2px;
-  flex-shrink: 0;
-}
-.tx-badge.add   { background: var(--success-tint-soft); color: var(--success); }
-.tx-badge.drop  { background: rgba(181,93,93,0.15);  color: var(--red); }
-.tx-badge.trade { background: rgba(93,125,181,0.18); color: var(--blue); }
-.tx-info { display: flex; flex-direction: column; min-width: 0; }
-.tx-player { font-size: 11.5px; color: var(--text-mid); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.tx-team   { font-size: 10px; color: var(--text-dead); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-/* ── PROSPECTS TILE PREVIEW ── */
-.pr-list { display: flex; flex-direction: column; gap: 3px; }
-.pr-row  { display: grid; grid-template-columns: 30px 1fr auto; gap: 5px; align-items: center; }
-.pr-rank {
-  font-family: var(--font-display);
-  font-size: 12px;
-  color: var(--text-dead);
-  text-align: right;
-  line-height: 1;
-}
-.pr-name  { font-size: 11.5px; color: var(--text-mid); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.pr-level { font-size: 9.5px; color: var(--text-dead); flex-shrink: 0; text-align: right; }
-
-/* ── FOOTER ── */
-.site-footer {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 24px 40px 40px;
-  font-size: 12px;
-  color: var(--text-dead);
-  font-style: italic;
-  border-top: 1px solid var(--border);
-  line-height: 1.8;
-}
-
-@media (max-width: 860px) {
-  .tool-grid { grid-template-columns: 1fr; }
-  .tile-preview { height: 200px; }
-  .tool-grid.tools-grid-compact { grid-template-columns: 1fr; }
-  .tool-grid.tools-grid-compact .tile-preview { height: 170px; }
-  .tool-grid.tools-grid-compact .tile-footer { padding: 12px 16px 16px; }
-  .this-week-grid,
-  .card-grid.team-tools-grid {
-    grid-template-columns: 1fr;
-  }
-}
-@media (max-width: 680px) {
-  .calendar-columns { grid-template-columns: 1fr; gap: 24px; }
-  .site-header, .nav-section, .site-footer {
-    padding-left: 20px; padding-right: 20px;
-  }
-  .header-links {
-    grid-template-columns: 1fr;
-  }
-  .tool-grid.tools-grid-compact { gap: 12px; }
-  .tool-grid.tools-grid-compact .tile-title { margin-bottom: 6px; }
-  .tool-grid.tools-grid-compact .tile-meta {
-    font-size: 12px;
-    line-height: 1.45;
-  }
-}
+#offseasonRules[hidden], #nextDates:has(+ details[open]) { display: none; }
 </style>
 </head>
 <body class="hub-page">
-
-<div class="site-header">
-  <div class="eyebrow">2027 Offseason</div>
-  <h1>Backyard Dynasty Baseball</h1>
-  <p>12 teams · 5×5 roto · Dynasty</p>
-</div>
-
-<main class="nav-section" id="main-content">
+<main id="main-content" data-home-preview="json">
+  <header class="home-heading">
+    <h1>Backyard Dynasty Baseball</h1>
+    <p>12 teams · 5×5 roto · Dynasty</p>
+  </header>
+  <section id="offseasonRules" aria-labelledby="renewalHeading">
+    <div>
+      <h2 id="renewalHeading">Renew by January 31, 2027</h2>
+      <p id="renewalText">Pay $30 per franchise before making offseason moves.</p>
+    </div>
+    <a href="rules.html#2027-renewal">Renewal rules</a>
+  </section>
+  <section id="seasonBoard" hidden>
+    <h2 class="home-section-title">2027 standings <a href="standings.html">All 12 teams</a></h2>
+    <div id="boardRows"></div>
+    <p id="boardDate"></p>
+  </section>
+  <nav class="league-links" aria-label="League shortcuts">
+    <a href="standings.html">Standings</a>
+    <a href="dynasty_rankings.html">Rankings</a>
+    <a href="roster_depth.html">Rosters</a>
+    <a href="team_intel.html">Teams</a>
+    <a href="transactions.html">Moves</a>
+    <a href="rules.html">Rules</a>
+  </nav>
   <form id="backyard" hidden role="search" aria-label="League assistant">
     <label for="question">Ask Backyard</label>
     <div class="query">
-      <input id="question" type="search" placeholder="Player, team or league rule" maxlength="120" required>
+      <input id="question" type="search" placeholder="Player, team or rule" autocomplete="off" maxlength="120" required>
       <button type="submit">Ask</button>
     </div>
     <div class="examples">
@@ -543,425 +149,142 @@
     </div>
     <div id="answer" role="status" aria-live="polite" aria-atomic="true"></div>
   </form>
-  <div class="section-label">The 2027 Offseason</div>
-  <a href="rules.html" class="card offseason-rules" id="offseasonRules">
-    <div class="card-title">2027 League Rules</div>
-    <div class="offseason-facts"><span><strong>$30</strong> annual buy-in</span><span><strong>Jan 31</strong> renewal deadline</span><span><strong>Renew first</strong> to make offseason moves</span></div>
-  </a>
 
-  <section class="key-dates" aria-labelledby="keyDatesHeading">
-    <h2 id="keyDatesHeading">2027 Key Dates</h2>
-    <p class="calendar-note">As of October 27, 2026. MLB dates are scheduled and may change. Tentative league dates are labeled below.</p>
-    <div class="calendar-columns">
-      <div class="calendar-column">
-        <h3>Fantasy · Backyard Dynasty</h3>
-        <ol class="calendar-list">
-          <li><time class="calendar-date" datetime="2027-01-31">Jan 31</time><div class="calendar-event">Renewal deadline<small>$30 dues; pay before making offseason moves.</small></div></li>
-          <li><time class="calendar-date" datetime="2027-02-01">Feb 1</time><div class="calendar-event">Unpaid managers are delinquent<small>Roster transactions stay locked until payment.</small></div></li>
-          <li><time class="calendar-date" datetime="2027-02-28">Feb 28</time><div class="calendar-event">Unpaid franchises are forfeited<small>End of the four-week grace period.</small></div></li>
-          <li><time class="calendar-date" datetime="2027-03-01">Mar 1</time><div class="calendar-event">Work-stoppage checkpoint<small>If a stoppage remains unresolved, the FYPD is postponed.</small></div></li>
-          <li><time class="calendar-date" datetime="2027-03">March</time><div class="calendar-event">First-year player draft · Tentative<small>Target month; exact date TBD. All owners must be confirmed and paid.</small></div></li>
-          <li><span class="calendar-date">TBD</span><div class="calendar-event">Fantasy trade deadline<small>The 2027 date has not been confirmed.</small></div></li>
-        </ol>
-      </div>
-      <div class="calendar-column">
-        <h3>MLB</h3>
-        <ol class="calendar-list">
-          <li><time class="calendar-date" datetime="2027-02-19">Feb 19</time><div class="calendar-event">Spring games begin</div></li>
-          <li><time class="calendar-date" datetime="2027-03-24">Mar 24</time><div class="calendar-event">Opening Night</div></li>
-          <li><time class="calendar-date" datetime="2027-03-25">Mar 25</time><div class="calendar-event">Opening Day</div></li>
-          <li><time class="calendar-date" datetime="2027-07-12">Jul 12</time><div class="calendar-event">Home Run Derby</div></li>
-          <li><time class="calendar-date" datetime="2027-07-13">Jul 13</time><div class="calendar-event">All-Star Game</div></li>
-          <li><time class="calendar-date" datetime="2027-09-26">Sep 26</time><div class="calendar-event">Regular-season finale</div></li>
-        </ol>
-      </div>
-    </div>
-    <p class="calendar-sources">Details: <a href="rules.html#2027-renewal">Renewal rules</a> · <a href="rules.html#2027-contingency">Draft contingency</a> · <a href="https://www.mlb.com/press-release/press-release-mlb-announces-2027-spring-training-schedule">Spring schedule</a> · <a href="https://www.mlb.com/news/mlb-2027-schedule-released">MLB schedule</a></p>
-  </section>
-
-  <div class="section-label">The 2026 Season</div>
-  <a href="season_2026.html" class="card season-link">
-    <div class="card-title">How the Backyard Was Won</div>
-    <div class="card-deck">The 2026 race, final standings, and each team’s season.</div>
-  </a>
-
-  <div class="section-label">Latest Around the League</div>
-  <div class="this-week-grid">
+  <div class="home-grid">
+    <section class="key-dates" aria-labelledby="keyDatesHeading">
+      <h2 id="keyDatesHeading">2027 calendar</h2>
+      <ol id="nextDates" class="calendar-list" aria-label="Next three dates"></ol>
+      <details id="fullCalendar">
+        <summary>Full calendar</summary>
+        <p class="calendar-note">As of October 27, 2026. MLB dates are scheduled and may change. Tentative league dates are labeled below.</p>
+        <div class="calendar-columns">
+          <div class="calendar-column">
+            <h3>Fantasy · Backyard Dynasty</h3>
+            <ol class="calendar-list">
+              <li><time class="calendar-date" datetime="2027-01-31">Jan 31</time><div class="calendar-event">Renewal deadline<small>$30 dues. Pay before making offseason moves.</small></div></li>
+              <li><time class="calendar-date" datetime="2027-02-01">Feb 1</time><div class="calendar-event">Late payment period begins<small>Roster transactions stay locked until payment.</small></div></li>
+              <li><time class="calendar-date" datetime="2027-02-28">Feb 28</time><div class="calendar-event">Unpaid franchises are forfeited<small>End of the four-week grace period.</small></div></li>
+              <li><time class="calendar-date" datetime="2027-03-01">Mar 1</time><div class="calendar-event">Work-stoppage checkpoint<small>If a stoppage remains unresolved, the FYPD is postponed.</small></div></li>
+              <li><time class="calendar-date" datetime="2027-03">March</time><div class="calendar-event">First-year player draft · Tentative<small>Exact date TBD. All owners must be confirmed and paid.</small></div></li>
+              <li><span class="calendar-date">TBD</span><div class="calendar-event">Fantasy trade deadline<small>The 2027 date has not been confirmed.</small></div></li>
+            </ol>
+          </div>
+          <div class="calendar-column">
+            <h3>MLB</h3>
+            <ol class="calendar-list">
+              <li><time class="calendar-date" datetime="2027-02-19">Feb 19</time><div class="calendar-event">Spring games begin</div></li>
+              <li><time class="calendar-date" datetime="2027-03-24">Mar 24</time><div class="calendar-event">Opening Night</div></li>
+              <li><time class="calendar-date" datetime="2027-03-25">Mar 25</time><div class="calendar-event">Opening Day</div></li>
+              <li><time class="calendar-date" datetime="2027-07-12">Jul 12</time><div class="calendar-event">Home Run Derby</div></li>
+              <li><time class="calendar-date" datetime="2027-07-13">Jul 13</time><div class="calendar-event">All-Star Game</div></li>
+              <li><time class="calendar-date" datetime="2027-09-26">Sep 26</time><div class="calendar-event">Regular-season finale</div></li>
+            </ol>
+          </div>
+        </div>
+        <p class="calendar-sources"><a href="rules.html#2027-renewal">Renewal rules</a> · <a href="rules.html#2027-contingency">Draft contingency</a> · <a href="https://www.mlb.com/press-release/press-release-mlb-announces-2027-spring-training-schedule">Spring schedule</a> · <a href="https://www.mlb.com/news/mlb-2027-schedule-released">MLB schedule</a></p>
+      </details>
+    </section>
+    <section>
+      <h2>League tools</h2>
+      <a href="team_intel.html" class="home-link"><strong>Team Intel</strong><span>Compare roster values, ages and projected standings.</span></a>
+      <a href="roster_depth.html" class="home-link"><strong>Roster Depth</strong><span>Browse every team by position and Oracle rank.</span></a>
+      <a href="prospects.html" class="home-link"><strong>Prospect Desk</strong><span>See minor league leaders and farm systems.</span></a>
+      <a href="closers.html" class="home-link"><strong>Closer Carousel</strong><span>Check bullpen roles, saves and ownership.</span></a>
+    </section>
+    <section id="recentMoves">
+      <h2 class="home-section-title">Transactions <a href="transactions.html">All moves</a></h2>
+      <div id="transactionsPreview"></div>
+      <div id="transactionsFreshness" role="status"></div>
+    </section>
+    <section>
+      <h2>League coverage</h2>
+      <a href="season_2026.html" class="home-link"><strong>How the Backyard Was Won</strong><span>The 2026 race, final standings and each team’s season.</span></a>
     <a href="week24_power_rankings.html" class="card featured">
       <div class="card-title">Power Rankings</div>
       <div class="card-meta">Week 24 · September 14, 2026</div>
     </a>
-    <a href="transactions.html" class="tool-tile">
-      <div class="tile-footer"><div class="tile-title">Transactions</div></div>
-      <div class="tile-preview">
-        <div class="tx-list" id="transactionsPreview"></div>
-        <div id="transactionsFreshness" class="freshness freshness--unknown" role="status"></div>
-      </div>
-    </a>
-  </div>
-
-  <div class="section-label">Strategic Tools</div>
-  <div class="card-grid team-tools-grid">
-    <a href="team_intel.html" class="card">
-      <div class="card-title">Team Intel</div>
-      <div class="card-meta">Roster value, age, and projected standings.</div>
-    </a>
-    <a href="roster_depth.html" class="card">
-      <div class="card-title">Roster Depth</div>
-      <div class="card-meta">Every team’s players by position and Oracle rank.</div>
-    </a>
-    <a href="prospects.html" class="card">
-      <div class="card-title">Prospect Desk</div>
-      <div class="card-meta">Minor league leaders and farm systems.</div>
-    </a>
-    <a href="closers.html" class="card">
-      <div class="card-title">Closer Carousel</div>
-      <div class="card-meta">Bullpen roles, saves, and league ownership.</div>
-    </a>
-  </div>
-
-  <div class="section-label">League Reference</div>
-  <div class="header-links" aria-label="League reference">
-    <a class="header-link" href="rules.html">League Rules</a>
-    <a class="header-link" href="franchise_history.html">Franchise History</a>
+      <a href="franchise_history.html" class="home-link"><strong>Franchise History</strong></a>
+      <a href="power_rankings.html" class="home-link"><strong>Power rankings archive</strong></a>
+    </section>
   </div>
 </main>
-
-
-<div class="site-footer" id="footerEl">
-  Backyard Dynasty Baseball
-</div>
+<footer class="site-footer">Backyard Dynasty Baseball</footer>
 
 <script src="assets/freshness.js"></script>
 <script>
-let TEAMS = [];
+(() => {
+  const byId = id => document.getElementById(id);
+  const today = new Intl.DateTimeFormat('sv-SE', {
+    timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit',
+  }).format(new Date());
+  const next = [...byId('fullCalendar').querySelectorAll('time')]
+    .filter(t => t.dateTime.length === 10 && t.dateTime >= today)
+    .sort((a, b) => a.dateTime.localeCompare(b.dateTime))
+    .slice(0, 3);
+  for (const time of next) byId('nextDates').append(time.closest('li').cloneNode(true));
+  const openCalendar = () => {
+    if (location.hash === '#keyDatesHeading' || location.hash === '#fullCalendar') byId('fullCalendar').open = true;
+  };
+  openCalendar();
+  window.addEventListener('hashchange', openCalendar);
 
-// ─── DEPTH PREVIEW DATA ──────────────────────────────────────
-const DEPTH_PREVIEW = [
-  {name:"John Henry Fan Club", rank:1, tiers:[10,15,16,7,13]},
-  {name:"Rollie Fingers", rank:2, tiers:[7,18,18,8,8]},
-  {name:"philbell", rank:3, tiers:[6,11,15,10,16]},
-  {name:"Humongous Melonheads", rank:4, tiers:[6,10,18,13,10]},
-  {name:"Jonesin'", rank:5, tiers:[2,10,20,17,8]},
-  {name:"Seam heads", rank:6, tiers:[6,7,20,11,13]},
-  {name:"Vin Mazzaro fan club", rank:7, tiers:[3,9,9,22,10]},
-  {name:"Millville Meteors", rank:8, tiers:[0,8,16,13,20]},
-  {name:"Trazadone", rank:9, tiers:[1,5,14,19,16]},
-  {name:"Pat", rank:10, tiers:[1,8,4,18,25]},
-  {name:"Sam", rank:11, tiers:[5,6,6,11,30]},
-  {name:"Mommy", rank:12, tiers:[3,8,9,10,16]}
-];
+  if (today > '2027-01-31') {
+    byId('renewalHeading').textContent = '2027 league rules';
+    byId('renewalText').textContent = 'The $30 renewal deadline was January 31. Review the payment and roster rules.';
+  }
 
-// ─── DEPTH PREVIEW END ───────────────────────────────────────
+  function row(parent, className, fields) {
+    const el = document.createElement('div');
+    el.className = className;
+    for (const [key, value] of Object.entries(fields)) {
+      const label = document.createElement('span');
+      label.className = key;
+      label.textContent = value || '—';
+      el.append(label);
+    }
+    parent.append(el);
+  }
 
-// ─── DEPTH CHART TILE ────────────────────────────────────────
-function cssVar(name, fallback = 'currentColor') {
-  return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
-}
+  function renderSeason(data) {
+    // Only switch when the league has published this season's standings.
+    if (today < '2027-03-24' || !data.generated?.startsWith('2027-') || data.generated > today ||
+        data.generated < '2027-03-24' || !data.leaderboard?.length) return;
+    for (const team of data.leaderboard.slice(0, 3)) {
+      row(byId('boardRows'), 'board-row', {rank: team.rank, team: team.team, points: team.total_pts == null ? '—' : team.total_pts + ' pts'});
+    }
+    byId('boardDate').textContent = 'Standings as of ' + data.generated;
+    byId('offseasonRules').hidden = true;
+    byId('seasonBoard').hidden = false;
+    document.querySelector('.home-grid').prepend(byId('recentMoves'));
+  }
 
-function tierColors() {
-  return [
-    cssVar('--gold-700'),
-    cssVar('--gold-500'),
-    cssVar('--gold-300'),
-    cssVar('--t-secondary'),
-    cssVar('--t-quaternary'),
-  ];
-}
-
-(function buildDepthPreview() {
-  const el = document.getElementById('depthPreviewChart');
-  if (!el) return;
-  DEPTH_PREVIEW.forEach(t => {
-    const colors = tierColors();
-    const total = t.tiers.reduce((a,b) => a+b, 0);
-    if (total === 0) return;
-    const row = document.createElement('div');
-    row.className = 'dp-row';
-    const rankEl = document.createElement('div');
-    rankEl.className = 'dp-rank';
-    rankEl.textContent = '#' + t.rank;
-    const track = document.createElement('div');
-    track.className = 'dp-track';
-    t.tiers.forEach((count, i) => {
-      if (count === 0) return;
-      const seg = document.createElement('div');
-      seg.className = 'dp-seg';
-      seg.style.width = (count / total * 100).toFixed(1) + '%';
-      seg.style.background = colors[i];
-      track.appendChild(seg);
+  fetch('data/home_preview.json').then(response => {
+    if (!response.ok) throw new Error();
+    return response.json();
+  }).then(data => {
+    renderSeason(data);
+    const preview = byId('transactionsPreview');
+    if (!Array.isArray(data.transactions)) throw new Error();
+    if (!data.transactions.length) preview.textContent = 'No moves in this snapshot.';
+    const more = document.createElement('details');
+    const summary = document.createElement('summary');
+    summary.textContent = 'More moves';
+    more.append(summary);
+    data.transactions.forEach((tx, i) => {
+      if (i === 3) preview.append(more);
+      row(i < 3 ? preview : more, 'tx-row', {
+        'tx-type': tx.type, 'tx-player': tx.player, 'tx-team': tx.team,
+      });
     });
-    row.appendChild(rankEl);
-    row.appendChild(track);
-    el.appendChild(row);
+    const timestamp = data.source_dates?.transactions;
+    if (window.SiteFreshness) window.SiteFreshness.render('#transactionsFreshness', {
+      timestamp, archived: !!timestamp && timestamp.startsWith('2026-'),
+      currentHours: 6, delayedHours: 24,
+    });
+  }).catch(() => {
+    byId('transactionsPreview').textContent = 'Transaction preview unavailable. Open all moves to check the feed.';
   });
 })();
-
-// ─── MINI BAR TILE ───────────────────────────────────────────
-function buildMiniBar() {
-  const el = document.getElementById('miniBarChart');
-  if (!el || !TEAMS.length) return;
-  el.innerHTML = '';
-  const max = Math.max(...TEAMS.map(t => t.total));
-  [...TEAMS].sort((a,b) => a.oracle_rank - b.oracle_rank).forEach(t => {
-    const mlbPct  = (t.mlb  / max * 100).toFixed(1);
-    const farmPct = (t.farm / max * 100).toFixed(1);
-    const row = document.createElement('div');
-    row.className = 'mb-row';
-    const rankEl = document.createElement('div');
-    rankEl.className = 'mb-rank';
-    rankEl.textContent = '#' + t.oracle_rank;
-    const track = document.createElement('div');
-    track.className = 'mb-track';
-    const mMlb = document.createElement('div');
-    mMlb.className = 'mb-fill-mlb';
-    mMlb.style.width = mlbPct + '%';
-    const mFarm = document.createElement('div');
-    mFarm.className = 'mb-fill-farm';
-    mFarm.style.left = mlbPct + '%';
-    mFarm.style.width = farmPct + '%';
-    track.appendChild(mMlb);
-    track.appendChild(mFarm);
-    row.appendChild(rankEl);
-    row.appendChild(track);
-    el.appendChild(row);
-  });
-}
-
-// ─── LEAGUE TILE PREVIEWS ────────────────────────────────────
-
-function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-function setPreviewUnavailable(id, label) {
-  const el = document.getElementById(id);
-  if (!el) return;
-  el.innerHTML = `<div class="state-msg">${label} preview unavailable.</div>`;
-}
-
-function formatHomeDate(value) {
-  if (!value) return 'Unknown';
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return String(value);
-  return date.toLocaleString(undefined, {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric',
-    hour: value.includes('T') ? 'numeric' : undefined,
-    minute: value.includes('T') ? '2-digit' : undefined,
-  });
-}
-
-function renderTransactions(txs) {
-  const el = document.getElementById('transactionsPreview');
-  if (!el) return;
-  if (!txs.length) {
-    setPreviewUnavailable('transactionsPreview', 'Transactions');
-    return;
-  }
-  el.innerHTML = '';
-  txs.forEach(tx => {
-    const type = (tx.type || 'ADD').toUpperCase();
-    const cls  = type === 'ADD' ? 'add' : type === 'DROP' ? 'drop' : 'trade';
-    const row  = document.createElement('div');
-    row.className = 'tx-row';
-    row.innerHTML =
-      `<span class="tx-badge ${cls}">${type}</span>` +
-      `<div class="tx-info">` +
-        `<div class="tx-player">${esc(tx.player)}</div>` +
-        `<div class="tx-team">${esc(tx.team)}</div>` +
-      `</div>`;
-    el.appendChild(row);
-  });
-}
-
-// ─── MINI SCATTER TILE ───────────────────────────────────────
-function buildMiniScatter() {
-  const svgEl = document.getElementById('miniScatterSvg');
-  if (!svgEl || !TEAMS.length) return;
-  svgEl.innerHTML = '';
-
-  const W = svgEl.parentElement.clientWidth  || 280;
-  const H = svgEl.parentElement.clientHeight || 220;
-  svgEl.setAttribute('viewBox', `0 0 ${W} ${H}`);
-  svgEl.setAttribute('width',  W);
-  svgEl.setAttribute('height', H);
-
-  const PAD = {top:14, right:14, bottom:14, left:14};
-  const plotW = W - PAD.left - PAD.right;
-  const plotH = H - PAD.top  - PAD.bottom;
-
-  const ages = TEAMS.flatMap(t => [
-    t.avg_age,
-    Number.isFinite(Number(t.scatter_move?.previous_avg_age)) ? Number(t.scatter_move.previous_avg_age) : null,
-  ].filter(v => v !== null));
-  const vals = TEAMS.flatMap(t => [
-    t.total,
-    Number.isFinite(Number(t.scatter_move?.previous_total_value)) ? Number(t.scatter_move.previous_total_value) : null,
-  ].filter(v => v !== null));
-  const minAge = Math.min(...ages) - 0.3;
-  const maxAge = Math.max(...ages) + 0.3;
-  const maxVal = Math.max(...vals) * 1.08;
-
-  const sx = a => PAD.left + (a - minAge) / (maxAge - minAge) * plotW;
-  const sy = v => PAD.top  + (1 - v / maxVal) * plotH;
-
-  const ns = 'http://www.w3.org/2000/svg';
-  const colors = {
-    gold: cssVar('--gold'),
-    goldSoft: cssVar('--gold-tint-soft', 'rgba(200,168,75,0.08)'),
-    cold: cssVar('--cold'),
-    danger: cssVar('--danger'),
-    success: cssVar('--success'),
-    prospect: cssVar('--prospect'),
-    border: cssVar('--border'),
-    bg: cssVar('--bg'),
-    text: cssVar('--text'),
-    tertiary: cssVar('--t-tertiary'),
-  };
-  const midAge = 28.5;
-  const midVal = 25000;
-
-  const defs = document.createElementNS(ns, 'defs');
-  const marker = document.createElementNS(ns, 'marker');
-  marker.setAttribute('id', 'miniScatterArrow');
-  marker.setAttribute('markerWidth', '6');
-  marker.setAttribute('markerHeight', '6');
-  marker.setAttribute('refX', '5');
-  marker.setAttribute('refY', '3');
-  marker.setAttribute('orient', 'auto');
-  marker.setAttribute('markerUnits', 'strokeWidth');
-  const arrowHead = document.createElementNS(ns, 'path');
-  arrowHead.setAttribute('d', 'M 0 0 L 6 3 L 0 6 z');
-  arrowHead.setAttribute('fill', colors.gold);
-  arrowHead.setAttribute('opacity', '0.9');
-  marker.appendChild(arrowHead);
-  defs.appendChild(marker);
-  svgEl.appendChild(defs);
-
-  [
-    { x: PAD.left, y: PAD.top, w: sx(midAge) - PAD.left, h: sy(midVal) - PAD.top, fill: colors.cold },
-    { x: sx(midAge), y: PAD.top, w: PAD.left + plotW - sx(midAge), h: sy(midVal) - PAD.top, fill: colors.gold },
-    { x: PAD.left, y: sy(midVal), w: sx(midAge) - PAD.left, h: PAD.top + plotH - sy(midVal), fill: colors.danger },
-    { x: sx(midAge), y: sy(midVal), w: PAD.left + plotW - sx(midAge), h: PAD.top + plotH - sy(midVal), fill: colors.danger },
-  ].forEach(q => {
-    const rect = document.createElementNS(ns, 'rect');
-    rect.setAttribute('x', q.x);
-    rect.setAttribute('y', q.y);
-    rect.setAttribute('width', q.w);
-    rect.setAttribute('height', q.h);
-    rect.setAttribute('fill', q.fill);
-    rect.setAttribute('opacity', '0.035');
-    svgEl.appendChild(rect);
-  });
-
-  // Quadrant lines
-  [[sx(midAge), PAD.top, sx(midAge), PAD.top+plotH],
-   [PAD.left, sy(midVal), PAD.left+plotW, sy(midVal)]].forEach(([x1,y1,x2,y2]) => {
-    const l = document.createElementNS(ns,'line');
-    l.setAttribute('x1',x1); l.setAttribute('y1',y1);
-    l.setAttribute('x2',x2); l.setAttribute('y2',y2);
-    l.setAttribute('stroke', colors.border); l.setAttribute('stroke-width','1');
-    l.setAttribute('stroke-dasharray','3 3');
-    svgEl.appendChild(l);
-  });
-
-  TEAMS.forEach(t => {
-    const cx = sx(t.avg_age);
-    const cy = sy(t.total);
-    const g = document.createElementNS(ns,'g');
-    const prevAge = Number(t.scatter_move?.previous_avg_age);
-    const prevTotal = Number(t.scatter_move?.previous_total_value);
-    const hasPrev = Number.isFinite(prevAge) && Number.isFinite(prevTotal);
-
-    if (hasPrev) {
-      const prevCx = sx(prevAge);
-      const prevCy = sy(prevTotal);
-      const dx = cx - prevCx;
-      const dy = cy - prevCy;
-      const dist = Math.hypot(dx, dy);
-
-      if (dist >= 4) {
-        const path = document.createElementNS(ns, 'line');
-        path.setAttribute('x1', prevCx);
-        path.setAttribute('y1', prevCy);
-        path.setAttribute('x2', cx);
-        path.setAttribute('y2', cy);
-        path.setAttribute('stroke', colors.gold);
-        path.setAttribute('stroke-width', '1.2');
-        path.setAttribute('opacity', '0.75');
-        path.setAttribute('marker-end', 'url(#miniScatterArrow)');
-        g.appendChild(path);
-      }
-
-      const origin = document.createElementNS(ns, 'circle');
-      origin.setAttribute('cx', prevCx);
-      origin.setAttribute('cy', prevCy);
-      origin.setAttribute('r', '3.5');
-      origin.setAttribute('fill', colors.bg);
-      origin.setAttribute('stroke', colors.tertiary);
-      origin.setAttribute('stroke-width', '1');
-      origin.setAttribute('opacity', '0.85');
-      g.appendChild(origin);
-    }
-
-    const ring = document.createElementNS(ns,'circle');
-    ring.setAttribute('cx',cx); ring.setAttribute('cy',cy); ring.setAttribute('r',10);
-    ring.setAttribute('fill', colors.gold); ring.setAttribute('opacity','0.07');
-    g.appendChild(ring);
-
-    const dot = document.createElementNS(ns,'circle');
-    dot.setAttribute('cx',cx); dot.setAttribute('cy',cy); dot.setAttribute('r',6);
-    dot.setAttribute('fill', colors.success); dot.setAttribute('stroke', colors.prospect); dot.setAttribute('stroke-width','1.4');
-    g.appendChild(dot);
-
-    const lbl = document.createElementNS(ns,'text');
-    lbl.setAttribute('x',cx); lbl.setAttribute('y',cy+3.5);
-    lbl.setAttribute('text-anchor','middle');
-    lbl.setAttribute('font-family','-apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif');
-    lbl.setAttribute('font-size','7.5'); lbl.setAttribute('font-weight','700');
-    lbl.setAttribute('fill', colors.text);
-    lbl.textContent = t.oracle_rank;
-    g.appendChild(lbl);
-
-    svgEl.appendChild(g);
-  });
-}
-
-function loadHomePreview() {
-  fetch('data/home_preview.json').then(r => {
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    return r.json();
-  }).then(data => {
-    renderTransactions(data.transactions || []);
-    if (window.SiteFreshness) {
-      window.SiteFreshness.render('#transactionsFreshness', {
-        timestamp: (data.source_dates || {}).transactions,
-        currentHours: 6, delayedHours: 24, source: 'Fantrax transactions',
-      });
-    }
-    TEAMS = (data.oracle_teams || []).map(team => ({
-      ...team,
-      name: team.team,
-      total: team.total_value,
-      mlb: team.mlb_value,
-      farm: team.farm_value,
-      avg_age: team.avg_age,
-    }));
-    buildMiniBar();
-    buildMiniScatter();
-    const footer = document.getElementById('footerEl');
-    if (footer) {
-      footer.textContent = `Last updated: ${formatHomeDate(data.generated_at || data.generated)} · Snapshot ${formatHomeDate(data.snapshot_date)}.`;
-    }
-  }).catch(() => {
-    setPreviewUnavailable('transactionsPreview', 'Transactions');
-  });
-}
-
-if ('requestIdleCallback' in window) {
-  window.requestIdleCallback(loadHomePreview, { timeout: 2000 });
-} else {
-  window.setTimeout(loadHomePreview, 250);
-}
 </script>
 <script src="assets/analytics.js" defer></script>
 <script src="assets/feedback.js" defer></script>

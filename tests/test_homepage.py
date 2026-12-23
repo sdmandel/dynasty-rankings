@@ -9,34 +9,47 @@ PAGE = (ROOT / "index.html").read_text(encoding="utf-8")
 
 
 def test_homepage_prioritizes_repeat_visit_tasks() -> None:
-    headings = [
-        "The 2027 Offseason",
-        "Latest Around the League",
-        "Strategic Tools",
-        "League Reference",
+    order = [
+        'id="offseasonRules"', 'class="league-links"', 'id="backyard"',
+        'id="nextDates"', 'id="fullCalendar"', '<h2>League tools</h2>',
     ]
-    positions = [PAGE.index(f'<div class="section-label">{heading}</div>') for heading in headings]
+    positions = [PAGE.index(part) for part in order]
     assert positions == sorted(positions)
+    assert 'data-home-preview="json"' in PAGE
+    assert 'const DEPTH_PREVIEW' not in PAGE
+    assert '#backyard:not(.dismissed):focus-within:has(input:placeholder-shown) .examples' in PAGE
 
 
 def test_homepage_offseason_rules_replace_standings() -> None:
     assert 'id="offseasonRules"' in PAGE
-    assert 'href="rules.html" class="card offseason-rules"' in PAGE
-    assert '<strong>$30</strong>' in PAGE
-    assert '<strong>Jan 31</strong>' in PAGE
-    assert '<strong>Renew first</strong>' in PAGE
+    assert 'href="rules.html#2027-renewal"' in PAGE
+    assert 'Pay $30 per franchise before making offseason moves.' in PAGE
+    assert 'Renew by January 31, 2027' in PAGE
+    assert 'id="seasonBoard" hidden' in PAGE
     assert 'id="leaderboardList"' not in PAGE
     assert 'id="standingsFreshness"' not in PAGE
     assert "SiteFreshness.render('#transactionsFreshness'" in PAGE
 
 
-def test_homepage_cards_are_links_with_visible_keyboard_focus() -> None:
+def test_full_calendar_remains_usable_without_scripts() -> None:
+    block = PAGE.split('<details id="fullCalendar">')[1].split('</details>')[0]
+    assert '<summary>Full calendar</summary>' in block
+    assert block.count('<li>') == 12
+    assert 'datetime="2027-01-31"' in block
+    assert 'datetime="2027-02-19"' in block
+    assert "Fantasy trade deadline" in block
+    assert "Tentative" in block
+
+
+def test_homepage_links_have_visible_keyboard_focus() -> None:
     newest_rankings_route = max(
         ROOT.glob("week*_power_rankings.html"),
         key=lambda path: int(path.name.split("_", 1)[0].removeprefix("week")),
     ).name
     for route in (
         newest_rankings_route,
+        "standings.html",
+        "dynasty_rankings.html",
         "transactions.html",
         "team_intel.html",
         "roster_depth.html",
@@ -45,9 +58,8 @@ def test_homepage_cards_are_links_with_visible_keyboard_focus() -> None:
         "rules.html",
         "franchise_history.html",
     ):
-        assert f'<a href="{route}"' in PAGE or f'<a class="header-link" href="{route}"' in PAGE
-    assert ".card:focus-visible" in PAGE
-    assert ".tool-tile:focus-visible" in PAGE
+        assert f'<a href="{route}"' in PAGE
+    assert ".hub-page main :focus-visible" in PAGE
     assert "outline: 3px solid var(--gold)" in PAGE
 
 
