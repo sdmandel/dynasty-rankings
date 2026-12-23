@@ -217,6 +217,8 @@ html[data-theme="light"] .level-pick-badge { background: #718096; color: #fff; }
   background-repeat: no-repeat; background-position: right 9px center;
   min-width: 120px; text-align: left; user-select: none;
 }
+#tradeBlock, #comparePins { background-image: none; min-width: auto; padding-right: 10px; }
+#tradeBlock:disabled { opacity: .7; cursor: default; }
 .dd-trigger.has-filter { border-color: var(--gold); color: var(--gold); }
 .dd-menu {
   display: none; position: absolute; top: calc(100% + 4px); left: 0; z-index: 200;
@@ -302,10 +304,6 @@ html[data-theme="light"] .level-pick-badge { background: #718096; color: #fff; }
   border-bottom: 1px solid var(--border2);
 }
 
-/* ── Position-type column hiding ── */
-.hide-bat-cols [data-stat-type="bat"] { display: none; }
-.hide-pit-cols [data-stat-type="pit"] { display: none; }
-
 /* ── Position filter: muted default, gold when active ── */
 .filter-select { color: var(--text-muted); }
 .filter-select.has-filter { color: var(--gold); border-color: var(--gold); }
@@ -320,8 +318,10 @@ html[data-theme="light"] .level-pick-badge { background: #718096; color: #fff; }
 .pin-btn:hover { color: var(--text-muted); }
 .pin-btn.pinned { color: var(--gold); }
 .row-pinned > td { background: rgba(200, 168, 75, 0.06) !important; }
-.row-pinned > td.col-rank,
-.row-pinned > td.col-player { background: rgba(200, 168, 75, 0.06) !important; }
+.row-pinned > td:is(.col-pin, .col-rank, .col-player) {
+  background: var(--bg) !important;
+  box-shadow: inset 0 0 0 100px var(--gold-tint-soft);
+}
 .row-pinned > td.col-pin { border-left: 2px solid rgba(200, 168, 75, 0.4) !important; }
 .pin-sep > td { height: 2px; background: var(--border2) !important; padding: 0 !important; border: none !important; }
 
@@ -354,7 +354,7 @@ html[data-theme="light"] .level-pick-badge { background: #718096; color: #fff; }
 
 <div class="content">
   <div class="toolbar">
-    <input class="search-input" type="search" id="searchInput" placeholder="Search player…" autocomplete="off">
+    <input class="search-input" type="search" id="searchInput" aria-label="Search players" placeholder="Search player…" autocomplete="off">
 
     <select class="filter-select" id="posFilter">
       <option value="all">All positions</option>
@@ -381,6 +381,8 @@ html[data-theme="light"] .level-pick-badge { background: #718096; color: #fff; }
       <div class="dd-menu" id="ownerMenu"></div>
     </div>
 
+    <button type="button" class="dd-trigger" id="tradeBlock" aria-pressed="false" disabled>Trade block</button>
+    <button type="button" class="dd-trigger" id="comparePins" hidden>Compare</button>
     <button id="clearPins" type="button">× clear pins</button>
     <span class="count-badge" id="countBadge"></span>
     <div class="view-toggle" id="viewToggle" role="group" aria-label="Table view">
@@ -541,7 +543,11 @@ html[data-theme="light"] .level-pick-badge { background: #718096; color: #fff; }
   let _posFilter      = 'all';
   let _selectedTeams  = new Set();
   let _selectedOwners = new Set();
-  let _pinnedNames    = new Set();
+  const _pinnedNames = new Set();
+  const _compare = document.getElementById('comparePins');
+  const _block = document.getElementById('tradeBlock');
+  const _listed = new Set();
+  let _comparing = false;
   let _page     = 1;
   const _pageSize = 200;
 
@@ -572,7 +578,8 @@ html[data-theme="light"] .level-pick-badge { background: #718096; color: #fff; }
 
   // ── Advanced access lock (Cmd+Shift+0 to toggle) ──────────────────────────
   const _ADV_KEY = 'oracle_adv_unlocked';
-  let _advUnlocked = localStorage.getItem(_ADV_KEY) === '1';
+  let _advUnlocked = false;
+  try { _advUnlocked = localStorage.getItem(_ADV_KEY) === '1'; } catch { /* Storage disabled. */ }
 
   function _applyAdvLock() {
     const btn = document.getElementById('btnAdvanced');
@@ -589,7 +596,7 @@ html[data-theme="light"] .level-pick-badge { background: #718096; color: #fff; }
   document.addEventListener('keydown', e => {
     if (e.metaKey && e.shiftKey && e.key === '0') {
       _advUnlocked = !_advUnlocked;
-      localStorage.setItem(_ADV_KEY, _advUnlocked ? '1' : '0');
+      try { localStorage.setItem(_ADV_KEY, _advUnlocked ? '1' : '0'); } catch { /* Session only. */ }
       _applyAdvLock();
     }
   });
@@ -602,10 +609,10 @@ html[data-theme="light"] .level-pick-badge { background: #718096; color: #fff; }
       let meta = `${_allRows.length.toLocaleString()} players · rankings ${data.generated || ''}`;
       if (data.stats_generated) meta += ` · stats as of ${data.stats_generated}`;
       document.getElementById('metaLine').textContent = meta;
-      _buildHeaders();
       _buildDynFilters(_allRows);
-      _renderTable(_filteredRows());
-      _handlePlayerParam();
+      _restoreComparison();
+      _loadTradeBlock();
+      if (!_handlePlayerParam()) _renderTable(_filteredRows());
     })
     .catch(err => {
       document.getElementById('metaLine').textContent = 'Error loading rankings.';
@@ -619,6 +626,8 @@ html[data-theme="light"] .level-pick-badge { background: #718096; color: #fff; }
     // Pin column (always first, not in COLS)
     const thPin = document.createElement('th');
     thPin.className = 'col-pin';
+    thPin.textContent = 'Pin';
+    thPin.title = 'Pin players or picks to compare across searches';
     tr.appendChild(thPin);
 
     _renderCols.forEach(col => {
@@ -669,25 +678,50 @@ html[data-theme="light"] .level-pick-badge { background: #718096; color: #fff; }
   }
 
   // ── Search & filters ───────────────────────────────────────────────────────
-  document.getElementById('searchInput').addEventListener('input', () => {
+  async function _loadTradeBlock() {
+    try {
+      const response = await fetch('data/trade_block.json', { cache: 'no-cache' });
+      if (!response.ok) throw new Error();
+      const data = await response.json();
+      // Ignore stale listings when the player has since changed hands.
+      for (const {player, team} of data.entries) {
+        if (player && team) _listed.add(JSON.stringify([_slugify(player), team]));
+      }
+      _block.textContent = 'Trade block' + (data.generated ? ' · ' + data.generated : '');
+      _block.disabled = false;
+    } catch {
+      _block.textContent = 'Trade block unavailable';
+    }
+  }
+
+  function _applyFilters() {
+    _setComparison(false);
     _page = 1;
     _renderTable(_filteredRows());
+  }
+
+  _block.addEventListener('click', () => {
+    const active = _block.classList.toggle('has-filter');
+    _block.setAttribute('aria-pressed', String(active));
+    _applyFilters();
   });
+
+  document.getElementById('searchInput').addEventListener('input', _applyFilters);
 
   document.getElementById('posFilter').addEventListener('change', e => {
     _posFilter = e.target.value;
     const sel = e.target;
     sel.classList.toggle('has-filter', _posFilter !== 'all');
-    _tableWrap.classList.toggle('hide-bat-cols', _PIT_POS.has(_posFilter));
-    _tableWrap.classList.toggle('hide-pit-cols', _BAT_POS.has(_posFilter));
-    _page = 1;
-    _renderTable(_filteredRows());
+    _applyFilters();
   });
 
   function _filteredRows() {
-    const lq = document.getElementById('searchInput').value.trim().toLowerCase();
+    if (_comparing) return _allRows.filter(p => _pinnedNames.has(_pinKey(p)));
+    const lq = _searchKey(document.getElementById('searchInput').value);
+    const listedOnly = _block.getAttribute('aria-pressed') === 'true';
     return _allRows.filter(p => {
-      if (lq && !p.display_name.toLowerCase().includes(lq)) return false;
+      if (lq && !_searchKey(p.display_name).includes(lq)) return false;
+      if (listedOnly && !_listed.has(JSON.stringify([_slugify(p.display_name), p.owned_by]))) return false;
       if (_posFilter !== 'all') {
         const pos = Array.isArray(p.positions) ? p.positions : [];
         const isPick = p.level === 'PICK';
@@ -699,6 +733,8 @@ html[data-theme="light"] .level-pick-badge { background: #718096; color: #fff; }
           if (pos.length && pos.every(pp => _PIT_POS.has(pp))) return false;
         } else if (_posFilter === 'PIT') {
           if (!pos.some(pp => _PIT_POS.has(pp))) return false;
+        } else if (_posFilter === 'RP') {
+          if (!pos.some(pp => ['RP', 'SIRP', 'MIRP'].includes(pp))) return false;
         } else {
           if (!pos.includes(_posFilter)) return false;
         }
@@ -763,7 +799,7 @@ html[data-theme="light"] .level-pick-badge { background: #718096; color: #fff; }
     const teams = Object.keys(teamCounts).sort().map(t => ({ value:t, label:t, count:teamCounts[t] }));
     _buildDropdown('teamMenu','teamTrigger', teams, _selectedTeams,
       () => _selectedTeams.size ? [..._selectedTeams].join(', ') : 'Team',
-      () => { _page = 1; _renderTable(_filteredRows()); }
+      _applyFilters
     );
     _setupDdToggle('teamTrigger','teamMenu');
 
@@ -772,7 +808,7 @@ html[data-theme="light"] .level-pick-badge { background: #718096; color: #fff; }
     const owners = Object.keys(ownerCounts).sort().map(o => ({ value:o, label:o, count:ownerCounts[o] }));
     _buildDropdown('ownerMenu','ownerTrigger', owners, _selectedOwners,
       () => _selectedOwners.size ? [..._selectedOwners].join(', ') : 'Owner',
-      () => { _page = 1; _renderTable(_filteredRows()); }
+      _applyFilters
     );
     _setupDdToggle('ownerTrigger','ownerMenu');
   }
@@ -783,11 +819,45 @@ html[data-theme="light"] .level-pick-badge { background: #718096; color: #fff; }
   const _numericCols = new Set(COLS.filter(col => col.numeric).map(col => col.key));
   const _descFirstCols = new Set(COLS.filter(col => col.descFirst).map(col => col.key));
 
+  function _searchKey(value) {
+    return String(value || '').normalize('NFKD').replace(/[\u0300-\u036f.\u2019']/g, '').trim().toLowerCase();
+  }
+
   function _pinKey(p) {
     return p.level === 'PICK'
       ? `pick:${p.rank}:${p.owned_by || ''}:${p.display_name || p.name || ''}`
       : p.name;
   }
+
+  // Shared links use player identities, never a rank that could belong to someone else next week.
+  function _restoreComparison() {
+    const requested = new Set(new URLSearchParams(location.search).getAll('compare'));
+    if (!requested.size) return;
+    for (const row of _allRows) {
+      const key = _pinKey(row);
+      if (requested.has(key)) _pinnedNames.add(key);
+    }
+    if (_pinnedNames.size !== requested.size) _toast('Some selections are no longer ranked or have changed.');
+    _setComparison(_pinnedNames.size > 0);
+  }
+
+  function _setComparison(active) {
+    if (!active && !_comparing) return;
+    _comparing = active;
+    const url = new URL(location.pathname, location.origin);
+    if (active) {
+      _resetTableForDeepLink();
+      for (const key of _pinnedNames) url.searchParams.append('compare', key);
+    }
+    history.replaceState(null, '', url);
+  }
+
+  _compare.addEventListener('click', () => {
+    _setComparison(!_comparing);
+    _page = 1;
+    _renderTable(_filteredRows());
+    if (_comparing) _toast('Share this page’s URL to share your comparison.');
+  });
 
   function _renderTable(rows) {
     _renderCols = _visibleCols();
@@ -827,7 +897,8 @@ html[data-theme="light"] .level-pick-badge { background: #718096; color: #fff; }
         tr.classList.add('row-pinned');
         tbody.appendChild(tr);
       });
-      // Separator row after pinned section
+    }
+    if (pinned.length && pageRows.length) {
       const sep = document.createElement('tr');
       sep.className = 'pin-sep';
       const colCount = _renderCols.length + 1; // +1 for pin column
@@ -841,7 +912,8 @@ html[data-theme="light"] .level-pick-badge { background: #718096; color: #fff; }
     document.getElementById('countBadge').textContent = (total + pinned.length) < _allRows.length
       ? `${total + pinned.length} of ${_allRows.length}` : '';
 
-    // Clear-pins button visibility
+    _compare.hidden = !_pinnedNames.size;
+    _compare.textContent = _comparing ? 'All players' : `Compare (${_pinnedNames.size})`;
     document.getElementById('clearPins').classList.toggle('visible', _pinnedNames.size > 0);
 
     // Pagination controls
@@ -864,6 +936,7 @@ html[data-theme="light"] .level-pick-badge { background: #718096; color: #fff; }
   });
   document.getElementById('clearPins').addEventListener('click', () => {
     _pinnedNames.clear();
+    _setComparison(false);
     _renderTable(_filteredRows());
   });
 
@@ -890,11 +963,14 @@ html[data-theme="light"] .level-pick-badge { background: #718096; color: #fff; }
     pinBtn.className = 'pin-btn' + (_pinnedNames.has(pinKey) ? ' pinned' : '');
     pinBtn.type = 'button';
     pinBtn.title = _pinnedNames.has(pinKey) ? 'Unpin row' : 'Pin row for comparison';
+    pinBtn.setAttribute('aria-label', 'Pin ' + p.display_name + ' for comparison');
+    pinBtn.setAttribute('aria-pressed', String(_pinnedNames.has(pinKey)));
     pinBtn.textContent = '●';
     pinBtn.addEventListener('click', e => {
       e.stopPropagation();
       if (_pinnedNames.has(pinKey)) _pinnedNames.delete(pinKey);
       else _pinnedNames.add(pinKey);
+      if (_comparing) _setComparison(_pinnedNames.size > 0);
       _renderTable(_filteredRows());
     });
     const pinTd = document.createElement('td');
@@ -1126,7 +1202,8 @@ html[data-theme="light"] .level-pick-badge { background: #718096; color: #fff; }
     _posFilter = 'all';
     _selectedTeams.clear();
     _selectedOwners.clear();
-    _tableWrap.classList.remove('hide-bat-cols', 'hide-pit-cols');
+    _block.classList.remove('has-filter');
+    _block.setAttribute('aria-pressed', 'false');
     _syncFilterControls();
   }
 
@@ -1139,6 +1216,7 @@ html[data-theme="light"] .level-pick-badge { background: #718096; color: #fff; }
   }
 
   function _handlePlayerParam() {
+    if (_comparing) return;
     const params = new URLSearchParams(window.location.search);
     const rankParam = Number(params.get('rank'));
 
@@ -1157,7 +1235,7 @@ html[data-theme="light"] .level-pick-badge { background: #718096; color: #fff; }
           || document.querySelector('#tableBody tr:not(.pin-sep)');
         if (row) _flashRow(row);
       });
-      return;
+      return true;
     }
 
     if (Number.isInteger(rankParam) && rankParam > 0) {
@@ -1178,7 +1256,7 @@ html[data-theme="light"] .level-pick-badge { background: #718096; color: #fff; }
         const row = document.querySelector(`tr[data-rank="${rankParam}"]`);
         if (row) _flashRow(row);
       });
-      return;
+      return true;
     }
 
     const slug = params.get('player');
@@ -1197,6 +1275,7 @@ html[data-theme="light"] .level-pick-badge { background: #718096; color: #fff; }
         || document.querySelector(`tr[data-player-slug="${CSS.escape(_slugify(target.display_name || target.name))}"]`);
       if (row) _flashRow(row);
     });
+    return true;
   }
 
   // ── Player modal ───────────────────────────────────────────────────────────
@@ -1292,7 +1371,7 @@ html[data-theme="light"] .level-pick-badge { background: #718096; color: #fff; }
     modalNote.textContent = 'Draft picks are ranked in the Oracle table but do not have weekly player history yet.';
     modalError.hidden = true;
     clearChart();
-    history.replaceState(null,'',`?rank=${encodeURIComponent(rowData.rank)}`);
+    if (!_comparing) history.replaceState(null,'',`?rank=${encodeURIComponent(rowData.rank)}`);
   };
 
   const openPlayer = async (key, updateLocation = true) => {

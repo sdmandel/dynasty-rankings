@@ -22,7 +22,7 @@ def main():
             shards.write_history_shards(generated, dataset, json.loads((ROOT / f"data/{dataset}.json").read_text()))
         browser = playwright.chromium.launch()
         context = browser.new_context(viewport={"width": 1440, "height": 900})
-        context.add_init_script("localStorage.setItem('oracle_adv_unlocked', '1')")
+        context.add_init_script("try {localStorage.setItem('oracle_adv_unlocked', '1')} catch {}")
         requests, errors = [], []
         def serve(route):
             parts = urlsplit(route.request.url)
@@ -74,6 +74,31 @@ def main():
         assert "data/dynasty_player_trajectories.json" not in requests
         page.goto("https://audit.invalid/dynasty_rankings.html?search=Juan%20Soto")
         page.wait_for_function("document.querySelector('#searchInput').value === 'Juan Soto'")
+        # Pin across searches, share a comparison, then narrow to listed trade targets.
+        page.locator("#tableBody .pin-btn").first.click()
+        page.locator("#searchInput").fill("acuna")
+        page.locator("#tableBody .pin-btn").first.click()
+        page.locator("#comparePins").click()
+        assert page.url.count("compare=") == 2
+        selected = page.locator(".row-pinned .player-link").all_text_contents()
+        assert len(selected) == 2 and "Juan Soto" in selected
+        # A matching name with the wrong owner must never show up as available.
+        players = json.loads((ROOT / "data/dynasty_rankings_latest.json").read_text())["rankings"]
+        listed = next(row for row in players if row.get("owned_by") and row["level"] != "PICK")
+        other = next(row for row in players if row["name"] != listed["name"] and row["level"] != "PICK")
+        page.route("**/data/trade_block.json", lambda route: route.fulfill(json={"entries": [
+            {"player": listed["display_name"], "team": listed["owned_by"]},
+            {"player": other["display_name"], "team": "Former owner"},
+        ]}))
+        page.reload()
+        page.wait_for_selector(".row-pinned")
+        assert page.locator("#tableBody .player-link").all_text_contents() == selected
+        page.locator("#tradeBlock").click()
+        assert "compare=" not in page.url
+        assert page.locator("#tradeBlock").get_attribute("aria-pressed") == "true"
+        assert page.locator("#tableBody .player-link").all_text_contents() == [listed["display_name"]]
+        page.locator("#clearPins").click()
+        assert not page.locator("#comparePins").is_visible()
         for name, selector in [("roster_depth.html", ".pill[data-player-key]:visible"),
                                ("prospects.html", ".player-detail-button[data-player-name]:visible")]:
             page.goto("https://audit.invalid/" + name)
@@ -86,6 +111,12 @@ def main():
             assert page.locator("#playerModal").get_attribute("aria-hidden") == "true"
         assert "data/player_rank_trajectories.json" not in requests
         assert page.evaluate("['','juan soto','josé','大谷'].map(k => PlayerHistory.bucketFor(k,64))") == [5, 26, 39, 50]
+        page.set_viewport_size({"width": 390, "height": 844})
+        page.add_init_script("Object.defineProperty(window, 'localStorage', {get() {throw new Error('Denied')}})")
+        page.goto("https://audit.invalid/dynasty_rankings.html?compare=juan+soto")
+        page.wait_for_selector(".row-pinned")
+        assert page.locator(".row-pinned .player-link").all_text_contents() == ["Juan Soto"]
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         assert not errors, errors
         print(json.dumps({"rankings_nodes": nodes, "simple_cells": cells,
                           "initial_4x_cpu_ms": initial_ms, "search_4x_cpu_ms": search_ms,
