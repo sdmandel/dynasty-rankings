@@ -956,3 +956,19 @@ def test_latest_publication_is_featured_and_matches_article():
     snapshot = json.loads((ROOT / entry['snapshot']).read_text())
     assert snapshot['window_end'] == window
     assert snapshot['snapshot_id'] == entry['snapshot_id']
+
+
+def test_public_video_sources_are_packaged():
+    class VideoSources(HTMLParser):
+        def handle_starttag(self, tag, attrs):
+            if tag not in {"video", "source"}:
+                return
+            url = urlparse(dict(attrs).get("src", ""))
+            if url.hostname not in {None, "baseball.stephenmandella.com"}:
+                return
+            if url.path.endswith(".mp4"):
+                video = ROOT / url.path.lstrip("/")
+                assert video.is_file() and video.stat().st_size > 0, f"{page.name}: missing {url.path}"
+
+    for page in [*HTML_FILES, WEEKLY_TEMPLATE]:
+        VideoSources().feed(page.read_text())
