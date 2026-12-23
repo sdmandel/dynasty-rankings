@@ -24,30 +24,6 @@
 <link rel="stylesheet" href="assets/site-shell.css">
 <link rel="stylesheet" href="assets/nav.css">
 <style>
-* { box-sizing: border-box; margin: 0; padding: 0; }
-
-:root {
-  --bg: var(--bg-base);
-  --bg2: var(--bg-elevated);
-  --border: var(--sep-opaque);
-  --border2: var(--sep-nonopaque);
-  --gold: var(--gold-500);
-  --gold-dim: var(--gold-100);
-  --text: var(--t-primary);
-  --text-mid: var(--t-secondary);
-  --text-muted: var(--t-tertiary);
-  --text-dead: var(--t-quaternary);
-  --panel: var(--bg-elevated);
-}
-
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--font-text);
-  font-size: 15px;
-  line-height: 1.6;
-}
-
 .page {
   max-width: 1100px;
   margin: 0 auto;
@@ -67,7 +43,7 @@ body {
   position: sticky;
   top: 20px;
   align-self: start;
-  background: var(--panel);
+  background: var(--bg2);
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 18px 18px 16px;
@@ -77,8 +53,7 @@ body {
   scrollbar-width: thin;
 }
 
-.toc h2,
-.content-head h2 {
+.toc h2 {
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -140,46 +115,6 @@ body {
   color: var(--gold);
 }
 
-.content-head {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  margin-bottom: 24px;
-}
-
-.summary-card {
-  display: block;
-  text-decoration: none;
-  color: inherit;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 16px 18px;
-}
-
-.summary-card .label {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--text-dead);
-  margin-bottom: 6px;
-}
-
-.summary-card .value {
-  font-family: var(--font-display);
-  font-size: 28px;
-  line-height: 0.95;
-  letter-spacing: 0.04em;
-  color: var(--gold);
-}
-
-.summary-card .meta {
-  font-size: 11px;
-  color: var(--text-muted);
-  margin-top: 8px;
-}
-
 .sections {
   display: flex;
   flex-direction: column;
@@ -187,7 +122,7 @@ body {
 }
 
 .section-card {
-  background: var(--panel);
+  background: var(--bg2);
   border: 1px solid var(--border);
   border-radius: 10px;
   overflow: hidden;
@@ -433,9 +368,6 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-
     padding-left: 20px;
     padding-right: 20px;
   }
-  .content-head {
-    grid-template-columns: 1fr;
-  }
   .section-title {
     font-size: 28px;
   }
@@ -447,31 +379,27 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-
   }
 }
 </style>
+<link rel="stylesheet" href="assets/scorebook-tools.css">
 </head>
-<body class="utility-page">
+<body class="utility-page" data-tool="rules">
 
 <div class="site-header">
   <div class="eyebrow">Backyard Dynasty Baseball &nbsp;&#183;&nbsp; 2027 Offseason</div>
-  <h1>League Rules</h1>
+  <h1>League rules</h1>
 </div>
 
 <div class="page">
-  <div id="loadingMsg" class="state-msg">Loading rulebook…</div>
+  <div id="loadingMsg" class="state-msg" role="status">Loading rulebook…</div>
 
   <div id="mainContent" class="rules-layout" style="display:none;">
     <aside class="toc" aria-label="Rulebook contents">
-      <h2>Table Of Contents</h2>
+      <h2>Table of contents</h2>
       <button class="toc-toggle" id="tocToggle" type="button" aria-expanded="false" aria-controls="tocList">Table of contents</button>
       <ul class="toc-list" id="tocList"></ul>
     </aside>
 
     <main>
-      <div class="content-head" aria-label="2027 at a glance">
-        <div class="summary-card"><div class="label">2027 buy-in</div><div class="value">$30</div><div class="meta">Per franchise · unchanged</div></div>
-        <div class="summary-card"><div class="label">Renewal deadline</div><div class="value">Jan 31</div><div class="meta">2027 · forfeiture on February 28</div></div>
-        <div class="summary-card"><div class="label">Offseason access</div><div class="value">Renew first</div><div class="meta">Make moves as soon as you pay</div></div>
-      </div>
-      <div class="rules-intro"><h2>2027 League Rules</h2><p>adopted 27 oct 2027</p></div>
+      <p class="renewal"><strong>$30 per franchise</strong> · Renew by <time datetime="2027-01-31">January 31, 2027</time>. Pay before offseason moves.</p>
       <div class="sections" id="sections"></div>
     </main>
   </div>
@@ -562,8 +490,8 @@ function blockHtml(block) {
 
 function renderSections(sections) {
   const container = document.getElementById('sections');
-  const sourceLabel = source => source === 'constitution' ? '2027 · League rules' : '2026 · Fantrax settings';
-  const summaryHtml = section => section.summary
+  const sourceLabel = source => source === 'constitution' ? '2027 · Adopted league rules' : '2026 · Fantrax settings';
+  const summaryHtml = section => section.summary && section.anchor !== '2027-renewal'
     ? `<p class="section-summary">${esc(section.summary)}</p>`
     : '';
   const highlightsHtml = section => (section.highlights || []).length
@@ -579,7 +507,7 @@ function renderSections(sections) {
     let reference = '';
     if (section.source === 'fantrax' && !referenceShown) {
       referenceShown = true;
-      reference = '<div class="rules-intro reference-intro" id="fantrax-reference"><h2>League Settings Reference</h2><p>These are the recorded 2026 Fantrax settings. Dates, draft order, and season-specific values refer to 2026. The 2027 rules above govern renewal and offseason access; 2027 competition settings will be updated separately.</p></div>';
+      reference = '<div class="rules-intro reference-intro" id="fantrax-reference"><h2>2026 Fantrax settings</h2><p>These are the recorded 2026 Fantrax settings. Dates, draft order, and season-specific values refer to 2026. The 2027 rules above govern renewal and offseason access. We’ll update the 2027 competition settings separately.</p></div>';
     }
     return `${reference}
     <section class="section-card" id="${esc(section.anchor)}">
@@ -604,7 +532,7 @@ fetch('data/rules.json')
     document.getElementById('loadingMsg').style.display = 'none';
     document.getElementById('mainContent').style.display = 'grid';
     document.getElementById('footerEl').textContent =
-      '2027 League Rules · adopted 27 oct 2027';
+      '2027 league rules · Adopted October 27, 2026';
     const allSections = data.sections || [];
     const sections = [
       ...allSections.filter(section => section.source === 'constitution'),
@@ -619,6 +547,7 @@ fetch('data/rules.json')
     }
   })
   .catch(err => {
+    document.getElementById('loadingMsg').style.display = '';
     document.getElementById('loadingMsg').textContent = 'Could not load rules. (' + err.message + ')';
   });
 

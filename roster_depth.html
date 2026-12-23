@@ -23,98 +23,39 @@
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
-  --bg: var(--bg-base);
-  --bg2: var(--bg-elevated);
-  --border: var(--sep-opaque);
-  --border2: var(--sep-nonopaque);
-  --gold: var(--gold-500);
-  --text: var(--t-primary);
-  --text-mid: var(--t-secondary);
-  --text-muted: var(--t-tertiary);
-  --text-dead: var(--t-quaternary);
-  --depth-row-border: var(--sep-nonopaque);
-  --depth-hover-bg: var(--fill-quat);
+  --depth-row-border: var(--border);
+  --depth-hover-bg: var(--bg2);
   --depth-team-name: var(--text);
-  --depth-score: var(--text-dead);
-  --depth-rank: var(--text-dead);
-  --depth-rank-silver: #8a8680;
-  --depth-rank-bronze: #7a5c38;
-  --depth-tooltip-bg: rgba(10, 10, 11, 0.96);
-  --depth-tooltip-text: #f0ede6;
-  --depth-t1-bg: #6b1212;
-  --depth-t1-text: #f5b8b8;
-  --depth-t1-border: #8b2020;
-  --depth-t2-bg: #7d2e1e;
-  --depth-t2-text: #f0c4a8;
-  --depth-t2-border: #a03828;
-  --depth-t3-bg: #6e4025;
-  --depth-t3-text: #e8c4a0;
-  --depth-t3-border: #8a5030;
-  --depth-t4-bg: #5a4030;
-  --depth-t4-text: #d4b898;
-  --depth-t4-border: #7a5840;
-  --depth-t5-bg: #2e2420;
-  --depth-t5-text: #8a7868;
-  --depth-t5-border: #3e3028;
-  --depth-rise: #5d7db5;
-  --depth-fall: #b55d5d;
+  --depth-score: var(--text-muted);
+  --depth-rank: var(--text-mid);
+  --depth-rank-silver: var(--text-mid);
+  --depth-rank-bronze: var(--text-mid);
+  --depth-tooltip-bg: var(--text);
+  --depth-tooltip-text: var(--bg);
+  --depth-t1-bg: color-mix(in srgb, var(--gold) 25%, var(--bg));
+  --depth-t1-text: var(--text);
+  --depth-t1-border: var(--gold);
+  --depth-t2-bg: color-mix(in srgb, var(--gold) 10%, var(--bg));
+  --depth-t2-text: var(--text);
+  --depth-t2-border: color-mix(in srgb, var(--gold) 50%, var(--bg));
+  --depth-t3-bg: color-mix(in srgb, var(--blue) 16%, var(--bg));
+  --depth-t3-text: var(--text);
+  --depth-t3-border: color-mix(in srgb, var(--blue) 44%, var(--bg));
+  --depth-t4-bg: var(--bg2);
+  --depth-t4-text: var(--text);
+  --depth-t4-border: var(--border2);
+  --depth-t5-bg: var(--bg);
+  --depth-t5-text: var(--text-muted);
+  --depth-t5-border: var(--border);
+  --depth-rise: var(--blue);
+  --depth-fall: var(--red);
   --depth-trade: var(--gold);
-  --depth-target-bg: rgba(200,168,75,0.07);
-  --depth-target-border: rgba(200,168,75,0.4);
+  --depth-target-bg: color-mix(in srgb, var(--gold) 8%, var(--bg));
+  --depth-target-border: var(--gold);
 }
-
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme]) {
-    --depth-rank-silver: #7b766d;
-    --depth-rank-bronze: #8a6230;
-    --depth-tooltip-bg: rgba(255, 255, 255, 0.98);
-    --depth-tooltip-text: var(--text);
-    --depth-t1-bg: #f8d9d9;
-    --depth-t1-text: #681414;
-    --depth-t1-border: #c88484;
-    --depth-t2-bg: #f5ded4;
-    --depth-t2-text: #74311f;
-    --depth-t2-border: #d09782;
-    --depth-t3-bg: #f2e5d8;
-    --depth-t3-text: #684426;
-    --depth-t3-border: #d1ad88;
-    --depth-t4-bg: #eee3d8;
-    --depth-t4-text: #5d4938;
-    --depth-t4-border: #c7ad92;
-    --depth-t5-bg: #e7e2dc;
-    --depth-t5-text: #5c554e;
-    --depth-t5-border: #c8beb3;
-    --depth-rise: #2f61a6;
-    --depth-fall: #a64242;
-    --depth-target-bg: rgba(154,122,40,0.10);
-    --depth-target-border: rgba(154,122,40,0.45);
-  }
-}
-
 :root[data-theme="light"] {
-  --depth-rank-silver: #7b766d;
-  --depth-rank-bronze: #8a6230;
-  --depth-tooltip-bg: rgba(255, 255, 255, 0.98);
-  --depth-tooltip-text: var(--text);
-  --depth-t1-bg: #f8d9d9;
-  --depth-t1-text: #681414;
-  --depth-t1-border: #c88484;
-  --depth-t2-bg: #f5ded4;
-  --depth-t2-text: #74311f;
-  --depth-t2-border: #d09782;
-  --depth-t3-bg: #f2e5d8;
-  --depth-t3-text: #684426;
-  --depth-t3-border: #d1ad88;
-  --depth-t4-bg: #eee3d8;
-  --depth-t4-text: #5d4938;
-  --depth-t4-border: #c7ad92;
-  --depth-t5-bg: #e7e2dc;
-  --depth-t5-text: #5c554e;
-  --depth-t5-border: #c8beb3;
-  --depth-rise: #2f61a6;
-  --depth-fall: #a64242;
-  --depth-target-bg: rgba(154,122,40,0.10);
-  --depth-target-border: rgba(154,122,40,0.45);
+  --depth-rise: #164e8e;
+  --depth-fall: #922530;
 }
 
 body {
@@ -414,31 +355,33 @@ tbody tr.team-target {
   .mobile-depth { display: block; }
 }
 </style>
+<link rel="stylesheet" href="assets/scorebook-tools.css">
 </head>
-<body class="utility-page">
+<body class="utility-page" data-tool="roster_depth">
 
 <div class="site-header">
   <div class="eyebrow">Backyard Dynasty Baseball &nbsp;&#183;&nbsp; Updated September 19, 2026 &nbsp;&#183;&nbsp; Time unavailable</div>
-  <h1>Roster Depth</h1>
+  <h1>Roster depth</h1>
   <p>Players by position and Oracle rank. Select a player to see their ranking history.</p>
 </div>
 
-<div class="card legend-card">
+<details class="card legend-card">
+  <summary>Oracle ranks, movement and trade block</summary>
   <div class="legend-row">
     <span class="legend-label">Oracle rank:</span>
     <span class="leg-pill"><span class="leg-swatch sw1"></span>#1–50 Elite</span>
     <span class="leg-pill"><span class="leg-swatch sw2"></span>#51–150 Core</span>
     <span class="leg-pill"><span class="leg-swatch sw3"></span>#151–300 Solid</span>
     <span class="leg-pill"><span class="leg-swatch sw4"></span>#301–500 Depth</span>
-    <span class="leg-pill"><span class="leg-swatch sw5"></span>#500+ Fringe</span>
+    <span class="leg-pill"><span class="leg-swatch sw5"></span>#501+ Fringe</span>
   </div>
   <div class="legend-row">
     <span class="legend-label">Movement:</span>
     <span class="leg-pill"><span class="leg-delta">Δ</span>Week-over-week rank change</span>
-    <span class="leg-pill"><span class="leg-move"><span class="leg-up">↑</span><span class="leg-down">↓</span></span>Risers and fallers shown on pills that moved 100+ spots</span>
+    <span class="leg-pill"><span class="leg-move"><span class="leg-up">↑</span><span class="leg-down">↓</span></span>Changes of 100+ places</span>
     <span class="leg-pill"><svg class="legend-swap" aria-hidden="true" focusable="false"><use href="assets/icons.svg#icon-arrows-swap"></use></svg> On trade block</span>
   </div>
-</div>
+</details>
 
 <div class="depth-shell">
 <div class="mobile-depth" id="mobileDepth" aria-label="Roster depth by team"></div>

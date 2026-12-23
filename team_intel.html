@@ -256,7 +256,7 @@
   text-transform: uppercase;
   border: 1px solid var(--border2);
   color: var(--text-mid);
-  background: rgba(255,255,255,0.02);
+  background: transparent;
 }
 .signal-chip.primary {
   color: var(--gold);
@@ -274,9 +274,9 @@
   background: var(--gold-tint-soft);
 }
 .signal-chip.primary.tier-stagnating {
-  color: #c8856e;
-  border-color: rgba(200,133,110,0.35);
-  background: rgba(200,133,110,0.08);
+  color: var(--red);
+  border-color: var(--border2);
+  background: transparent;
 }
 .signal-chip.primary.tier-rebuilding {
   color: var(--danger);
@@ -284,39 +284,39 @@
   background: var(--danger-tint-soft);
 }
 .signal-chip.needs {
-  color: #c8856e;
-  border-color: rgba(200,133,110,0.35);
-  background: rgba(200,133,110,0.08);
+  color: var(--red);
+  border-color: var(--border2);
+  background: transparent;
 }
 .signal-chip.surplus {
-  color: #98BDA4;
-  border-color: rgba(152,189,164,0.38);
-  background: rgba(152,189,164,0.12);
+  color: var(--gold);
+  border-color: var(--border2);
+  background: transparent;
 }
 .signal-chip.leverage {
-  color: #a7b8d8;
-  border-color: rgba(167,184,216,0.36);
-  background: rgba(167,184,216,0.12);
+  color: var(--blue);
+  border-color: var(--border2);
+  background: transparent;
 }
 .signal-chip.needs-bats {
-  color: #d5b467;
-  border-color: rgba(213,180,103,0.36);
-  background: rgba(213,180,103,0.1);
+  color: var(--text-mid);
+  border-color: var(--border2);
+  background: transparent;
 }
 .signal-chip.needs-pitching {
-  color: #86a9be;
-  border-color: rgba(134,169,190,0.36);
-  background: rgba(134,169,190,0.12);
+  color: var(--blue);
+  border-color: var(--border2);
+  background: transparent;
 }
 .signal-chip.needs-general {
-  color: #c6bba7;
-  border-color: rgba(198,187,167,0.28);
-  background: rgba(198,187,167,0.08);
+  color: var(--text-mid);
+  border-color: var(--border2);
+  background: transparent;
 }
 .signal-chip.hold {
   color: var(--text-muted);
-  border-color: rgba(122,120,114,0.3);
-  background: rgba(122,120,114,0.08);
+  border-color: var(--border2);
+  background: transparent;
 }
 table { width: 100%; min-width: 760px; border-collapse: collapse; font-size: 13px; }
 th {
@@ -333,7 +333,7 @@ th {
   position: relative;
   display: inline-block;
   cursor: help;
-  text-decoration: underline dotted rgba(200,168,75,0.55);
+  text-decoration: underline dotted var(--gold);
   text-underline-offset: 3px;
 }
 .th-hint::after {
@@ -346,7 +346,7 @@ th {
   padding: 8px 10px;
   border: 1px solid var(--border2);
   border-radius: 6px;
-  background: rgba(10,10,11,0.98);
+  background: var(--bg2);
   color: var(--text-mid);
   box-shadow: 0 14px 36px rgba(0,0,0,0.38);
   font-size: 11px;
@@ -386,23 +386,23 @@ td { padding: 10px 10px 10px 0; color: var(--text-mid); border-bottom: 1px solid
   color: var(--text-muted);
 }
 .cat-chip.tight-critical {
-  background: rgba(200,168,75,0.18);
-  border-color: rgba(200,168,75,0.45);
+  background: transparent;
+  border-color: var(--border2);
   color: var(--gold);
 }
 .cat-chip.tight-hot {
-  background: rgba(200,133,110,0.15);
-  border-color: rgba(200,133,110,0.45);
-  color: #c8856e;
+  background: transparent;
+  border-color: var(--border2);
+  color: var(--red);
 }
 .cat-chip.tight-watch {
-  background: rgba(93,125,181,0.14);
-  border-color: rgba(93,125,181,0.45);
-  color: #8ca7d4;
+  background: transparent;
+  border-color: var(--border2);
+  color: var(--blue);
 }
 .cat-chip.tight-loose {
-  background: rgba(122,120,114,0.15);
-  border-color: rgba(122,120,114,0.4);
+  background: transparent;
+  border-color: var(--border2);
   color: var(--text-muted);
 }
 .cat-overflow {
@@ -421,7 +421,7 @@ td { padding: 10px 10px 10px 0; color: var(--text-mid); border-bottom: 1px solid
 }
 .tier-contender { color: var(--success); }
 .tier-fringe { color: var(--gold-500); }
-.tier-stagnating { color: #c8856e; }
+.tier-stagnating { color: var(--red); }
 .tier-rebuilding { color: var(--danger); }
 .projected-table { min-width: 920px; }
 .proj-rank-badge {
@@ -433,7 +433,7 @@ td { padding: 10px 10px 10px 0; color: var(--text-mid); border-bottom: 1px solid
   padding: 0 8px;
   border-radius: 999px;
   border: 1px solid var(--border2);
-  background: rgba(255,255,255,0.03);
+  background: transparent;
   color: var(--text);
   font-family: var(--font-display);
   font-size: 17px;
@@ -441,18 +441,18 @@ td { padding: 10px 10px 10px 0; color: var(--text-mid); border-bottom: 1px solid
 }
 .proj-rank-badge.top {
   color: var(--gold);
-  border-color: rgba(200,168,75,0.38);
-  background: rgba(200,168,75,0.12);
+  border-color: var(--border2);
+  background: transparent;
 }
 .proj-rank-badge.chase {
-  color: #98BDA4;
-  border-color: rgba(152,189,164,0.34);
-  background: rgba(152,189,164,0.12);
+  color: var(--gold);
+  border-color: var(--border2);
+  background: transparent;
 }
 .proj-rank-badge.pack {
-  color: #c6bba7;
-  border-color: rgba(198,187,167,0.26);
-  background: rgba(198,187,167,0.08);
+  color: var(--text-mid);
+  border-color: var(--border2);
+  background: transparent;
 }
 .proj-team-cell {
   display: flex;
@@ -488,9 +488,9 @@ td { padding: 10px 10px 10px 0; color: var(--text-mid); border-bottom: 1px solid
   font-weight: 700;
   white-space: nowrap;
 }
-.proj-swing.up { color: #98BDA4; }
-.proj-swing.down { color: #8ea2b2; }
-.proj-swing.flat { color: #c6bba7; }
+.proj-swing.up { color: var(--gold); }
+.proj-swing.down { color: var(--red); }
+.proj-swing.flat { color: var(--text-mid); }
 .proj-read {
   min-width: 260px;
   font-size: 11px;
@@ -509,27 +509,27 @@ td { padding: 10px 10px 10px 0; color: var(--text-mid); border-bottom: 1px solid
   text-transform: uppercase;
   border: 1px solid var(--border2);
   color: var(--text-mid);
-  background: rgba(255,255,255,0.03);
+  background: transparent;
 }
 .proj-note-chip.push {
-  color: #98BDA4;
-  border-color: rgba(152,189,164,0.34);
-  background: rgba(152,189,164,0.11);
+  color: var(--gold);
+  border-color: var(--border2);
+  background: transparent;
 }
 .proj-note-chip.hold {
   color: var(--gold);
-  border-color: rgba(200,168,75,0.34);
-  background: rgba(200,168,75,0.1);
+  border-color: var(--border2);
+  background: transparent;
 }
 .proj-note-chip.watch {
-  color: #a7b8d8;
-  border-color: rgba(167,184,216,0.34);
-  background: rgba(167,184,216,0.1);
+  color: var(--blue);
+  border-color: var(--border2);
+  background: transparent;
 }
 .proj-note-chip.variance {
-  color: #c6bba7;
-  border-color: rgba(198,187,167,0.28);
-  background: rgba(198,187,167,0.08);
+  color: var(--text-mid);
+  border-color: var(--border2);
+  background: transparent;
 }
 .bar-list { display: flex; flex-direction: column; gap: 8px; }
 .bar-row {
@@ -639,13 +639,14 @@ td { padding: 10px 10px 10px 0; color: var(--text-mid); border-bottom: 1px solid
   .bar-legend { padding-left: 122px; }
 }
 </style>
+<link rel="stylesheet" href="assets/scorebook-tools.css">
 </head>
-<body class="utility-page">
+<body class="utility-page" data-tool="team_intel">
 
 <div class="site-header">
   <div class="eyebrow"><a href="index.html" style="color:inherit;text-decoration:none;">Backyard Dynasty Baseball &nbsp;&#183;&nbsp; 2026 Season</a></div>
-  <h1>Team Intel</h1>
-  <p>Roster value, age, and projected standings for each team.</p>
+  <h1>Team intel</h1>
+  <p id="intelSnapshot">Roster value, age, and projected standings for each team.</p>
 </div>
 
 <div class="charts-section">
@@ -653,17 +654,18 @@ td { padding: 10px 10px 10px 0; color: var(--text-mid); border-bottom: 1px solid
     <a href="#overview">Overview</a>
     <a href="#contention">Contention</a>
     <a href="#projection">Projection</a>
-    <a href="#trade-strategy">Trade Strategy</a>
+    <a href="#trade-strategy">Trade strategy</a>
   </nav>
   <section class="intel-mode" id="overview" aria-labelledby="overview-heading">
   <div class="chart-block">
-    <h2 id="overview-heading">Overview: Roster Age vs. Oracle Value</h2>
+    <h2 id="overview-heading">Roster age vs. Oracle value</h2>
+    <p class="section-copy">Numbers show Oracle rank. Select a team to inspect its value and roster.</p>
     <div class="scatter-wrap">
-      <svg id="scatterSvg" class="scatter-canvas"></svg>
+      <svg id="scatterSvg" class="scatter-canvas" aria-label="Oracle value by average roster age"></svg>
     </div>
   </div>
   <div class="chart-block">
-    <h2>League Analytics</h2>
+    <h2>MLB and farm value</h2>
     <p class="section-copy">Total Oracle roster value by team, split between active MLB roster value and farm-system depth.</p>
     <div class="bar-list" id="barChart"></div>
     <div class="bar-legend">
@@ -674,18 +676,20 @@ td { padding: 10px 10px 10px 0; color: var(--text-mid); border-bottom: 1px solid
   </section>
   <section class="intel-mode" id="contention" aria-labelledby="contention-heading">
   <div class="chart-block">
-    <h2 id="contention-heading">Contention: Roto Contention Board</h2>
+    <h2 id="contention-heading">Roto contention</h2>
+    <details class="intel-glossary"><summary>How to read the contention board</summary>
     <div class="intel-help">
       <div class="help-card"><div class="help-title">Tier</div><div class="help-copy">Active chase band means close enough to first place to move into the title race: Contender, Fringe, Stagnating, or Rebuilding.</div></div>
       <div class="help-card"><div class="help-title">Reachable Points</div><div class="help-copy">Categories where a team is within 2.0 points of the next team up, making the next standings point realistically attainable. Higher totals usually mean a team is more live and competitive in the current race.</div></div>
-      <div class="help-card"><div class="help-title">Luck Delta</div><div class="help-copy">Actual roto points minus expectation from tight category clusters. Positive means results are running ahead of that baseline. Negative means if you set your lineup you'd be doing better.</div></div>
+      <div class="help-card"><div class="help-title">Luck Delta</div><div class="help-copy">Actual roto points minus expectation from tight category clusters. Positive means results are running ahead of that baseline. Negative means results trail that baseline.</div></div>
       <div class="help-card"><div class="help-title">Volatility</div><div class="help-copy">Movement from rank changes and category swings during the season. A lower value means more stable performance.</div></div>
     </div>
+    </details>
     <div class="intel-grid" id="intelCards"></div>
     <div class="table-wrap">
       <table class="table">
         <thead>
-          <tr><th>Team</th><th><span class="th-hint" tabindex="0" data-tooltip="Active chase band means close enough to first place to move into the title race: Contender, Fringe, Stagnating, or Rebuilding.">Tier</span></th><th><span class="th-hint" tabindex="0" data-tooltip="Current roto points behind first place. Lower means closer to the title race.">Points Back</span></th><th><span class="th-hint" tabindex="0" data-tooltip="Categories where a team is within 2.0 points of the next team up, making the next standings point realistically attainable. Higher totals usually mean a team is more live and competitive in the current race.">Reachable Points</span></th><th><span class="th-hint" tabindex="0" data-tooltip="The three category lanes where the standings gaps are tightest and most likely to swing.">Tight Categories (Top 3)</span></th><th><span class="th-hint" tabindex="0" data-tooltip="Actual roto points minus expectation from tight category clusters. Positive means results are running ahead of that baseline. Negative means if you set your lineup you'd be doing better.">Luck Delta</span></th><th><span class="th-hint" tabindex="0" data-tooltip="Movement from rank changes and category swings during the season. A lower value means more stable performance.">Volatility</span></th></tr>
+          <tr><th>Team</th><th><span class="th-hint" tabindex="0" data-tooltip="Active chase band means close enough to first place to move into the title race: Contender, Fringe, Stagnating, or Rebuilding.">Tier</span></th><th><span class="th-hint" tabindex="0" data-tooltip="Current roto points behind first place. Lower means closer to the title race.">Points Back</span></th><th><span class="th-hint" tabindex="0" data-tooltip="Categories where a team is within 2.0 points of the next team up, making the next standings point realistically attainable. Higher totals usually mean a team is more live and competitive in the current race.">Reachable Points</span></th><th><span class="th-hint" tabindex="0" data-tooltip="The three category lanes where the standings gaps are tightest and most likely to swing.">Tight Categories (Top 3)</span></th><th><span class="th-hint" tabindex="0" data-tooltip="Actual roto points minus expectation from tight category clusters. Positive means results are running ahead of that baseline. Negative means results trail that baseline.">Luck Delta</span></th><th><span class="th-hint" tabindex="0" data-tooltip="Movement from rank changes and category swings during the season. A lower value means more stable performance.">Volatility</span></th></tr>
         </thead>
         <tbody id="intelBody"></tbody>
       </table>
@@ -694,14 +698,16 @@ td { padding: 10px 10px 10px 0; color: var(--text-mid); border-bottom: 1px solid
   </section>
   <section class="intel-mode" id="projection" aria-labelledby="projection-heading">
   <div class="chart-block">
-    <h2 id="projection-heading">Projection: Projected Final Standings</h2>
-    <p class="section-copy">Directional finish forecast built from today’s roto points plus a rest-of-season projection of each team’s active roster. Injured-list and minor-league players are excluded, so paper depth does not inflate a this-year read. It is a weighted read, not a simulation.</p>
+    <h2 id="projection-heading">Projected final standings</h2>
+    <p class="section-copy">Forecasts combine roto points with projected production from active players. Injured-list and minor-league players are excluded.</p>
+    <details class="intel-glossary"><summary>How projections work</summary>
     <div class="intel-help">
       <div class="help-card"><div class="help-title">Baseline</div><div class="help-copy">Starts from today’s roto points, then moves each team up or down from that base.</div></div>
       <div class="help-card"><div class="help-title">Projection</div><div class="help-copy">Rest-of-season SGP summed across active MLB players (IL and minors excluded) sets the direction and size of each team’s move.</div></div>
       <div class="help-card"><div class="help-title">Regression</div><div class="help-copy">Luck and recent swings do not move the projected point; they only widen or tighten the finish range.</div></div>
       <div class="help-card"><div class="help-title">Range</div><div class="help-copy">Higher volatility and bigger luck gaps widen the finish band around the projected point.</div></div>
     </div>
+    </details>
     <div class="intel-grid" id="projectionCards"></div>
     <div class="table-wrap">
       <table class="projected-table">
@@ -715,14 +721,16 @@ td { padding: 10px 10px 10px 0; color: var(--text-mid); border-bottom: 1px solid
   </section>
   <section class="intel-mode" id="trade-strategy" aria-labelledby="trade-heading">
   <div class="chart-block">
-    <h2 id="trade-heading">Trade Strategy: Archetypes · Next Move · Trade Posture</h2>
-    <p class="section-copy">One card per team with the cleanest editorial read on roster shape, the clearest action to consider next, and the most obvious deal angle.</p>
+    <h2 id="trade-heading">Trade strategy</h2>
+    <p class="section-copy">Compare each roster’s strengths, needs and potential trade targets.</p>
+    <details class="intel-glossary"><summary>Trade terms</summary>
     <div class="intel-card-grid">
       <div class="card"><div class="help-title">Archetypes</div><div class="help-copy">Roster-shape tags only. These describe how the build behaves without repeating the contention tier.</div></div>
       <div class="card"><div class="help-title">Next Move</div><div class="help-copy">A short editorial read on the roster’s clearest action, based on category pressure, roster shape, and timing.</div></div>
       <div class="card"><div class="help-title">Trade Posture</div><div class="help-copy">The most obvious deal signal right now: what to target, what can be moved, and how aggressive the team can afford to be.</div></div>
       <div class="card"><div class="help-title">Outlook</div><div class="help-copy">A slower-moving read on direction: pushing to win now, soft retooling, building through the farm, or protecting a narrow edge.</div></div>
     </div>
+    </details>
     <div class="team-board-grid" id="teamBoards"></div>
   </div>
   </section>
@@ -1032,19 +1040,17 @@ function buildScatter() {
     textMid:   _cs.getPropertyValue('--text-mid').trim()  || 'var(--t-secondary)',
     gold:      _cs.getPropertyValue('--gold').trim()      || 'var(--gold-500)',
     bg:        _cs.getPropertyValue('--bg').trim()        || 'var(--bg-base)',
-    text:      _cs.getPropertyValue('--text').trim()      || 'var(--t-primary)',
-    mlb:       _cs.getPropertyValue('--success').trim()   || 'currentColor',
-    farm:      _cs.getPropertyValue('--prospect').trim()  || 'currentColor',
     origin:    _cs.getPropertyValue('--t-tertiary').trim() || 'currentColor',
   };
   const W = svg.parentElement.clientWidth;
-  const H = Math.max(380, Math.min(520, W * 0.58));
+  const compact = W < 560;
+  const H = compact ? 390 : Math.max(420, Math.min(520, W * 0.58));
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
   svg.setAttribute('width', W);
   svg.setAttribute('height', H);
   svg.innerHTML = '';
 
-  const PAD = {top: 48, right: 48, bottom: 52, left: 64};
+  const PAD = compact ? {top: 36, right: 20, bottom: 58, left: 42} : {top: 44, right: 38, bottom: 52, left: 54};
   const plotW = W - PAD.left - PAD.right;
   const plotH = H - PAD.top - PAD.bottom;
 
@@ -1056,10 +1062,11 @@ function buildScatter() {
     t.total,
     isFiniteNumber(t.scatter_move?.previous_total_value) ? Number(t.scatter_move.previous_total_value) : null,
   ].filter(v => v !== null));
-  const minAge = Math.min(...ages) - 0.5;
-  const maxAge = Math.max(...ages) + 0.5;
-  const minVal = 0;
-  const maxVal = Math.max(...vals) * 1.08;
+  const minAge = Math.min(27, ...ages) - 0.5;
+  const maxAge = Math.max(30, ...ages) + 0.5;
+  // Give clustered teams room without clipping the 25k threshold.
+  const minVal = Math.max(0, Math.floor(Math.min(...vals, 25000) / 5000) * 5000 - 5000);
+  const maxVal = Math.max(30000, ...vals) * 1.08;
 
   // Editorial thresholds — not midpoints of data range
   const midAge = 28.5;
@@ -1098,10 +1105,10 @@ function buildScatter() {
     { x: qMidX,    y: qMidY,    w: PAD.left + plotW - qMidX,  h: PAD.top + plotH - qMidY,   fill: 'var(--danger)', label: 'AGING OUT'  },
   ];
 
-  // Center each label within its quadrant
+  // Keep quadrant labels away from the densest part of the plot.
   quadrants.forEach(q => {
     q.lx = q.x + q.w / 2;
-    q.ly = q.y + q.h / 2;
+    q.ly = q.y === PAD.top ? PAD.top - 17 : PAD.top + plotH - 12;
   });
 
   quadrants.forEach(q => {
@@ -1118,9 +1125,8 @@ function buildScatter() {
     lbl.setAttribute('font-family', '-apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif');
     lbl.setAttribute('font-size', '11');
     lbl.setAttribute('font-weight', '700');
-    lbl.setAttribute('letter-spacing', '0.12em');
-    lbl.setAttribute('fill', q.fill);
-    lbl.setAttribute('opacity', '0.25');
+    lbl.setAttribute('letter-spacing', compact ? '0' : '0.08em');
+    lbl.setAttribute('fill', cv.textMid);
     lbl.textContent = q.label;
     svg.appendChild(lbl);
   });
@@ -1136,7 +1142,7 @@ function buildScatter() {
   };
 
   // Horizontal gridlines at value intervals
-  for (let v = 0; v <= maxVal; v += 5000) {
+  for (let v = minVal; v <= maxVal; v += 5000) {
     const y = scaleY(v);
     if (y >= PAD.top && y <= PAD.top + plotH) {
       mkLine(PAD.left, y, PAD.left + plotW, y);
@@ -1171,7 +1177,8 @@ function buildScatter() {
   };
 
   // X axis — age ticks
-  for (let a = Math.ceil(minAge * 2) / 2; a <= maxAge; a += 0.5) {
+  const tick = Math.max(0.5, Math.ceil((maxAge - minAge) * 76 / plotW) / 2);
+  for (let a = Math.ceil(minAge / tick) * tick; a <= maxAge; a += tick) {
     const x = scaleX(a);
     if (x >= PAD.left && x <= PAD.left + plotW) {
       mkText(a.toFixed(1), x, PAD.top + plotH + 20);
@@ -1180,7 +1187,7 @@ function buildScatter() {
   mkText('Average Age', PAD.left + plotW / 2, H - 6, 'middle', 12, cv.textDead);
 
   // Y axis — value ticks
-  for (let v = 0; v <= maxVal; v += 5000) {
+  for (let v = minVal; v <= maxVal; v += 5000) {
     const y = scaleY(v);
     if (y >= PAD.top && y <= PAD.top + plotH) {
       mkText(`${(v / 1000).toFixed(0)}k`, PAD.left - 10, y + 4, 'end', 12);
@@ -1188,7 +1195,7 @@ function buildScatter() {
   }
 
   // --- Phase 1: Compute all dot positions ---
-  const DOT_R  = 8;
+  const DOT_R = 9;
   const CHAR_W = W < 560 ? 6.2 : 7.0;
   const MAX_LABEL_CHARS = W < 520 ? 12 : W < 760 ? 15 : 18;
 
@@ -1214,7 +1221,7 @@ function buildScatter() {
     };
   });
 
-  const labels = resolveScatterLabels(dots, {
+  const labels = W < 320 ? [] : resolveScatterLabels(dots, {
     left: PAD.left + 8,
     right: PAD.left + plotW - 8,
     top: PAD.top + 8,
@@ -1282,19 +1289,21 @@ function buildScatter() {
 
     const c = document.createElementNS(ns, 'circle');
     c.setAttribute('cx', d.cx); c.setAttribute('cy', d.cy); c.setAttribute('r', DOT_R);
-    c.setAttribute('fill', cv.mlb); c.setAttribute('stroke', cv.farm); c.setAttribute('stroke-width', '1.5');
+    c.setAttribute('fill', cv.gold); c.setAttribute('stroke', cv.bg); c.setAttribute('stroke-width', '1.5');
     g.appendChild(c);
 
     const rk = document.createElementNS(ns, 'text');
     rk.setAttribute('x', d.cx); rk.setAttribute('y', d.cy + 4.5);
     rk.setAttribute('text-anchor', 'middle');
     rk.setAttribute('font-family', '-apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif');
-    rk.setAttribute('font-size', '10'); rk.setAttribute('font-weight', '700'); rk.setAttribute('fill', cv.text);
+    rk.setAttribute('font-size', '10'); rk.setAttribute('font-weight', '700'); rk.setAttribute('fill', cv.bg);
     rk.textContent = d.t.oracle_rank;
     g.appendChild(rk);
 
     const hit = document.createElementNS(ns, 'circle');
-    hit.setAttribute('cx', d.cx); hit.setAttribute('cy', d.cy); hit.setAttribute('r', 22);
+    hit.setAttribute('cx', d.cx); hit.setAttribute('cy', d.cy); // Keep one nearby team's hit area from covering another team's center.
+    const nearest = Math.min(...dots.filter(other => other !== d).map(other => Math.hypot(d.cx-other.cx, d.cy-other.cy)));
+    hit.setAttribute('r', clamp(nearest / 2, DOT_R, 22));
     hit.setAttribute('fill', 'transparent');
     g.appendChild(hit);
 
@@ -1376,7 +1385,7 @@ function buildValueBars() {
   sorted.forEach(t => {
     const mlbPct = (t.mlb / maxVal * 100).toFixed(1);
     const farmPct = (t.farm / maxVal * 100).toFixed(1);
-    const shortName = t.name.length > 18 ? t.name.slice(0, 17) + '…' : t.name;
+
     const row = document.createElement('a');
     row.className = 'bar-row';
     row.href = rosterDepthHref(t.name);
@@ -1387,7 +1396,7 @@ function buildValueBars() {
     rankSpan.className = 'rank-num';
     rankSpan.textContent = '#' + t.oracle_rank;
     labelDiv.appendChild(rankSpan);
-    labelDiv.appendChild(document.createTextNode(shortName));
+    labelDiv.appendChild(document.createTextNode(t.name));
 
     const trackDiv = document.createElement('div');
     trackDiv.className = 'bar-track';
@@ -1811,6 +1820,7 @@ Promise.all([fetchOraclePublic(), fetchStandingsData().catch(() => null)]).then(
   renderTeamBoards(teams);
   const footer = document.getElementById('footerEl');
   if (footer) {
+    if (data.snapshot_date) document.getElementById('intelSnapshot').textContent = 'League snapshot · ' + formatOracleDate(data.snapshot_date);
     footer.textContent = `Last updated: ${formatOracleDate(data.generated_at || data.generated)} · Snapshot ${formatOracleDate(data.snapshot_date)}.`;
   }
 }).catch((err) => {
