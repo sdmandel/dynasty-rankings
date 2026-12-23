@@ -37,7 +37,10 @@ jobs:
       - name: Setup Pages
         if: inputs.upload_pages
         uses: actions/configure-pages@v6
-      - name: Upload the exact tested checkout
+      - name: Version dashboard CSS and JavaScript for returning visitors
+        if: inputs.upload_pages
+        run: python scripts/version_assets.py
+      - name: Upload the tested Pages artifact
         if: inputs.upload_pages
         uses: actions/upload-pages-artifact@v5
         with:
