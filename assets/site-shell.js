@@ -158,9 +158,8 @@
     theme.appendChild(button);
     return button;
   });
+  let current = "auto";
   function syncThemeButtons() {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    const current = saved === "dark" || saved === "light" ? saved : "auto";
     themeButtons.forEach((button) => {
       const active = button.dataset.mode === current;
       button.classList.toggle("active", active);
@@ -174,18 +173,22 @@
     if (mqListener) mq.removeEventListener("change", mqListener);
     mqListener = null;
     if (mode === "auto") {
-      localStorage.removeItem(STORAGE_KEY);
       useSystemTheme();
       mqListener = () => { useSystemTheme(); syncThemeButtons(); };
       mq.addEventListener("change", mqListener);
     } else {
       document.documentElement.dataset.theme = mode;
-      localStorage.setItem(STORAGE_KEY, mode);
     }
+    current = mode;
+    try {
+      if (mode === "auto") localStorage.removeItem(STORAGE_KEY);
+      else localStorage.setItem(STORAGE_KEY, mode);
+    } catch { /* Keep the preference for this page only. */ }
     syncThemeButtons();
   }
   themeButtons.forEach((button) => button.addEventListener("click", () => applyTheme(button.dataset.mode)));
-  const savedTheme = localStorage.getItem(STORAGE_KEY);
+  let savedTheme;
+  try { savedTheme = localStorage.getItem(STORAGE_KEY); } catch { /* Storage blocked. */ }
   applyTheme(savedTheme === "dark" || savedTheme === "light" ? savedTheme : "auto");
   inner.appendChild(theme);
 

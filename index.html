@@ -5,20 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚾</text></svg>">
 <link rel="apple-touch-icon" href="https://baseball.stephenmandella.com/preview.png">
-<title>Backyard Dynasty Baseball — 2026</title>
+<title>Backyard Dynasty Baseball — 2027 Offseason</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <meta name="description" content="Standings, rosters, rankings, and rules for Backyard Dynasty Baseball.">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
-<meta property="og:title" content="The Hub — Backyard Dynasty Baseball 2026">
+<meta property="og:title" content="The Hub — Backyard Dynasty Baseball 2027 Offseason">
 <meta property="og:description" content="Standings, rosters, rankings, and rules for Backyard Dynasty Baseball.">
 <meta property="og:url" content="https://baseball.stephenmandella.com">
 <meta property="og:image" content="https://baseball.stephenmandella.com/preview_hub.png">
 <meta name="twitter:image" content="https://baseball.stephenmandella.com/preview_hub.png">
 <meta property="og:site_name" content="Backyard Dynasty Baseball">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="The Hub — Backyard Dynasty Baseball 2026">
+<meta name="twitter:title" content="The Hub — Backyard Dynasty Baseball 2027 Offseason">
 <meta name="twitter:description" content="Standings, rosters, rankings, and rules for Backyard Dynasty Baseball.">
 <link rel="alternate" type="application/json" href="https://baseball.stephenmandella.com/data/site_manifest.json" title="Site Data Index JSON">
 <meta name="agent-data" content="https://baseball.stephenmandella.com/data/site_manifest.json">
@@ -27,7 +27,21 @@
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/site-shell.css">
 <link rel="stylesheet" href="assets/nav.css">
+<script defer src="assets/ask-backyard.js"></script>
 <style>
+#backyard { margin-bottom: 30px; }
+#backyard label { display:block; font-size:20px; font-weight:700; margin-bottom:10px; }
+#backyard .query { display:flex; gap:8px; }
+#backyard input, #backyard button { font:inherit; border-radius:6px; padding:11px; }
+#backyard input { min-width:0; flex:1; background:var(--bg2); border:1px solid var(--text-muted); color:var(--text); font-size:16px; }
+#backyard button { cursor:pointer; border:0; background:var(--text); color:var(--bg); font-weight:600; }
+#backyard .examples { display:flex; flex-wrap:wrap; gap:0 16px; }
+#backyard .examples button { padding:10px 0; background:none; color:var(--text-mid); font-size:13px; text-decoration:underline; text-underline-offset:3px; }
+#backyard :focus-visible { outline:2px solid var(--gold); outline-offset:2px; }
+#answer { font-size:15px; line-height:1.55; overflow-wrap:anywhere; }
+#answer a { display:block; color:var(--text); padding:9px 0; border-bottom:1px solid var(--border); }
+#answer p { color:var(--text-mid); margin:8px 0; }
+
 .header-links {
   display: flex;
   flex-wrap: wrap;
@@ -516,6 +530,19 @@
 </div>
 
 <main class="nav-section" id="main-content">
+  <form id="backyard" hidden role="search" aria-label="League assistant">
+    <label for="question">Ask Backyard</label>
+    <div class="query">
+      <input id="question" type="search" placeholder="Player, team or league rule" maxlength="120" required>
+      <button type="submit">Ask</button>
+    </div>
+    <div class="examples">
+      <button type="button">Who owns Soto?</button>
+      <button type="button">Free agents at SS</button>
+      <button type="button">Can I trade picks?</button>
+    </div>
+    <div id="answer" role="status" aria-live="polite" aria-atomic="true"></div>
+  </form>
   <div class="section-label">The 2027 Offseason</div>
   <a href="rules.html" class="card offseason-rules" id="offseasonRules">
     <div class="card-title">2027 League Rules</div>

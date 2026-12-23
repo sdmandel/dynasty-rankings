@@ -117,6 +117,25 @@ def main():
         page.wait_for_selector(".row-pinned")
         assert page.locator(".row-pinned .player-link").all_text_contents() == ["Juan Soto"]
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.goto("https://audit.invalid/index.html")
+        assert page.locator(".global-nav").is_visible()
+        page.locator('[data-mode="dark"]').click()
+        assert page.locator("html").get_attribute("data-theme") == "dark"
+        assert "data/dynasty_rankings_latest.json" not in requests[requests.index("index.html"):]
+        def ask(query, expected):
+            page.fill("#question", query)
+            page.press("#question", "Enter")
+            page.wait_for_function("s => document.querySelector('#answer').textContent.includes(s)", arg=expected)
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        ask("Can I trade FYPD picks?", "Future-pick trades")
+        ask("Scoring categories", "OPS")
+        ask("When are offseason dues due?", "$30")
+        ask("Who owns Soto?", "Juan Soto")
+        assert "Ownership" in page.inner_text("#answer")
+        ask("Free agents at SS", "Unowned")
+        assert all("SS" in text and "Unowned" in text for text in page.locator("#answer a").all_text_contents())
+        ask("Sam roster", "found")
+        assert all(text.endswith("· Sam") for text in page.locator("#answer a").all_text_contents())
         assert not errors, errors
         print(json.dumps({"rankings_nodes": nodes, "simple_cells": cells,
                           "initial_4x_cpu_ms": initial_ms, "search_4x_cpu_ms": search_ms,

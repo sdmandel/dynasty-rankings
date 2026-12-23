@@ -1,5 +1,6 @@
 (function() {
-  var t = localStorage.getItem('pr-theme');
+  var t;
+  try { t = localStorage.getItem('pr-theme'); } catch { /* Use system theme. */ }
   document.documentElement.dataset.theme =
     (t === 'dark' || t === 'light')
       ? t
