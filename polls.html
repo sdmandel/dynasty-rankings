@@ -347,13 +347,12 @@
 }
 </style>
 </head>
-<body>
+<body class="utility-page">
 
 <div class="site-header">
   <div class="eyebrow" id="pollEyebrow">League Votes</div>
-  <h1>League<br><span>Votes</span></h1>
-  <div class="divider"></div>
-  <p id="pollDescription">Offseason proposals, one ballot per manager, and live results that update as votes come in.</p>
+  <h1>League Votes</h1>
+  <p id="pollDescription">One ballot per manager.</p>
 </div>
 
 <div class="page">
@@ -364,7 +363,7 @@
       <div class="summary-card">
         <div class="panel-label">Ballot</div>
         <div class="value" id="pollTitle">League Votes</div>
-        <div class="meta">Current poll loaded from local site data.</div>
+        <div class="meta">One ballot per manager.</div>
       </div>
       <div class="summary-card">
         <div class="panel-label">Opens</div>
@@ -383,7 +382,7 @@
         <div class="panel" id="authPanel">
           <div class="panel-label">Manager Ballot</div>
           <div class="auth-copy">
-            Each manager should get a unique ballot link or code. That token is the validation layer. It is cleaner than asking people to type their name and easier to lock to one response.
+            Enter the ballot code sent by the commissioner.
           </div>
           <div class="auth-row">
             <input id="ballotCode" class="auth-input" type="text" placeholder="Paste ballot code">
@@ -393,15 +392,6 @@
           <div id="backendNote" class="backend-note"></div>
         </div>
 
-        <div class="panel">
-          <div class="panel-label">Validation Model</div>
-          <ul class="rule-list">
-            <li>One generated token per manager per poll.</li>
-            <li>Backend resolves token to a single manager identity.</li>
-            <li>Unique database constraint blocks duplicate manager ballots.</li>
-            <li>Optional resubmission means edits overwrite prior answers until the deadline.</li>
-          </ul>
-        </div>
       </aside>
 
       <main class="content-col">
@@ -424,7 +414,7 @@
 </div>
 
 <div class="site-footer">
-  Native static page, local question file, external vote storage. The page stays simple because the backend only has to do three things: resolve a ballot token, accept a ballot, and return aggregates.
+  Contact the commissioner if you need a ballot code.
 </div>
 
 <script>

@@ -40,12 +40,11 @@ body { background: var(--bg); color: var(--text); font-family: var(--font-text);
 @media (max-width: 680px) { .content,.site-footer{padding-left:20px;padding-right:20px;} .feed-row{grid-template-columns:1fr; gap:8px;} .feed-team{text-align:left;} }
 </style>
 </head>
-<body>
+<body class="utility-page">
 <div class="site-header">
   <div class="eyebrow">Backyard Dynasty Baseball &nbsp;&#183;&nbsp; 2026 Season</div>
-  <h1>League<br><span>Feed</span></h1>
-  <div class="divider"></div>
-  <p>Chronological league feed covering transactions and standings movement. No realtime infra required; refreshed from local exports.</p>
+  <h1>League Feed</h1>
+  <p>Transactions and standings changes, newest first.</p>
 </div>
 <div class="content">
   <div id="loadingMsg" class="state-msg" role="status" aria-live="polite">Loading feed…</div>

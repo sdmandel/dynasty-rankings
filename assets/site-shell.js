@@ -27,11 +27,9 @@
         const week = latest[1].week;
         if (card.getAttribute("href") === `week${week}_power_rankings.html`) return;
         card.href = `week${week}_power_rankings.html`;
-        card.querySelector(".card-eyebrow").textContent = `Latest · Week ${week}`;
-        card.querySelector(".card-deck").textContent = "Calculated rankings for all 12 teams, with movement and standings points.";
         if (latest[1].published_at) {
           const published = new Date(latest[1].published_at);
-          card.querySelector(".card-meta").textContent = published.toLocaleDateString("en-US", { timeZone: "America/Chicago", month: "long", day: "numeric", year: "numeric" });
+          card.querySelector(".card-meta").textContent = `Week ${week} · ` + published.toLocaleDateString("en-US", { timeZone: "America/Chicago", month: "long", day: "numeric", year: "numeric" });
         }
       }).catch(() => {}); // Retain the server-rendered card when offline.
   }

@@ -8,18 +8,18 @@
 <title>Backyard Dynasty Baseball — 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<meta name="description" content="Oracle-powered dynasty fantasy baseball hub. Power rankings, roster depth, and league analytics for all 12 teams.">
+<meta name="description" content="Standings, rosters, rankings, and rules for Backyard Dynasty Baseball.">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
 <meta property="og:title" content="The Hub — Backyard Dynasty Baseball 2026">
-<meta property="og:description" content="Oracle-powered dynasty fantasy baseball hub. Power rankings, roster depth, and league analytics for all 12 teams.">
+<meta property="og:description" content="Standings, rosters, rankings, and rules for Backyard Dynasty Baseball.">
 <meta property="og:url" content="https://baseball.stephenmandella.com">
 <meta property="og:image" content="https://baseball.stephenmandella.com/preview_hub.png">
 <meta name="twitter:image" content="https://baseball.stephenmandella.com/preview_hub.png">
 <meta property="og:site_name" content="Backyard Dynasty Baseball">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="The Hub — Backyard Dynasty Baseball 2026">
-<meta name="twitter:description" content="Oracle-powered dynasty fantasy baseball hub. Power rankings, roster depth, and league analytics for all 12 teams.">
+<meta name="twitter:description" content="Standings, rosters, rankings, and rules for Backyard Dynasty Baseball.">
 <link rel="alternate" type="application/json" href="https://baseball.stephenmandella.com/data/site_manifest.json" title="Site Data Index JSON">
 <meta name="agent-data" content="https://baseball.stephenmandella.com/data/site_manifest.json">
 <script src="assets/fouc-prevention.js"></script>
@@ -29,61 +29,18 @@
 <link rel="stylesheet" href="assets/nav.css">
 <style>
 .header-links {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(170px, 260px));
-  gap: 10px;
-  align-items: stretch;
-  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  margin-bottom: 40px;
 }
 .header-link {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 12px;
-  align-items: center;
-  min-height: 62px;
-  padding: 13px 15px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--bg2);
-  color: var(--text);
+  padding: 4px 0;
+  color: var(--text-mid);
   text-decoration: none;
-  transition: border-color 0.15s, background 0.15s, transform 0.15s;
+  font-size: 14px;
 }
-.header-link:hover {
-  border-color: var(--gold-dim);
-  background: var(--bg-hover);
-  transform: translateY(-1px);
-}
-html[data-theme="light"] .header-link:hover {
-  border-color: var(--border2);
-  background: var(--bg-hover);
-}
-.header-link-title {
-  display: block;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.11em;
-  line-height: 1.2;
-  text-transform: uppercase;
-  color: var(--gold);
-  margin-bottom: 4px;
-}
-.header-link-meta {
-  display: block;
-  color: var(--text-muted);
-  font-size: 12px;
-  line-height: 1.35;
-}
-.header-link-arrow {
-  color: var(--text-dead);
-  font-size: 18px;
-  line-height: 1;
-  transition: color 0.15s, transform 0.15s;
-}
-.header-link:hover .header-link-arrow {
-  color: var(--gold);
-  transform: translateX(2px);
-}
+.header-link:hover { color: var(--gold); text-decoration: underline; }
 .card:focus-visible,
 .tool-tile:focus-visible,
 .leaderboard-title:focus-visible,
@@ -97,14 +54,30 @@ html[data-theme="light"] .header-link:hover {
 }
 
 .offseason-rules { display: block; margin-bottom: 40px; }
-.offseason-facts { display: flex; flex-wrap: wrap; gap: 12px 32px; margin: 22px 0; color: var(--text-muted); font-size: 13px; }
+.offseason-facts { display: flex; flex-wrap: wrap; gap: 12px 32px; margin: 16px 0 0; color: var(--text-muted); font-size: 13px; }
 .offseason-facts strong { display: block; color: var(--gold); font-size: 20px; }
+
+.key-dates { margin-bottom: 40px; }
+.key-dates h2 { margin: 0 0 8px; font-size: 20px; color: var(--text); }
+.calendar-note, .calendar-sources { color: var(--text-muted); font-size: 12px; line-height: 1.6; }
+.calendar-note { margin: 0 0 16px; }
+.calendar-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+.calendar-column h3 { margin: 0 0 8px; color: var(--gold); font-size: 13px; }
+.calendar-list { list-style: none; margin: 0; padding: 0; }
+.calendar-list li { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.calendar-date { color: var(--gold); font-size: 13px; font-weight: 700; }
+.calendar-event { color: var(--text-mid); font-size: 13px; line-height: 1.5; }
+.calendar-event small { display: block; color: var(--text-muted); font-size: 12px; }
+.calendar-sources { margin: 14px 0 0; }
+.calendar-sources a { color: var(--text-mid); text-underline-offset: 3px; }
+.calendar-sources a:hover { color: var(--gold); }
+.calendar-sources a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 
 /* ── NAV CARDS ── */
 .nav-section {
   max-width: 1100px;
   margin: 0 auto;
-  padding: 40px 40px 0;
+  padding: 28px 40px 0;
 }
 .section-label {
   font-size: 10px;
@@ -289,13 +262,24 @@ html[data-theme="light"] .header-link:hover {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 16px;
-  align-items: stretch;
-  margin-bottom: 48px;
+  align-items: start;
+  margin-bottom: 36px;
 }
-.this-week-grid .card,
-.this-week-grid .tool-tile {
-  min-height: 100%;
+.this-week-grid .tile-preview { height: auto; padding: 0 18px 18px; }
+.this-week-grid .tile-footer { border: 0; padding-bottom: 12px; }
+.season-link { margin-bottom: 36px; }
+.team-tools-grid { gap: 0 32px; }
+.team-tools-grid .card {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  padding: 18px 0;
 }
+.team-tools-grid .card-title { font-size: 18px; letter-spacing: 0; margin-bottom: 5px; }
+.team-tools-grid .card:hover .card-title { color: var(--gold); }
+.card.featured .card-meta { font-size: 13px; }
+.card-title { letter-spacing: 0; }
 .tool-tile {
   display: flex;
   flex-direction: column;
@@ -507,6 +491,7 @@ html[data-theme="light"] .header-link:hover {
   }
 }
 @media (max-width: 680px) {
+  .calendar-columns { grid-template-columns: 1fr; gap: 24px; }
   .site-header, .nav-section, .site-footer {
     padding-left: 20px; padding-right: 20px;
   }
@@ -522,49 +507,68 @@ html[data-theme="light"] .header-link:hover {
 }
 </style>
 </head>
-<body>
+<body class="hub-page">
 
 <div class="site-header">
-  <div class="eyebrow">Backyard Dynasty Baseball &nbsp;&#183;&nbsp; 2026 Season</div>
-  <h1>The<br><span>Hub</span></h1>
-  <div class="divider"></div>
-  <p>
-    12 teams. 5×5 roto. One Oracle.
-    Power rankings drop every Monday. Depth chart updates after the weekly Oracle run.
-    <strong>All rankings powered by the Oracle.</strong>
-  </p>
+  <div class="eyebrow">2027 Offseason</div>
+  <h1>Backyard Dynasty Baseball</h1>
+  <p>12 teams · 5×5 roto · Dynasty</p>
 </div>
 
 <main class="nav-section" id="main-content">
   <div class="section-label">The 2027 Offseason</div>
   <a href="rules.html" class="card offseason-rules" id="offseasonRules">
-    <div class="card-eyebrow">The League Rulebook</div>
-    <div class="card-title">Getting Ready for 2027</div>
-    <div class="card-deck">Your guide to dues, renewal, offseason moves, and the MLB work stoppage contingency.</div>
+    <div class="card-title">2027 League Rules</div>
     <div class="offseason-facts"><span><strong>$30</strong> annual buy-in</span><span><strong>Jan 31</strong> renewal deadline</span><span><strong>Renew first</strong> to make offseason moves</span></div>
-    <div class="card-arrow">Read the league rules →</div>
   </a>
 
+  <section class="key-dates" aria-labelledby="keyDatesHeading">
+    <h2 id="keyDatesHeading">2027 Key Dates</h2>
+    <p class="calendar-note">As of October 27, 2026. MLB dates are scheduled and may change. Tentative league dates are labeled below.</p>
+    <div class="calendar-columns">
+      <div class="calendar-column">
+        <h3>Fantasy · Backyard Dynasty</h3>
+        <ol class="calendar-list">
+          <li><time class="calendar-date" datetime="2027-01-31">Jan 31</time><div class="calendar-event">Renewal deadline<small>$30 dues; pay before making offseason moves.</small></div></li>
+          <li><time class="calendar-date" datetime="2027-02-01">Feb 1</time><div class="calendar-event">Unpaid managers are delinquent<small>Roster transactions stay locked until payment.</small></div></li>
+          <li><time class="calendar-date" datetime="2027-02-28">Feb 28</time><div class="calendar-event">Unpaid franchises are forfeited<small>End of the four-week grace period.</small></div></li>
+          <li><time class="calendar-date" datetime="2027-03-01">Mar 1</time><div class="calendar-event">Work-stoppage checkpoint<small>If a stoppage remains unresolved, the FYPD is postponed.</small></div></li>
+          <li><time class="calendar-date" datetime="2027-03">March</time><div class="calendar-event">First-year player draft · Tentative<small>Target month; exact date TBD. All owners must be confirmed and paid.</small></div></li>
+          <li><span class="calendar-date">TBD</span><div class="calendar-event">Fantasy trade deadline<small>The 2027 date has not been confirmed.</small></div></li>
+        </ol>
+      </div>
+      <div class="calendar-column">
+        <h3>MLB</h3>
+        <ol class="calendar-list">
+          <li><time class="calendar-date" datetime="2027-02-19">Feb 19</time><div class="calendar-event">Spring games begin</div></li>
+          <li><time class="calendar-date" datetime="2027-03-24">Mar 24</time><div class="calendar-event">Opening Night</div></li>
+          <li><time class="calendar-date" datetime="2027-03-25">Mar 25</time><div class="calendar-event">Opening Day</div></li>
+          <li><time class="calendar-date" datetime="2027-07-12">Jul 12</time><div class="calendar-event">Home Run Derby</div></li>
+          <li><time class="calendar-date" datetime="2027-07-13">Jul 13</time><div class="calendar-event">All-Star Game</div></li>
+          <li><time class="calendar-date" datetime="2027-09-26">Sep 26</time><div class="calendar-event">Regular-season finale</div></li>
+        </ol>
+      </div>
+    </div>
+    <p class="calendar-sources">Details: <a href="rules.html#2027-renewal">Renewal rules</a> · <a href="rules.html#2027-contingency">Draft contingency</a> · <a href="https://www.mlb.com/press-release/press-release-mlb-announces-2027-spring-training-schedule">Spring schedule</a> · <a href="https://www.mlb.com/news/mlb-2027-schedule-released">MLB schedule</a></p>
+  </section>
+
   <div class="section-label">The 2026 Season</div>
-  <a href="season_2026.html" class="card" style="display:block;margin-bottom:32px"><div class="card-eyebrow">The Season in Review</div><div class="card-title">How the Backyard Was Won</div><div class="card-deck">The standings in motion, the champion, and a moment for every team.</div><div class="card-arrow">Relive the season →</div></a>
+  <a href="season_2026.html" class="card season-link">
+    <div class="card-title">How the Backyard Was Won</div>
+    <div class="card-deck">The 2026 race, final standings, and each team’s season.</div>
+  </a>
 
   <div class="section-label">Latest Around the League</div>
   <div class="this-week-grid">
     <a href="week24_power_rankings.html" class="card featured">
-      <div class="card-eyebrow">Latest · Week 24</div><div class="card-title">Power Rankings</div>
-      <div class="card-deck">Power rankings for all 12 teams, with standings points and team outlooks.</div><div class="card-meta">September 14, 2026</div><div class="card-arrow">Read →</div>
+      <div class="card-title">Power Rankings</div>
+      <div class="card-meta">Week 24 · September 14, 2026</div>
     </a>
-
     <a href="transactions.html" class="tool-tile">
+      <div class="tile-footer"><div class="tile-title">Transactions</div></div>
       <div class="tile-preview">
         <div class="tx-list" id="transactionsPreview"></div>
         <div id="transactionsFreshness" class="freshness freshness--unknown" role="status"></div>
-      </div>
-      <div class="tile-footer">
-        <div class="tile-eyebrow">Recent &nbsp;·&nbsp; All Teams</div>
-        <div class="tile-title">Transactions</div>
-        <div class="tile-meta">Adds, drops, and trades. Prospect and notable badges.</div>
-        <span class="tile-arrow">View transactions →</span>
       </div>
     </a>
   </div>
@@ -572,56 +576,33 @@ html[data-theme="light"] .header-link:hover {
   <div class="section-label">Strategic Tools</div>
   <div class="card-grid team-tools-grid">
     <a href="team_intel.html" class="card">
-      <div class="card-eyebrow">Contention &nbsp;·&nbsp; Oracle Split</div>
       <div class="card-title">Team Intel</div>
-      <div class="card-meta">Roster window, standings pressure, luck, volatility, and valuation in one place.</div>
-      <div class="card-arrow">View team intel →</div>
+      <div class="card-meta">Roster value, age, and projected standings.</div>
     </a>
-
     <a href="roster_depth.html" class="card">
-      <div class="card-eyebrow">Oracle Snapshot &nbsp;·&nbsp; All 12 Teams</div>
-      <div class="card-title">Roster Depth Chart</div>
-      <div class="card-meta">Positional breakdown by Oracle tier. Every rostered player.</div>
-      <div class="card-arrow">Open →</div>
+      <div class="card-title">Roster Depth</div>
+      <div class="card-meta">Every team’s players by position and Oracle rank.</div>
     </a>
-
     <a href="prospects.html" class="card">
-      <div class="card-eyebrow">Farm Systems &nbsp;·&nbsp; All 12 Teams</div>
-      <div class="card-title">Prospect Radar</div>
-      <div class="card-meta">Every rostered minor leaguer, sorted by Oracle rank.</div>
-      <div class="card-arrow">Open →</div>
+      <div class="card-title">Prospect Desk</div>
+      <div class="card-meta">Minor league leaders and farm systems.</div>
     </a>
-
     <a href="closers.html" class="card">
-      <div class="card-eyebrow">Bullpen Roles</div>
       <div class="card-title">Closer Carousel</div>
-      <div class="card-meta">Current save leaders with confidence scores and dynasty ownership.</div>
-      <div class="card-arrow">View →</div>
+      <div class="card-meta">Bullpen roles, saves, and league ownership.</div>
     </a>
   </div>
 
   <div class="section-label">League Reference</div>
   <div class="header-links" aria-label="League reference">
-    <a class="header-link" href="rules.html">
-      <span>
-        <span class="header-link-title">League Rules</span>
-        <span class="header-link-meta">Settings, rosters, scoring, and payouts</span>
-      </span>
-      <span class="header-link-arrow" aria-hidden="true">→</span>
-    </a>
-    <a class="header-link" href="franchise_history.html">
-      <span>
-        <span class="header-link-title">Franchise History</span>
-        <span class="header-link-meta">Records, finishes, titles, and eras</span>
-      </span>
-      <span class="header-link-arrow" aria-hidden="true">→</span>
-    </a>
+    <a class="header-link" href="rules.html">League Rules</a>
+    <a class="header-link" href="franchise_history.html">Franchise History</a>
   </div>
 </main>
 
 
 <div class="site-footer" id="footerEl">
-  Data compiled using Oracle composite scores and public league snapshots.
+  Backyard Dynasty Baseball
 </div>
 
 <script src="assets/freshness.js"></script>

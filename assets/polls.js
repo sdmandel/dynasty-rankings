@@ -152,8 +152,8 @@
     const aggregate = results.questions || {};
 
     el.resultMeta.textContent = state.results
-      ? 'Live totals from validated manager ballots.'
-      : 'Results will appear here once the backend is configured.';
+      ? 'Manager ballot totals.'
+      : 'Results are not available yet.';
 
     el.resultList.innerHTML = state.questions.map(question => {
       const questionResult = aggregate[question.id] || {};
@@ -203,7 +203,7 @@
       state.results = null;
       renderPollMeta();
       renderResults();
-      el.backendNote.textContent = 'Backend not configured yet. The page is live, but submissions are disabled until you set POLLS_CONFIG.backendBaseUrl.';
+      el.backendNote.textContent = 'Online voting is not available yet. Contact the commissioner for the current ballot.';
       return;
     }
 
@@ -211,12 +211,12 @@
     state.results = await fetchJson(url);
     renderPollMeta();
     renderResults();
-    el.backendNote.textContent = 'Backend connected. Share each manager a unique ballot URL like polls.html?ballot=abc123.';
+    el.backendNote.textContent = 'Use the ballot link or code sent by the commissioner.';
   }
 
   async function resolveBallot(token) {
     if (!CONFIG.backendBaseUrl) {
-      setAuthStatus('Backend not configured. Add your Supabase function URL first.', 'warn');
+      setAuthStatus('Online voting is not available yet. Contact the commissioner.', 'warn');
       return;
     }
 

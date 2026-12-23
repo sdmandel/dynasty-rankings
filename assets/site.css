@@ -127,6 +127,33 @@ body {
     font-size: 44px;
   }
 }
+/* Tool pages use compact headings; articles retain the editorial header. */
+.utility-page .site-header,
+.hub-page .site-header {
+  padding-top: 30px;
+  padding-bottom: 24px;
+}
+.utility-page .site-header .eyebrow,
+.hub-page .site-header .eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  margin-bottom: 10px;
+}
+.utility-page .site-header h1,
+.hub-page .site-header h1 {
+  font-size: clamp(28px, 4vw, 38px);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  margin-bottom: 10px;
+}
+.utility-page .site-header p,
+.hub-page .site-header p {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-mid);
+}
+
 .meta-strip {
   display: flex;
   flex-wrap: wrap;

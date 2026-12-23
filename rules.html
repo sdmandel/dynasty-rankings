@@ -224,9 +224,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-
 .section-source {
   display: inline-flex;
   align-items: center;
-  padding: 3px 8px;
-  border-radius: 999px;
-  border: 1px solid var(--gold-dim);
+  padding: 0;
   color: var(--text-muted);
   font-size: 10px;
   font-weight: 700;
@@ -450,13 +448,11 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-
 }
 </style>
 </head>
-<body>
+<body class="utility-page">
 
 <div class="site-header">
   <div class="eyebrow">Backyard Dynasty Baseball &nbsp;&#183;&nbsp; 2027 Offseason</div>
-  <h1>League<br><span>Rules</span></h1>
-  <div class="divider"></div>
-  <p>The rules of the backyard. Find a deadline, check a policy, or look up a league setting.</p>
+  <h1>League Rules</h1>
 </div>
 
 <div class="page">
@@ -589,7 +585,6 @@ function renderSections(sections) {
     <section class="section-card" id="${esc(section.anchor)}">
       <div class="section-head">
         <div class="section-kicker">
-          <div class="section-num">Section ${esc(section.number)}</div>
           <div class="section-source">${esc(sourceLabel(section.source))}</div>
         </div>
         <h2 class="section-title">${esc(section.title)}</h2>
