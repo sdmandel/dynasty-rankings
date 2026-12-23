@@ -51,6 +51,10 @@
   overflow: hidden;
 }
 .scatter-canvas { width: 100%; display: block; }
+#scatterDetails summary { cursor: pointer; padding-block: 10px; font-weight: 600; color: var(--accent); }
+#scatterDetails table { min-width: 0; }
+#scatterDetails :is(td, th) { padding: 8px 4px; font-size: 13px; white-space: normal; }
+#scatterDetails :is(td, th):nth-child(n+3) { text-align: right; }
 
 .tooltip {
   position: fixed;
@@ -157,19 +161,19 @@ td { padding: 10px 10px 10px 0; color: var(--text-mid); border-bottom: 1px solid
   color: var(--text-muted);
 }
 .cat-chip.tight-critical {
-  background: rgba(200,168,75,0.18);
-  border-color: rgba(200,168,75,0.45);
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
   color: var(--gold);
 }
 .cat-chip.tight-hot {
   background: rgba(200,133,110,0.15);
   border-color: rgba(200,133,110,0.45);
-  color: #c8856e;
+  color: var(--hot);
 }
 .cat-chip.tight-watch {
   background: rgba(93,125,181,0.14);
   border-color: rgba(93,125,181,0.45);
-  color: #8ca7d4;
+  color: var(--cold);
 }
 .cat-chip.tight-loose {
   background: rgba(122,120,114,0.15);
@@ -192,8 +196,8 @@ td { padding: 10px 10px 10px 0; color: var(--text-mid); border-bottom: 1px solid
 }
 .tier-contender { color: var(--success); }
 .tier-fringe { color: var(--gold-500); }
-.tier-holding-steady { color: #8fb46f; }
-.tier-stagnating { color: #c8856e; }
+.tier-holding-steady { color: var(--success); }
+.tier-stagnating { color: var(--hot); }
 .tier-rebuilding { color: var(--danger); }
 
 @media (max-width: 680px) {
@@ -213,9 +217,18 @@ td { padding: 10px 10px 10px 0; color: var(--text-mid); border-bottom: 1px solid
 
 <div class="charts-section">
   <div class="chart-block">
-    <h3>Roster Age vs. Oracle Value — Win Window Quadrant (Upper half is best)</h3>
+    <h3>Roster age and Oracle value</h3>
     <div class="scatter-wrap">
-      <svg id="scatterSvg" class="scatter-canvas"></svg>
+      <svg id="scatterSvg" class="scatter-canvas" role="img" aria-label="Average age against roster value. Numbers are Oracle ranks. Team values follow the chart."></svg>
+    </div>
+    <div>
+      <details id="scatterDetails">
+        <summary>Team values by Oracle rank</summary>
+        <table aria-label="Teams by Oracle rank">
+          <thead><tr><th>#</th><th>Team</th><th>Age</th><th>Value</th></tr></thead>
+          <tbody id="ageRows"></tbody>
+        </table>
+      </details>
     </div>
   </div>
   <div class="chart-block">
@@ -267,16 +280,18 @@ function buildScatter() {
   svg.setAttribute('height', H);
   svg.innerHTML = '';
 
-  const PAD = {top: 48, right: 48, bottom: 52, left: 64};
+  const compact = W < 620;
+  const PAD = {top: 48, right: compact ? 20 : 48, bottom: 52, left: compact ? 42 : 64};
   const plotW = W - PAD.left - PAD.right;
   const plotH = H - PAD.top - PAD.bottom;
 
   const ages = TEAMS.map(t => t.avg_age);
   const vals = TEAMS.map(t => t.total);
-  const minAge = Math.min(...ages) - 0.5;
-  const maxAge = Math.max(...ages) + 0.5;
-  const minVal = 0;
-  const maxVal = Math.max(...vals) * 1.08;
+  const minAge = Math.min(27, ...ages) - 0.5;
+  const maxAge = Math.max(30, ...ages) + 0.5;
+  // Match Team Intel's scale and preserve the 25k reference line.
+  const minVal = Math.max(0, Math.floor(Math.min(...vals, 25000) / 5000) * 5000 - 5000);
+  const maxVal = Math.max(30000, ...vals) * 1.08;
 
   // Editorial thresholds — not midpoints of data range
   const midAge = 28.5;
@@ -301,7 +316,7 @@ function buildScatter() {
   // Center each label within its quadrant
   quadrants.forEach(q => {
     q.lx = q.x + q.w / 2;
-    q.ly = q.y + q.h / 2;
+    q.ly = q.y === PAD.top ? PAD.top - 22 : PAD.top + plotH - 18;
   });
 
   quadrants.forEach(q => {
@@ -320,7 +335,7 @@ function buildScatter() {
     lbl.setAttribute('font-weight', '700');
     lbl.setAttribute('letter-spacing', '0.12em');
     lbl.setAttribute('fill', q.fill);
-    lbl.setAttribute('opacity', '0.25');
+    lbl.setAttribute('opacity', '1');
     lbl.textContent = q.label;
     svg.appendChild(lbl);
   });
@@ -347,14 +362,14 @@ function buildScatter() {
   const vLine = document.createElementNS(ns, 'line');
   vLine.setAttribute('x1', scaleX(midAge)); vLine.setAttribute('y1', PAD.top);
   vLine.setAttribute('x2', scaleX(midAge)); vLine.setAttribute('y2', PAD.top + plotH);
-  vLine.setAttribute('stroke', '#2e2e32'); vLine.setAttribute('stroke-width', '1');
+  vLine.setAttribute('stroke', 'var(--border2)'); vLine.setAttribute('stroke-width', '1');
   vLine.setAttribute('stroke-dasharray', '5 4');
   svg.appendChild(vLine);
 
   const hLine = document.createElementNS(ns, 'line');
   hLine.setAttribute('x1', PAD.left);           hLine.setAttribute('y1', scaleY(midVal));
   hLine.setAttribute('x2', PAD.left + plotW);   hLine.setAttribute('y2', scaleY(midVal));
-  hLine.setAttribute('stroke', '#2e2e32'); hLine.setAttribute('stroke-width', '1');
+  hLine.setAttribute('stroke', 'var(--border2)'); hLine.setAttribute('stroke-width', '1');
   hLine.setAttribute('stroke-dasharray', '5 4');
   svg.appendChild(hLine);
 
@@ -371,13 +386,14 @@ function buildScatter() {
   };
 
   // X axis — age ticks
-  for (let a = Math.ceil(minAge * 2) / 2; a <= maxAge; a += 0.5) {
+  const step = Math.max(.5, Math.ceil(2 * (maxAge - minAge) * 40 / plotW) / 2);
+  for (let a = Math.ceil(minAge / step) * step; a <= maxAge; a += step) {
     const x = scaleX(a);
     if (x >= PAD.left && x <= PAD.left + plotW) {
       mkText(a.toFixed(1), x, PAD.top + plotH + 20);
     }
   }
-  mkText('Average Age', PAD.left + plotW / 2, H - 6, 'middle', 12, '#3a3a3c');
+  mkText('Average Age', PAD.left + plotW / 2, H - 6, 'middle', 12, 'var(--text-muted)');
 
   // Y axis — value ticks
   for (let v = 0; v <= maxVal; v += 5000) {
@@ -388,7 +404,7 @@ function buildScatter() {
   }
 
   // --- Phase 1: Compute all dot positions ---
-  const DOT_R   = 8;
+  const DOT_R = compact ? 8 : 9;
   const LBL_H   = 16;
   const CHAR_W  = 7.2;  // approx px per char at 12.5px system text
   const LBL_GAP = 4;
@@ -430,14 +446,14 @@ function buildScatter() {
 
     const c = document.createElementNS(ns, 'circle');
     c.setAttribute('cx', d.cx); c.setAttribute('cy', d.cy); c.setAttribute('r', DOT_R);
-    c.setAttribute('fill', '#8b2a1e'); c.setAttribute('stroke', '#c8856e'); c.setAttribute('stroke-width', '1.5');
+    c.setAttribute('fill', 'var(--accent)'); c.setAttribute('stroke', 'var(--bg)'); c.setAttribute('stroke-width', '1.5');
     g.appendChild(c);
 
     const rk = document.createElementNS(ns, 'text');
-    rk.setAttribute('x', d.cx); rk.setAttribute('y', d.cy + 4.5);
+    rk.setAttribute('x', d.cx); rk.setAttribute('y', d.cy + 3.5);
     rk.setAttribute('text-anchor', 'middle');
     rk.setAttribute('font-family', '-apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif');
-    rk.setAttribute('font-size', '10'); rk.setAttribute('font-weight', '700'); rk.setAttribute('fill', 'var(--t-primary)');
+    rk.setAttribute('font-size', '10'); rk.setAttribute('font-weight', '700'); rk.setAttribute('fill', 'var(--bg)');
     rk.textContent = d.t.oracle_rank;
     g.appendChild(rk);
 
@@ -458,6 +474,8 @@ function buildScatter() {
 
     svg.appendChild(g);
   });
+
+  if (compact) return;
 
   // --- Phase 3: Place labels with greedy collision avoidance ---
   // Each candidate: [dx, dy, anchor] offset from dot center
@@ -495,7 +513,7 @@ function buildScatter() {
       if (score === 0) break;
     }
 
-    if (!chosen) chosen = { dx: candidates[0][0], dy: candidates[0][1], anchor: candidates[0][2] };
+    if (!chosen || bestScore > 0) return;
 
     const finalBbox = bboxFor(chosen.dx, chosen.dy, chosen.anchor);
     placed.push(finalBbox);
@@ -562,6 +580,10 @@ fetchOraclePublic().then(data => {
     farm: team.farm_value,
     avg_age: team.avg_age,
   }));
+  document.getElementById('ageRows').innerHTML = [...TEAMS]
+    .sort((a,b) => a.oracle_rank - b.oracle_rank)
+    .map(t => `<tr><td>${esc(t.oracle_rank)}</td><td>${esc(t.name)}</td><td>${fmt(t.avg_age)}</td><td>${t.total.toLocaleString()}</td></tr>`).join('');
+  document.getElementById('scatterDetails').open = svg.parentElement.clientWidth < 620;
   buildScatter();
 
   const contenders = teams.filter(t => t.contention_tier === 'contender').length;

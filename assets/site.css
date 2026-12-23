@@ -7,74 +7,25 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
+/* Core colors and legacy aliases are in theme.css. */
 :root {
-  --bg: var(--bg-base);
-  --bg2: var(--bg-elevated);
-  --border: var(--sep-opaque);
-  --border2: var(--sep-nonopaque);
-  --gold: var(--gold-500);
-  --gold-dim: var(--gold-100);
-  --text: var(--t-primary);
-  --text-mid: var(--t-secondary);
-  --text-muted: var(--t-tertiary);
-  --text-dead: var(--t-quaternary);
-  --blue: var(--cold);
-  --red: var(--danger);
-  --nav-bg-blur: rgba(14, 14, 15, 0.96);
-  --nav-bg-solid: rgba(14, 14, 15, 0.98);
-  --shadow: rgba(0, 0, 0, 0.35);
-  --bg-hover: var(--bg-overlay);
+  --shadow: rgba(0, 0, 0, .35);
+  --tag-bg: var(--fill-quat);
+}
+:root[data-theme="light"] { --shadow: rgba(0, 0, 0, .15); }
+
+/* Preserve the original recap's custom colors. */
+:root:has(> body:not(.hub-page, .utility-page)) {
   --bg-featured: #141208;
-  --tag-bg: rgba(255,255,255,0.02);
-  --tag-border: rgba(200,168,75,0.35);
-  --tag-fill: rgba(200,168,75,0.08);
+  --tag-bg: rgba(255,255,255,.02);
 }
-
-@media (prefers-color-scheme: light) {
-  :root {
-    --bg: #f5f3ef;
-    --bg2: #eceae5;
-    --border: #d8d4cb;
-    --border2: #c5c0b5;
-    --gold: #9a7a28;
-    --gold-dim: #e8dfc0;
-    --text: #1a1917;
-    --text-mid: #3a3834;
-    --text-muted: #7a7468;
-    --text-dead: #a09a90;
-    --blue: #3a5a8a;
-    --red: #8a3a3a;
-    --nav-bg-blur: rgba(245, 243, 239, 0.96);
-    --nav-bg-solid: rgba(245, 243, 239, 0.98);
-    --shadow: rgba(0, 0, 0, 0.15);
-    --bg-hover: #e2dfd8;
-    --bg-featured: #e8e5de;
-    --tag-bg: rgba(0,0,0,0.03);
-    --tag-border: rgba(154,122,40,0.35);
-    --tag-fill: rgba(154,122,40,0.08);
-  }
-}
-
-html[data-theme="dark"] {
-  --bg: var(--bg-base); --bg2: var(--bg-elevated); --border: var(--sep-opaque); --border2: var(--sep-nonopaque);
-  --gold: var(--gold-500); --gold-dim: var(--gold-100); --text: var(--t-primary); --text-mid: var(--t-secondary);
-  --text-muted: var(--t-tertiary); --text-dead: var(--t-quaternary); --blue: var(--cold); --red: var(--danger);
-  --nav-bg-blur: rgba(14, 14, 15, 0.96); --nav-bg-solid: rgba(14, 14, 15, 0.98);
-  --shadow: rgba(0, 0, 0, 0.35);
-  --bg-hover: var(--bg-overlay); --bg-featured: #141208;
-  --tag-bg: rgba(255,255,255,0.02);
-  --tag-border: rgba(200,168,75,0.35); --tag-fill: rgba(200,168,75,0.08);
-}
-
-html[data-theme="light"] {
-  --bg: #f5f3ef; --bg2: #eceae5; --border: #d8d4cb; --border2: #c5c0b5;
-  --gold: #9a7a28; --gold-dim: #e8dfc0; --text: #1a1917; --text-mid: #3a3834;
-  --text-muted: #7a7468; --text-dead: #a09a90; --blue: #3a5a8a; --red: #8a3a3a;
-  --nav-bg-blur: rgba(245, 243, 239, 0.96); --nav-bg-solid: rgba(245, 243, 239, 0.98);
-  --shadow: rgba(0, 0, 0, 0.15);
-  --bg-hover: #e2dfd8; --bg-featured: #e8e5de;
-  --tag-bg: rgba(0,0,0,0.03);
-  --tag-border: rgba(154,122,40,0.35); --tag-fill: rgba(154,122,40,0.08);
+:root[data-theme="light"]:has(> body:not(.hub-page, .utility-page)) {
+  --bg-featured: #e8e5de;
+  --border2: #c5c0b5;
+  --gold-dim: #e8dfc0;
+  --tag-bg: rgba(0,0,0,.03);
+  --blue: #3a5a8a;
+  --red: #8a3a3a;
 }
 
 body {
@@ -596,3 +547,34 @@ html[data-theme="light"] .src-pill-fg { color: #3a7020; }
     padding-left: 20px; padding-right: 20px;
   }
 }
+
+/* League tools share type, table numerals and focus treatment. */
+:is(.utility-page, .hub-page) {
+  font-variant-numeric: tabular-nums;
+  -webkit-text-size-adjust: 100%;
+}
+.utility-page .site-header .eyebrow { color: var(--text-muted); margin-bottom: 6px; font-size: 13px; }
+.utility-page .site-header h1 { margin-bottom: 5px; }
+.utility-page .site-header { padding-block: 24px 18px; border-color: var(--border); }
+.utility-page .section-label,
+.utility-page .chart-block h3 {
+  font-size: 17px;
+  letter-spacing: -.01em;
+  text-transform: none;
+  color: var(--text);
+  line-height: 1.3;
+}
+.utility-page :is(.filter-btn, .filter-pill, .picker button) {
+  font-size: 13px;
+  text-transform: none;
+  letter-spacing: normal;
+  min-height: 36px;
+}
+:is(.utility-page, .hub-page) :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+:is(.utility-page, .hub-page) :target { scroll-margin-top: 82px; }
+.utility-page .freshness { margin-top: 9px; font-size: 12px; font-weight: 500; }
+.utility-page .freshness__status { padding: 1px 5px; font-weight: 650; letter-spacing: 0; text-transform: none; }
+.utility-page .site-footer { font-style: normal; }

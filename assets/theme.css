@@ -614,3 +614,67 @@ a.pill:active {
   text-transform: uppercase;
   color: var(--gold-500);
 }
+
+/* Scorebook. Keep frozen weekly pages and the recap on the original palette.
+   Define the values on html so SVG and chart code can read the same colors. */
+:root:has(> body:is(.utility-page, .hub-page)) {
+  color-scheme: dark;
+  --bg-base: #0b1725;
+  --bg-elevated: #12263a;
+  --bg-overlay: #1b344a;
+  --t-primary: #f4f8fc;
+  --t-secondary: #d0dfe9;
+  --t-tertiary: #b6c9da;
+  --t-quaternary: #9cb6cc;
+  --sep-opaque: #30495f;
+  --sep-nonopaque: #577389;
+  --accent: #70dfc4;
+  --accent-strong: #a2f1db;
+  --accent-surface: #123b3c;
+  --accent-line: #318779;
+  --danger: #ff9894;
+  --success: #83db94;
+  --hot: #ffac86;
+  --cold: #89caff;
+  --prospect: #c5abff;
+  --warn: #ffc47a;
+  --r-sm: 4px;
+  --r-md: 5px;
+  --r-lg: 8px;
+
+  /* Compatibility names used by existing templates and generators. */
+  --gold-100: var(--accent-surface);
+  --gold-300: var(--accent-line);
+  --gold-500: var(--accent);
+  --gold-700: var(--accent-strong);
+  --gold-tint-soft: color-mix(in srgb, var(--accent) 6%, transparent);
+  --gold-tint-fill: color-mix(in srgb, var(--accent) 10%, transparent);
+  --gold-tint-border: color-mix(in srgb, var(--accent) 42%, transparent);
+  --nav-bg-blur: var(--bg);
+  --nav-bg-solid: var(--bg);
+  --blue: var(--cold);
+  --red: var(--danger);
+  --green: var(--success);
+}
+:root[data-theme="light"]:has(> body:is(.utility-page, .hub-page)) {
+  color-scheme: light;
+  --bg-base: #fff;
+  --bg-elevated: #f2f6f9;
+  --bg-overlay: #e6eef4;
+  --t-primary: #102942;
+  --t-secondary: #29465d;
+  --t-tertiary: #485c70;
+  --t-quaternary: #52697d;
+  --sep-opaque: #cbd6df;
+  --sep-nonopaque: #9db1c1;
+  --accent: #006558;
+  --accent-strong: #004c41;
+  --accent-surface: #e2f5ef;
+  --accent-line: #359682;
+  --danger: #ab2926;
+  --success: #186731;
+  --hot: #a5350c;
+  --cold: #165b95;
+  --prospect: #6545a0;
+  --warn: #8d4607;
+}

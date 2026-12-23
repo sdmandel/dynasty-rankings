@@ -24,11 +24,14 @@
     const opts = options || {};
     const raw = opts.timestamp || opts.generatedAt || opts.generated || opts.snapshotDate;
     const parsed = parseTimestamp(raw);
-    if (opts.archived) return { status: 'archived', raw, parsed };
+    // The 2026 jobs were parked September 29. Keep future feeds on normal age checks.
+    const now = opts.now instanceof Date ? opts.now : new Date();
+    const paused = parsed && raw.startsWith('2026-') && raw.slice(0, 10) <= '2026-09-29'
+      && now >= new Date('2026-09-30T00:00:00-05:00');
+    if (opts.archived ?? paused) return { status: 'archived', raw, parsed };
     if (!parsed) return { status: 'unknown', raw: null, parsed: null };
     if (!Number.isFinite(opts.currentHours)) return { status: 'unknown', raw, parsed };
 
-    const now = opts.now instanceof Date ? opts.now : new Date();
     const ageHours = Math.max(0, (now.getTime() - parsed.date.getTime()) / 3600000);
     const currentHours = opts.currentHours;
     const delayedHours = Number.isFinite(opts.delayedHours) ? opts.delayedHours : currentHours * 3;

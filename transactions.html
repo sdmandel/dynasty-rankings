@@ -115,7 +115,7 @@
 }
 .type-ADD   { background: rgba(93, 168, 122, 0.15); color: var(--green); }
 .type-DROP  { background: rgba(181, 93, 93, 0.15);  color: var(--red); }
-.type-TRADE { background: rgba(200, 168, 75, 0.15); color: var(--gold); }
+.type-TRADE { background: color-mix(in srgb, var(--accent) 15%, transparent); color: var(--gold); }
 
 .badge-pill {
   font-size: 8px;
@@ -126,7 +126,7 @@
   border-radius: 3px;
   white-space: nowrap;
 }
-.badge-trade   { background: rgba(200, 168, 75, 0.2); color: var(--gold); }
+.badge-trade   { background: color-mix(in srgb, var(--accent) 20%, transparent); color: var(--gold); }
 .badge-notable { background: rgba(93,125,181,0.12); color: var(--blue); border: 1px solid rgba(93,125,181,0.3); }
 .badge-prospect { background: rgba(93, 125, 181, 0.2); color: var(--blue); }
 
@@ -238,25 +238,10 @@
 .arch-def-desc { font-size:11px; color:var(--text-muted); line-height:1.5; }
 .mgr-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
 .mgr-card { background:var(--bg2); border:1px solid var(--border); border-radius:8px; padding:18px 20px; }
-.mgr-card.at-trader  { border-color:#1e2f4a; background:#0f1624; }
-.mgr-card.at-grinder { border-color:var(--gold-100); background:#141208; }
-.mgr-card.at-prospect-hoarder { border-color:#1a3226; background:#0e1a14; }
-.mgr-card.at-market-watcher { border-color:#24364d; background:#101722; }
-.mgr-card.at-waiver-regular { border-color:var(--gold-100); background:#151309; }
-.mgr-card.at-selective { border-color:var(--sep-nonopaque); background:var(--bg-elevated); }
-.mgr-card.at-holding-steady { border-color:#31452a; background:#10150e; }
-.mgr-card.at-asleep-at-the-wheel { border-color:#4a1e1e; background:#150e0e; }
-.mgr-name { font-family:var(--font-display); font-size:26px; line-height:.95; letter-spacing:.04em; color:var(--text); margin-bottom:8px; }
+.mgr-name { font-family:var(--font-display); font-size:20px; line-height:1.25; letter-spacing:0; color:var(--text); margin-bottom:8px; }
 .arch-badges { display:flex; gap:5px; flex-wrap:wrap; margin-bottom:12px; }
-.arch-badge { font-size:9px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; border-radius:999px; padding:3px 9px; border:1px solid; }
-.arch-badge.ab-trader         { color:var(--blue);  border-color:#1e2f4a; background:rgba(93,125,181,0.1); }
-.arch-badge.ab-grinder        { color:var(--gold);  border-color:var(--gold-100); background:rgba(200,168,75,0.08); }
-.arch-badge.ab-prospect-hoarder { color:var(--green); border-color:#1a3226; background:rgba(93,168,122,0.1); }
-.arch-badge.ab-market-watcher { color:#7e9ccc; border-color:#24364d; background:rgba(93,125,181,0.08); }
-.arch-badge.ab-waiver-regular { color:#d0b35e; border-color:var(--gold-100); background:rgba(200,168,75,0.07); }
-.arch-badge.ab-selective { color:var(--text-muted); border-color:var(--border2); background:rgba(240,237,230,0.03); }
-.arch-badge.ab-holding-steady { color:#8fb46f; border-color:#31452a; background:rgba(143,180,111,0.08); }
-.arch-badge.ab-asleep-at-the-wheel { color:var(--red); border-color:#4a1e1e; background:rgba(181,93,93,0.08); }
+.arch-badge { font-size:12px; font-weight:600; color:var(--accent); }
+.arch-badge + .arch-badge::before { content:"· "; }
 .mgr-stats { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-bottom:12px; }
 .mgr-stat-val { font-family:var(--font-display); font-size:26px; line-height:1; color:var(--text); }
 .mgr-stat-lbl { font-size:9px; color:var(--text-dead); text-transform:uppercase; letter-spacing:.08em; }
@@ -275,30 +260,12 @@
 }
 .churn-fill { height:100%; width:var(--churn-width, 0%); }
 .cf-trader { background:var(--blue); } .cf-grinder { background:var(--gold); }
-.cf-prospect-hoarder { background:var(--green); } .cf-market-watcher { background:#7e9ccc; }
-.cf-waiver-regular { background:#d0b35e; } .cf-selective { background:var(--text-dead); }
-.cf-holding-steady { background:#8fb46f; }
+.cf-prospect-hoarder { background:var(--green); } .cf-market-watcher { background:var(--cold); }
+.cf-waiver-regular { background:var(--accent); } .cf-selective { background:var(--text-dead); }
+.cf-holding-steady { background:var(--success); }
 .cf-asleep-at-the-wheel { background:var(--red); }
 .churn-val { font-family:var(--font-display); font-size:14px; color:var(--text-muted); text-align:right; }
 
-/* Light-mode overrides: manager card tints */
-html[data-theme="light"] .mgr-card.at-trader           { background:#eef2f8; border-color:#adc0d8; }
-html[data-theme="light"] .mgr-card.at-grinder          { background:#faf7ee; border-color:#d4b870; }
-html[data-theme="light"] .mgr-card.at-prospect-hoarder { background:#eef7f2; border-color:#a0c8b0; }
-html[data-theme="light"] .mgr-card.at-market-watcher   { background:#eef2f8; border-color:#a8bcd4; }
-html[data-theme="light"] .mgr-card.at-waiver-regular   { background:#faf7ee; border-color:#d0a860; }
-html[data-theme="light"] .mgr-card.at-selective        { background:var(--bg2); border-color:var(--border2); }
-html[data-theme="light"] .mgr-card.at-holding-steady   { background:#f0f7ee; border-color:#9dc8a0; }
-html[data-theme="light"] .mgr-card.at-asleep-at-the-wheel { background:#fdf2f0; border-color:#e8b0b0; }
-
-/* Light-mode overrides: archetype badge borders + colors */
-html[data-theme="light"] .arch-badge.ab-trader          { border-color:#adc0d8; }
-html[data-theme="light"] .arch-badge.ab-grinder         { border-color:#d4b870; }
-html[data-theme="light"] .arch-badge.ab-prospect-hoarder{ border-color:#a0c8b0; }
-html[data-theme="light"] .arch-badge.ab-market-watcher  { color:#3a5a8a; border-color:#a8bcd4; }
-html[data-theme="light"] .arch-badge.ab-waiver-regular  { color:#7a5c28; border-color:#d0a860; }
-html[data-theme="light"] .arch-badge.ab-holding-steady  { color:#2a7a3a; border-color:#9dc8a0; }
-html[data-theme="light"] .arch-badge.ab-asleep-at-the-wheel { border-color:#e8b0b0; }
 .churn-meta { margin-top:6px; font-size:10px; color:var(--text-dead); letter-spacing:.02em; }
 @media (max-width:900px) { .arch-def-grid { grid-template-columns:repeat(3,1fr); } .mgr-grid { grid-template-columns:repeat(2,1fr); } }
 @media (max-width:600px) { .arch-def-grid { grid-template-columns:1fr 1fr; } .mgr-grid { grid-template-columns:1fr; } }
@@ -399,12 +366,12 @@ html[data-theme="light"] .arch-badge.ab-asleep-at-the-wheel { border-color:#e8b0
       <summary class="manager-profile-summary"><span class="section-label">How profiles work</span></summary>
       <div class="arch-def-grid">
         <div class="arch-def"><div class="arch-def-title" style="color:var(--blue)">Trader</div><div class="arch-def-desc">10+ trades this season.</div></div>
-        <div class="arch-def"><div class="arch-def-title" style="color:#7e9ccc">Market Watcher</div><div class="arch-def-desc">5-9 trades this season.</div></div>
+        <div class="arch-def"><div class="arch-def-title" style="color:var(--cold)">Market Watcher</div><div class="arch-def-desc">5-9 trades this season.</div></div>
         <div class="arch-def"><div class="arch-def-title" style="color:var(--gold)">Grinder</div><div class="arch-def-desc">30+ waiver adds/drops.</div></div>
-        <div class="arch-def"><div class="arch-def-title" style="color:#d0b35e">Waiver Regular</div><div class="arch-def-desc">20-29 waiver adds/drops.</div></div>
+        <div class="arch-def"><div class="arch-def-title" style="color:var(--accent)">Waiver Regular</div><div class="arch-def-desc">20-29 waiver adds/drops.</div></div>
         <div class="arch-def"><div class="arch-def-title" style="color:var(--green)">Prospect Hoarder</div><div class="arch-def-desc">3+ prospect transactions.</div></div>
         <div class="arch-def"><div class="arch-def-title" style="color:var(--text-muted)">Selective</div><div class="arch-def-desc">Active enough, without a volume spike.</div></div>
-        <div class="arch-def"><div class="arch-def-title" style="color:#8fb46f">Holding Steady</div><div class="arch-def-desc">Top-five team without high-volume moves.</div></div>
+        <div class="arch-def"><div class="arch-def-title" style="color:var(--success)">Holding Steady</div><div class="arch-def-desc">Top-five team without high-volume moves.</div></div>
         <div class="arch-def"><div class="arch-def-title" style="color:var(--red)">Asleep at the Wheel</div><div class="arch-def-desc">Below the weekly activity threshold.</div></div>
       </div>
       <div class="mgr-grid" id="mgrGrid"></div>

@@ -195,7 +195,11 @@
   nav.appendChild(inner);
   body.insertBefore(nav, skipLink ? skipLink.nextSibling : body.firstChild);
 
+  function closeGroups() {
+    menu.querySelectorAll('details[open]').forEach(group => { group.open = false; });
+  }
   function closeNav({ restoreFocus = false } = {}) {
+    closeGroups();
     nav.classList.remove("is-open");
     body.classList.remove("global-nav-open");
     toggle.setAttribute("aria-expanded", "false");
@@ -213,12 +217,23 @@
   menu.addEventListener("click", (event) => {
     if (event.target instanceof Element && event.target.closest("a")) closeNav();
   });
+  document.addEventListener("click", (event) => {
+    if (!nav.contains(event.target)) closeNav();
+  });
+  nav.addEventListener("focusout", (event) => {
+    if (event.relatedTarget && !nav.contains(event.relatedTarget)) closeNav();
+  });
   window.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && nav.classList.contains("is-open")) closeNav({ restoreFocus: true });
+    if (event.key === "Escape") {
+      if (nav.classList.contains("is-open")) return closeNav({ restoreFocus: true });
+      const open = menu.querySelector("details[open]");
+      if (open) {
+        open.open = false;
+        open.querySelector("summary").focus();
+      }
+    }
   });
-  window.addEventListener("resize", () => {
-    if (window.innerWidth >= 768) closeNav();
-  });
+  window.matchMedia("(min-width: 768px)").addEventListener("change", () => closeNav());
 
   if (!document.querySelector('link[href*="fonts.googleapis.com/css2"][href*="Source+Serif+4"]')) {
     const font = document.createElement("link");

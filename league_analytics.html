@@ -45,7 +45,7 @@
 .bar-list { display: flex; flex-direction: column; gap: 8px; }
 .bar-row {
   display: grid;
-  grid-template-columns: 160px 1fr 80px;
+  grid-template-columns: 220px 1fr 76px;
   align-items: center;
   gap: 12px;
 }
@@ -74,7 +74,7 @@
 }
 .bar-fill-mlb {
   height: 100%;
-  background: #8b2a1e;
+  background: var(--accent);
   position: absolute;
   left: 0; top: 0;
   border-radius: 2px;
@@ -82,7 +82,7 @@
 }
 .bar-fill-farm {
   height: 100%;
-  background: #c8856e;
+  background: var(--cold);
   position: absolute;
   top: 0;
   border-radius: 0 2px 2px 0;
@@ -95,11 +95,11 @@
   text-align: right;
   white-space: nowrap;
 }
-.bar-legend { display: flex; gap: 20px; margin-top: 14px; padding-left: 172px; }
+.bar-legend { display: flex; gap: 20px; margin-top: 14px; padding-left: 232px; }
 .bar-legend-item { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--text-dead); }
 .leg-dot { width: 10px; height: 10px; border-radius: 2px; }
-.leg-mlb  { background: #8b2a1e; }
-.leg-farm { background: #c8856e; }
+.leg-mlb  { background: var(--accent); }
+.leg-farm { background: var(--cold); }
 
 .tooltip {
   position: fixed;
@@ -113,7 +113,7 @@
   display: none;
   z-index: 100;
   box-shadow: 0 4px 20px rgba(0,0,0,0.5);
-  max-width: 200px;
+  max-width: min(320px, 90vw);
 }
 .tooltip .tt-name {
   font-family: var(--font-display);
@@ -127,9 +127,11 @@
 
 @media (max-width: 680px) {
   .site-header, .charts-section, .site-footer { padding-left: 20px; padding-right: 20px; }
-  .bar-row { grid-template-columns: 110px 1fr 60px; }
-  .bar-label { font-size: 11px; }
-  .bar-legend { padding-left: 122px; }
+  .bar-row { grid-template-columns: 1fr auto; gap: 4px; }
+  .bar-label { font-size: 14px; text-align: left; white-space: normal; }
+  .bar-track { grid-area: 2 / 1 / 3 / -1; height: 12px; }
+  .bar-legend { padding-left: 0; }
+  .bar-list { gap: 14px; }
 }
 </style>
 </head>
@@ -143,7 +145,7 @@
 
 <div class="charts-section">
   <div class="chart-block">
-    <h3>Total Roster Value (Oracle) — MLB vs. Farm</h3>
+    <h3>Roster value by team</h3>
     <div class="bar-list" id="barChart"></div>
     <div class="bar-legend">
       <span class="bar-legend-item"><span class="leg-dot leg-mlb"></span>MLB roster</span>
@@ -170,13 +172,14 @@ const ttName  = document.getElementById('tt-name');
 const ttAge   = document.getElementById('tt-age');
 const ttVal   = document.getElementById('tt-val');
 
+window.addEventListener('scroll', () => { tooltip.style.display = 'none'; }, {passive:true});
 function renderBars(teams) {
   const sorted = [...teams].sort((a, b) => a.oracle_rank - b.oracle_rank);
-  const maxVal = Math.max(...sorted.map(team => team.total_value));
+  const maxVal = Math.max(1, ...sorted.map(team => team.total_value));
+  if (!sorted.length) barEl.textContent = 'No roster values available for this snapshot.';
   sorted.forEach(team => {
     const mlbPct = (team.mlb_value / maxVal * 100).toFixed(1);
     const farmPct = (team.farm_value / maxVal * 100).toFixed(1);
-    const shortName = team.team.length > 18 ? `${team.team.slice(0, 17)}…` : team.team;
     const row = document.createElement('div');
     row.className = 'bar-row';
 
@@ -186,7 +189,7 @@ function renderBars(teams) {
     rankSpan.className = 'rank-num';
     rankSpan.textContent = `#${team.oracle_rank}`;
     labelDiv.appendChild(rankSpan);
-    labelDiv.appendChild(document.createTextNode(shortName));
+    labelDiv.appendChild(document.createTextNode(team.team));
 
     const trackDiv = document.createElement('div');
     trackDiv.className = 'bar-track';
@@ -207,15 +210,27 @@ function renderBars(teams) {
     row.appendChild(labelDiv);
     row.appendChild(trackDiv);
     row.appendChild(valDiv);
-    row.addEventListener('mousemove', e => {
+    row.tabIndex = 0;
+    const breakdown = `MLB ${team.mlb_value.toLocaleString()} · Farm ${team.farm_value.toLocaleString()} (${(team.farm_share * 100).toFixed(1)}%)`;
+    row.setAttribute('role', 'img');
+    row.setAttribute('aria-label', `${team.oracle_rank}. ${team.team}, ${breakdown}, total ${team.total_value.toLocaleString()}`);
+    function showValues() {
       ttName.textContent = team.team;
-      ttAge.textContent = `MLB: ${team.mlb_value.toLocaleString()} · Farm share: ${(team.farm_share * 100).toFixed(1)}%`;
-      ttVal.textContent = `Farm: ${team.farm_value.toLocaleString()} · Total: ${team.total_value.toLocaleString()}`;
+      ttAge.textContent = breakdown;
+      ttVal.textContent = `Total ${team.total_value.toLocaleString()}`;
       tooltip.style.display = 'block';
-      tooltip.style.left = `${e.clientX + 14}px`;
-      tooltip.style.top = `${e.clientY - 10}px`;
-    });
-    row.addEventListener('mouseleave', () => { tooltip.style.display = 'none'; });
+      const box = row.getBoundingClientRect();
+      tooltip.style.left = Math.max(8, box.left + (box.width - tooltip.offsetWidth) / 2) + 'px';
+      tooltip.style.top = (box.top > tooltip.offsetHeight + 8
+        ? box.top - tooltip.offsetHeight - 4 : box.bottom + 4) + 'px';
+    }
+    const hide = () => { tooltip.style.display = 'none'; };
+    row.addEventListener('focus', showValues);
+    row.addEventListener('click', showValues);
+    row.addEventListener('mouseenter', showValues);
+    row.addEventListener('mouseleave', hide);
+    row.addEventListener('blur', hide);
+    row.addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
     barEl.appendChild(row);
   });
 }
