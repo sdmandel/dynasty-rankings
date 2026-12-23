@@ -112,11 +112,37 @@ def main():
         assert "data/player_rank_trajectories.json" not in requests
         assert page.evaluate("['','juan soto','josé','大谷'].map(k => PlayerHistory.bucketFor(k,64))") == [5, 26, 39, 50]
         page.set_viewport_size({"width": 390, "height": 844})
+        page.goto("https://audit.invalid/standings.html")
+        page.wait_for_selector("#summaryBody tr")
+        standings = json.loads((ROOT / "data/standings.json").read_text())
+        assert page.locator("#summaryBody tr").count() == len(standings["teams"])
+        assert page.locator("#changeHeading").is_visible() == any(
+            row.get("pts_change") is not None for row in standings["teams"]
+        )
+        if any(row.get("waiver_order") is not None for row in standings["teams"]):
+            page.locator("#waiverDetails summary").click()
+            assert page.locator("#waiverList li").first.is_visible()
+        page.locator('[data-col="SVH"] button').press("Enter")
+        assert page.locator('[data-col="SVH"]').get_attribute("aria-sort") == "descending"
+        assert page.locator("#catBody .team-link").first.inner_text() == standings["category_leaders"]["SVH"]
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.set_viewport_size({"width": 320, "height": 844})
         page.add_init_script("Object.defineProperty(window, 'localStorage', {get() {throw new Error('Denied')}})")
         page.goto("https://audit.invalid/dynasty_rankings.html?compare=juan+soto")
         page.wait_for_selector(".row-pinned")
         assert page.locator(".row-pinned .player-link").all_text_contents() == ["Juan Soto"]
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        assert page.locator("#tableBody .col-owner").first.bounding_box()["x"] < 320
+        page.locator('[data-jump="mlb_qs"]').click()
+        assert page.locator(".table-wrap").evaluate("node => node.scrollLeft > 0")
+        for direction in ("descending", "ascending"):
+            page.locator('[data-col="mlb_qs"] button').press("Enter")
+            assert page.locator('[data-col="mlb_qs"]').get_attribute("aria-sort") == direction
+        page.locator("#ownerTrigger").click()
+        assert page.locator("#ownerMenu").bounding_box()["x"] >= 0
+        page.locator("#ownerMenu input").first.press("Space")
+        page.keyboard.press("Escape")
+        assert page.locator("#ownerTrigger").get_attribute("aria-expanded") == "false"
         page.goto("https://audit.invalid/index.html")
         assert page.locator(".global-nav").is_visible()
         page.locator('[data-mode="dark"]').click()

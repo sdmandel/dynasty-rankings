@@ -6,8 +6,6 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚾</text></svg>">
 <link rel="apple-touch-icon" href="https://baseball.stephenmandella.com/preview.png">
 <title>Standings — Backyard Dynasty Baseball 2026</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <meta name="description" content="Roto standings and category breakdown for all 12 teams in Backyard Dynasty Baseball 2026.">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
@@ -21,440 +19,179 @@
 <meta name="agent-data" content="https://baseball.stephenmandella.com/data/standings.json">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Standings — Backyard Dynasty Baseball 2026","url":"https://baseball.stephenmandella.com/standings.html","description":"Rotisserie standings and category leaders for Backyard Dynasty Baseball.","mainEntity":{"@type":"Dataset","name":"Standings data","url":"https://baseball.stephenmandella.com/data/standings.json"}}</script>
 <script src="assets/fouc-prevention.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300..900;1,8..60,300..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/theme.css">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/site-shell.css">
 <link rel="stylesheet" href="assets/nav.css">
 <style>
-* { box-sizing: border-box; margin: 0; padding: 0; }
-
-:root {
-  --bg: var(--bg-base);
-  --bg2: var(--bg-elevated);
-  --border: var(--sep-opaque);
-  --border2: var(--sep-nonopaque);
-  --gold: var(--gold-500);
-  --gold-dim: var(--gold-100);
-  --text: var(--t-primary);
-  --text-mid: var(--t-secondary);
-  --text-muted: var(--t-tertiary);
-  --text-dead: var(--t-quaternary);
-  --blue: var(--cold);
-  --red: var(--danger);
+.site-header, .content {
+  max-width: 1160px;
+  margin: auto;
+  padding-inline: clamp(14px, 3vw, 32px);
 }
 
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--font-text);
-  font-size: 15px;
-  line-height: 1.6;
+.site-header .freshness { margin-top: 4px; }
+.site-header p a { color: var(--gold); font-weight: 600; }
+.content { padding-bottom: 36px; font-variant-numeric: tabular-nums; }
+.scoreboard {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(306px, 1fr);
+  align-items: start;
+  gap: 42px;
 }
-
-/* ── CONTENT ── */
-.content {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 40px 40px 60px;
-}
-.section-label {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--text-dead);
-  margin-bottom: 16px;
-}
-.table-card {
-  background: var(--bg2);
-  border: 1px solid var(--border);
-  border-radius: var(--r-md);
-  padding: 16px 18px;
-  margin-bottom: 52px;
-  overflow: hidden;
-}
-
-/* ── SUMMARY TABLE ── */
-.summary-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 13px;
-}
-.summary-table thead th {
-  text-align: left;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--text-dead);
-  padding: 0 8px 10px 0;
-  border-bottom: 1px solid var(--border2);
-  white-space: nowrap;
-}
-.summary-table thead th:first-child { padding-left: 0; }
-.summary-table thead th.right { text-align: right; }
-.summary-table tbody tr {
+.content h2, .summary-table { border-top: 3px solid var(--text); }
+.content h2 { font-size: 18px; line-height: 44px; border-bottom: 1px solid var(--border); }
+.content h3 { font-size: 15px; color: var(--gold); margin: 16px 0 4px; }
+.content table { width: 100%; border-collapse: separate; border-spacing: 0; }
+.content th, .content td {
+  padding: 4px 10px;
+  height: 44px;
+  text-align: right;
   border-bottom: 1px solid var(--border);
-  transition: background 0.1s;
+  line-height: 1.35;
 }
-.summary-table tbody tr:hover { background: var(--bg2); }
-.summary-table tbody td {
-  padding: 9px 8px 9px 0;
-  color: var(--text);
-  white-space: nowrap;
+.content thead { font-size: 14px; }
+.content .team-name, .content .team-col { text-align: left; }
+.summary-table { font-size: 16px; }
+.summary-table th:first-child, .summary-table td:first-child { width: 36px; color: var(--text-muted); }
+.summary-table tbody th { font-weight: 500; }
+.summary-table tbody tr:first-child > * { background: var(--gold-tint-soft); color: var(--gold); font-weight: 700; }
+.summary-table tbody tr:hover, .cat-table tbody tr:hover, .leader-chip:hover { background: var(--bg2); }
+.pts-val { font-weight: 700; }
+.pts-behind { color: var(--text-muted); }
+.up { color: var(--gold); }
+.down { color: var(--red); }
+.team-link, .leader-chip { color: inherit; text-decoration: none; }
+.team-link:hover, .leader-chip:hover .chip-team { text-decoration: underline; }
+.leader-chip {
+  display: grid;
+  grid-template-columns: 62px auto;
+  padding-block: 9px;
+  border-bottom: 1px solid var(--border);
 }
-.summary-table tbody th {
-  padding: 9px 8px 9px 0;
-  color: var(--text);
-  text-align: left;
-  white-space: nowrap;
-}
-.summary-table tbody td:first-child { padding-left: 0; }
-.summary-table tbody td.right {
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
-.rank-num {
-  font-family: var(--font-display);
-  font-size: 20px;
-  color: var(--text-dead);
-  width: 36px;
-  display: inline-block;
-  text-align: right;
-}
-.rank-num.top3 { color: var(--gold); }
-.team-name {
-  font-weight: 500;
-}
-.team-link {
-  color: inherit;
-  text-decoration: none;
-  border-bottom: 1px solid transparent;
-}
-.team-link:hover,
-.team-link:focus-visible {
-  border-bottom-color: var(--gold);
-}
-.pts-val {
-  font-family: var(--font-display);
-  font-size: 18px;
-  color: var(--text);
-}
-.pts-first { color: var(--gold); }
-.pts-behind {
-  font-size: 12px;
-  color: var(--text-muted);
-}
-.pts-change {
-  font-size: 12px;
-}
-.pts-change.up   { color: var(--success); }
-.pts-change.down { color: var(--red); }
-.pts-change.flat { color: var(--text-dead); }
+.chip-cat { font-weight: 700; }
+#waiverDetails { display: none; }
+#waiverDetails summary { padding-block: 10px; cursor: pointer; font-weight: 600; color: var(--gold); }
+#waiverList { padding-left: 2rem; }
+#waiverList li { padding-block: 5px; }
 
-/* ── CATEGORY TABLE ── */
+#breakdown { margin-top: 36px; }
+.cat-legend { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 16px; padding-block: 12px; font-size: 14px; }
+.legend-hint { color: var(--text-muted); }
 .cat-scroll {
   overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  margin-bottom: 12px;
-  position: relative;
+  max-height: 76vh;
+  scroll-padding-left: 220px;
 }
-.cat-table {
-  width: 100%;
-  min-width: 820px;
-  border-collapse: collapse;
-  font-size: 13px;
-}
+.content .cat-table { min-width: 880px; font-size: 14px; }
 .cat-table thead th {
   position: sticky;
   top: 0;
   z-index: 2;
-  text-align: center;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--text-dead);
-  padding: 0 8px 10px;
-  border-bottom: 1px solid var(--border2);
-  white-space: nowrap;
   background: var(--bg2);
+  white-space: nowrap;
 }
-.cat-table thead th.sort-active { color: var(--text); }
-.cat-table thead th.team-col {
-  left: 0;
-  z-index: 3;
-  text-align: left;
-  padding-left: 0;
-}
-.sort-button {
-  display: inline-flex;
-  min-height: 36px;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  letter-spacing: inherit;
-  text-transform: inherit;
-  cursor: pointer;
-}
-.sort-button:hover { color: var(--text-muted); }
-.sort-button:focus-visible {
-  outline: 2px solid var(--focus-ring, var(--gold));
-  outline-offset: 3px;
-  border-radius: 2px;
-}
-.sort-arrow {
-  display: inline-flex;
-  width: 10px;
-  height: 10px;
-  margin-left: 4px;
-  vertical-align: -1px;
-  opacity: 0.42;
-}
-.sort-active .sort-arrow { opacity: 1; }
-.sort-arrow svg {
-  width: 10px;
-  height: 10px;
-  fill: currentColor;
-}
-.cat-table tbody tr {
-  border-bottom: 1px solid var(--border);
-  transition: background 0.1s;
-}
-.cat-table tbody tr:hover { background: var(--bg2); }
-.cat-table tbody td {
-  padding: 9px 8px;
-  text-align: center;
-  color: var(--text-muted);
-  font-variant-numeric: tabular-nums;
-}
+.cat-table thead .team-col { left: 0; z-index: 3; }
 .cat-table tbody th.team-col {
   position: sticky;
   left: 0;
   z-index: 1;
-  text-align: left;
-  padding-left: 0;
-  color: var(--text);
+  background: var(--bg);
   font-weight: 500;
-  white-space: nowrap;
-  background: var(--bg2);
   box-shadow: 1px 0 0 var(--border);
 }
-.cat-table tbody th .rank-sm {
-  font-family: var(--font-display);
-  font-size: 13px;
-  color: var(--text-dead);
-  margin-right: 6px;
-  display: inline-block;
-  width: 22px;
-  text-align: right;
-}
-.cat-cell {
-  position: relative;
-  color: var(--cat-color, var(--text-muted));
-}
-.cat-cell--leader {
-  font-weight: 650;
-  color: var(--text);
-}
-.cat-cell--leader::before {
-  content: "";
-  position: absolute;
-  left: 6px;
-  top: 50%;
-  width: 5px;
-  height: 5px;
-  border-radius: 999px;
-  background: var(--gold);
-  transform: translateY(-50%);
-}
-.cat-cell--last {
-  color: var(--red);
-  background: color-mix(in srgb, var(--red) 8%, transparent);
-}
-
-/* ── CATEGORY LEGEND ── */
-.cat-legend {
-  display: flex;
-  flex-wrap: wrap;
+.rank-sm { color: var(--text-muted); margin-right: 6px; }
+.sort-button {
+  display: inline-flex;
   align-items: center;
-  gap: 16px;
-  margin-bottom: 14px;
-}
-.legend-item {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 11px;
-  color: var(--text-muted);
-}
-.legend-swatch {
-  width: 11px;
-  height: 11px;
-  border-radius: 2px;
-  flex-shrink: 0;
-}
-.legend-hint {
-  font-size: 11px;
-  color: var(--text-dead);
-}
-.table-caption {
-  caption-side: top;
-  padding: 0 0 12px;
-  color: var(--text-muted);
-  font-size: 12px;
-  text-align: left;
-}
-
-/* ── CATEGORY LEADERS STRIP ── */
-.leaders-grid {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 8px;
-  margin-bottom: 48px;
-}
-.leaders-row-label {
-  grid-column: 1 / -1;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--text-dead);
-  padding-top: 4px;
-}
-.leaders-row-label:first-child { padding-top: 0; }
-.leader-chip {
-  background: var(--bg2);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 12px 14px;
+  justify-content: flex-end;
+  gap: 4px;
+  min-height: 36px;
+  border: 0;
+  background: transparent;
   color: inherit;
+  font: inherit;
   cursor: pointer;
-  display: block;
-  text-decoration: none;
 }
-.leader-chip .chip-cat {
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--text-dead);
-  margin-bottom: 6px;
+.sort-button:hover, .sort-active { color: var(--gold); }
+.sort-button:focus-visible, .content :focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+.sort-arrow { display: inline-flex; color: var(--text-muted); }
+.sort-active .sort-arrow { color: inherit; }
+.sort-arrow svg { width: 10px; height: 10px; fill: currentColor; }
+.cat-cell--leader { color: var(--gold); font-weight: 700; background: var(--gold-tint-soft); }
+.cat-cell--last { color: var(--red); }
+.cat-cell--leader::before { content: "▲ "; font-size: 10px; }
+.cat-cell--last::before { content: "▼ "; font-size: 10px; }
+.table-caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 930px) {
+  .scoreboard { display: block; }
+  .scoreboard aside { margin-top: 24px; }
 }
-.leader-chip .chip-team {
-  font-size: 14px;
-  color: var(--gold);
-  font-weight: 500;
-  line-height: 1.3;
+@media (max-width: 640px) {
+  .summary-table { font-size: 14px; }
+  .summary-table :is(th, td) { padding: 4px; }
+  .summary-table :is(th, td):first-child { width: 21px; }
+  .waiver { display: none; }
+  #waiverDetails:not([hidden]) { display: block; }
+  .cat-table .team-col { min-width: 134px; max-width: 140px; }
+  .cat-scroll { scroll-padding-left: 140px; }
 }
-@media (max-width: 680px) {
-  .leaders-grid {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 5px;
-  }
-  .leader-chip {
-    padding: 8px 8px;
-    min-width: 0;
-  }
-  .leader-chip .chip-cat { font-size: 9px; margin-bottom: 4px; }
-  .leader-chip .chip-team { font-size: 11px; overflow-wrap: anywhere; }
-}
-
-/* ── FOOTER ── */
-.site-footer {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 24px 40px 40px;
-  font-size: 12px;
-  color: var(--text-dead);
-  font-style: italic;
-  border-top: 1px solid var(--border);
-  line-height: 1.8;
-}
-
-/* loading / error state */
-.state-msg {
-  padding: 40px 0;
-  color: var(--text-muted);
-  font-size: 14px;
-}
-
-@media (max-width: 680px) {
-  .site-header, .content, .site-footer {
-    padding-left: 20px; padding-right: 20px;
-  }
+@media (max-width: 390px) {
+  .summary-table :is(th, td) { padding-inline: 3px; }
+  .summary-table thead { font-size: 13px; }
 }
 </style>
 </head>
 <body class="utility-page">
-
-<div class="site-header">
-  <div class="eyebrow">Backyard Dynasty Baseball &nbsp;&#183;&nbsp; 2026 Season</div>
-  <h1>Standings</h1>
-  <p>5×5 roto points. Category leaders are highlighted in gold.</p>
-  <div class="freshness" id="freshnessEl"><span class="freshness__status">Checking status</span><span class="freshness__details">Update time unavailable</span></div>
-</div>
-
-<div class="content">
-
-  <div id="loadingMsg" class="state-msg">Loading standings…</div>
-
-  <div id="mainContent" style="display:none;">
-
-    <!-- ── CATEGORY LEADERS ── -->
-    <div class="section-label">Category Leaders</div>
-    <div class="leaders-grid" id="leadersStrip"></div>
-
-    <!-- ── SUMMARY TABLE ── -->
-    <div class="section-label">Overall Standings</div>
-    <div class="table-card">
-      <table class="summary-table" id="summaryTable">
-        <caption class="table-caption">Overall standings ranked by total roto points.</caption>
-        <thead>
-          <tr>
-            <th scope="col" style="width:36px;">Rank</th>
-            <th scope="col">Team</th>
-            <th scope="col" class="right">Roto Pts</th>
-            <th scope="col" class="right">Behind</th>
-            <th scope="col" class="right">Change</th>
-            <th scope="col" class="right">Waiver</th>
-          </tr>
-        </thead>
-        <tbody id="summaryBody"></tbody>
-      </table>
+<header class="site-header">
+  <h1>2026 standings</h1>
+  <p>5×5 roto · <a href="season_2026.html">Final standings and season recap</a></p>
+  <div class="freshness" id="freshnessEl" role="status">Checking snapshot…</div>
+</header>
+<main class="content" id="main-content">
+  <div id="loadingMsg" role="status">Loading standings…</div>
+  <div id="mainContent" hidden>
+    <div class="scoreboard">
+      <section aria-label="Overall standings">
+        <table class="summary-table" id="summaryTable">
+          <caption class="table-caption">Overall standings ranked by total roto points.</caption>
+          <thead>
+            <tr>
+              <th scope="col" aria-label="Rank">#</th>
+              <th scope="col" class="team-name">Team</th>
+              <th scope="col">Points</th>
+              <th scope="col" title="Points behind the leader">Back</th>
+              <th scope="col" id="changeHeading">Change</th>
+              <th scope="col" class="waiver">Waiver</th>
+            </tr>
+          </thead>
+          <tbody id="summaryBody"></tbody>
+        </table>
+        <details id="waiverDetails">
+          <summary>Waiver priority</summary>
+          <ol id="waiverList"></ol>
+        </details>
+      </section>
+      <aside aria-labelledby="leadersHeading">
+        <h2 id="leadersHeading">Category leaders</h2>
+        <div id="leadersStrip"></div>
+      </aside>
     </div>
-
-    <!-- ── CATEGORY BREAKDOWN ── -->
-    <div class="section-label">Category Breakdown</div>
+    <h2 id="breakdown">Category breakdown</h2>
     <div class="cat-legend">
-      <div class="legend-item">
-        <span class="legend-swatch" style="background:rgba(200,168,75,0.25);border:1px solid var(--gold);"></span>
-        Category Leader
-      </div>
-      <div class="legend-item">
-        <span class="legend-swatch" style="background:rgba(181,93,93,0.2);border:1px solid var(--red);"></span>
-        Last in Category
-      </div>
-      <span class="legend-hint">Values are roto points, not raw stats. Activate a column heading to sort.</span>
+      <span class="cat-cell--leader">Leader</span>
+      <span class="cat-cell--last">Last</span>
+      <span class="legend-hint">Values are roto points, not raw stats. Select a column to sort. Scroll for more →</span>
     </div>
-    <div class="cat-scroll table-card" role="region" aria-label="Category roto points standings" tabindex="0">
+    <div class="cat-scroll" role="region" aria-label="Category roto points standings" tabindex="0">
       <table class="cat-table" id="catTable">
         <caption class="table-caption">Roto points awarded in each scoring category.</caption>
         <thead id="catHead"></thead>
         <tbody id="catBody"></tbody>
       </table>
     </div>
-
   </div>
-
-</div>
-
+</main>
 <div class="site-footer" id="footerEl">
   Standings data from Fantrax automated snapshots.
 </div>
@@ -469,12 +206,13 @@ fetch(standingsUrl, { cache: 'no-store' })
     return r.json();
   })
   .then(data => {
-    document.getElementById('loadingMsg').style.display = 'none';
-    document.getElementById('mainContent').style.display = '';
+    if (!data.teams?.length) throw new Error('No teams in snapshot');
     renderLeaders(data);
     renderSummary(data);
     renderCategories(data);
-    SiteFreshness.render('#freshnessEl', { timestamp: data.generated_at || data.generated, source: 'Fantrax', currentHours: 6, delayedHours: 24 });
+    document.getElementById('loadingMsg').hidden = true;
+    document.getElementById('mainContent').hidden = false;
+    SiteFreshness.render('#freshnessEl', { archived: data.generated?.startsWith('2026-'), timestamp: data.generated_at || data.generated, source: 'Fantrax', currentHours: 6, delayedHours: 24 });
     document.getElementById('footerEl').textContent =
       'Last updated: ' + (data.generated_at || data.generated) + (data.week ? '  ·  Scoring period ' + data.week : '') +
       '  ·  Standings from Fantrax.';
@@ -491,7 +229,7 @@ function renderLeaders(data) {
   const pitch = cats.slice(5);
 
   function addLabel(text) {
-    const d = document.createElement('div');
+    const d = document.createElement('h3');
     d.className = 'leaders-row-label';
     d.textContent = text;
     grid.appendChild(d);
@@ -505,6 +243,7 @@ function renderLeaders(data) {
     const catEl = document.createElement('div');
     catEl.className = 'chip-cat';
     catEl.textContent = cat;
+    if (cat === 'SVH') catEl.title = 'Saves plus holds';
     const teamEl = document.createElement('div');
     teamEl.className = 'chip-team';
     teamEl.textContent = leader;
@@ -521,21 +260,26 @@ function renderLeaders(data) {
 
 function renderSummary(data) {
   const tbody = document.getElementById('summaryBody');
-  data.teams.forEach(t => {
-    const isFirst = t.rank === 1;
-    const changeNum = t.pts_change || 0;
-    const changeClass = changeNum > 0 ? 'up' : changeNum < 0 ? 'down' : 'flat';
-    const changeStr = changeNum > 0 ? '+' + changeNum.toFixed(1) : changeNum.toFixed(1);
-    tbody.innerHTML += `
+  const hasChanges = data.teams.some(t => t.pts_change != null);
+  document.getElementById('changeHeading').hidden = !hasChanges;
+  tbody.innerHTML = data.teams.map(t => {
+    const change = t.pts_change;
+    const direction = change > 0 ? 'up' : change < 0 ? 'down' : '';
+    return `
       <tr>
-        <td><span class="rank-num${t.rank <= 3 ? ' top3' : ''}">#${t.rank}</span></td>
+        <td>${t.rank}</td>
         <th scope="row" class="team-name"><a class="team-link" href="${rosterDepthHref(t.team)}">${esc(t.team)}</a></th>
-        <td class="right"><span class="pts-val${isFirst ? ' pts-first' : ''}">${fmt(t.total_pts)}</span></td>
-        <td class="right"><span class="pts-behind">${isFirst ? '—' : '-' + t.pts_behind.toFixed(1)}</span></td>
-        <td class="right"><span class="pts-change ${changeClass}">${changeStr}</span></td>
-        <td class="right" style="color:var(--text-muted);font-size:13px;">${t.waiver_order != null ? '#' + t.waiver_order : '—'}</td>
+        <td class="pts-val">${fmt(t.total_pts)}</td>
+        <td class="pts-behind">${t.rank === 1 ? '—' : fmt(t.pts_behind)}</td>
+        ${hasChanges ? `<td class="${direction}">${change > 0 ? '+' : ''}${fmt(change)}</td>` : ''}
+        <td class="waiver">${t.waiver_order ?? '—'}</td>
       </tr>`;
-  });
+  }).join('');
+  const orders = data.teams.filter(t => t.waiver_order != null).sort((a, b) => a.waiver_order - b.waiver_order);
+  document.getElementById('waiverDetails').hidden = !orders.length;
+  document.getElementById('waiverList').innerHTML = orders.map(t =>
+    `<li value="${Number(t.waiver_order)}"><a class="team-link" href="${rosterDepthHref(t.team)}">${esc(t.team)}</a></li>`
+  ).join('');
 }
 
 let _catState = null;
@@ -619,24 +363,6 @@ function _updateSortHeaders() {
   });
 }
 
-function lerp(a, b, t) { return Math.round(a + (b - a) * t); }
-
-function cellAttrs(pts) {
-  if (pts == null) return '';
-  const t = (pts - 1) / 11; // 0 = 1pt (last), 1 = 12pt (leader)
-  // Interpolate: red(181,93,93) → neutral(194,191,184) → gold(200,168,75)
-  let r, g, b;
-  if (t >= 0.5) {
-    const u = (t - 0.5) * 2;
-    r = lerp(194, 200, u); g = lerp(191, 168, u); b = lerp(184, 75, u);
-  } else {
-    const u = t * 2;
-    r = lerp(181, 194, u); g = lerp(93, 191, u); b = lerp(93, 184, u);
-  }
-  const cls = t >= 0.88 ? ' cat-cell--leader' : t <= 0.12 ? ' cat-cell--last' : '';
-  return `class="cat-cell${cls}" style="--cat-color:rgb(${r},${g},${b})"`;
-}
-
 function _renderCatBody() {
   const { cats, teams } = _catState;
   const tbody = document.getElementById('catBody');
@@ -644,8 +370,9 @@ function _renderCatBody() {
 
   const rows = [...teams].sort((a, b) => {
     if (!_sortCol || _sortCol === 'rank') return a.rank - b.rank;
-    const av = ((a.categories || {})[_sortCol] || {}).pts ?? -Infinity;
-    const bv = ((b.categories || {})[_sortCol] || {}).pts ?? -Infinity;
+    const av = a.categories?.[_sortCol]?.pts;
+    const bv = b.categories?.[_sortCol]?.pts;
+    if (av == null || bv == null) return Number(av == null) - Number(bv == null);
     return _sortDir * (av - bv);
   });
 
@@ -655,7 +382,8 @@ function _renderCatBody() {
     cats.forEach(cat => {
       const info = (t.categories || {})[cat] || {};
       const val  = info.pts != null ? info.pts.toFixed(1) : '—';
-      html += `<td ${cellAttrs(info.pts)}>${val}</td>`;
+      const cls = info.leader ? 'cat-cell--leader' : info.last ? 'cat-cell--last' : '';
+      html += `<td class="${cls}">${val}</td>`;
     });
     tr.innerHTML = html;
     tbody.appendChild(tr);

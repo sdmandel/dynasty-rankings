@@ -11,353 +11,28 @@
 <meta property="og:description" content="Full Oracle dynasty player rankings table for Backyard Dynasty Baseball 2026.">
 <meta property="og:url" content="https://baseball.stephenmandella.com/dynasty_rankings.html">
 <meta property="og:image" content="https://baseball.stephenmandella.com/preview_hub.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="alternate" type="application/json" href="https://baseball.stephenmandella.com/data/dynasty_rankings_latest.json" title="Dynasty Rankings JSON">
 <meta name="agent-data" content="https://baseball.stephenmandella.com/data/dynasty_rankings_latest.json">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Dynasty Rankings — Backyard Dynasty Baseball 2026","url":"https://baseball.stephenmandella.com/dynasty_rankings.html","description":"Full Oracle dynasty player rankings table exposed as static JSON for programmatic agents.","mainEntity":{"@type":"Dataset","name":"Dynasty rankings table","url":"https://baseball.stephenmandella.com/data/dynasty_rankings_latest.json"}}</script>
 <script src="assets/fouc-prevention.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300..900;1,8..60,300..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/theme.css">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/site-shell.css">
 <link rel="stylesheet" href="assets/nav.css">
-<style>
-.meta-line { font-size: 11px; color: var(--text-dead); margin-top: 10px; }
-
-.content { max-width: 1400px; margin: 0 auto; padding: 32px 40px 80px; }
-
-/* ── TOOLBAR ── */
-.toolbar { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; flex-wrap: wrap; }
-.search-input {
-  background: var(--bg2); border: 1px solid var(--border2); border-radius: 6px;
-  color: var(--text); font-family: inherit; font-size: 13px; padding: 7px 14px;
-  width: 240px; outline: none;
-}
-.search-input:focus { border-color: var(--gold); }
-.search-input::placeholder { color: var(--text-dead); }
-.count-badge { font-size: 11px; color: var(--text-dead); }
-
-/* ── TABLE WRAPPER — horizontal scroll, sticky first two cols ── */
-.table-wrap {
-  overflow-x: auto;
-  overflow-y: visible;
-  -webkit-overflow-scrolling: touch;
-}
-
-.rank-table {
-  width: max-content;
-  min-width: 100%;
-  border-collapse: collapse;
-  font-size: 12px;
-}
-
-/* Section separators via left-border on the first col of each group */
-.rank-table thead th.group-start,
-.rank-table tbody td.group-start {
-  border-left: 1px solid var(--border2);
-  padding-left: 10px;
-}
-
-.rank-table thead th {
-  position: sticky; top: 0;
-  text-align: right;
-  font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
-  color: var(--text-dead); background: var(--bg);
-  padding: 0 6px 10px; border-bottom: 1px solid var(--border2);
-  white-space: nowrap; cursor: pointer; user-select: none;
-  z-index: 1;
-}
-.rank-table thead th.left { text-align: left; }
-.rank-table thead th.sort-active { color: var(--text-mid); }
-.sort-arrow { margin-left: 3px; color: var(--gold); }
-
-/* Sticky pin column */
-.rank-table thead th.col-pin,
-.rank-table tbody td.col-pin {
-  position: sticky; left: 0; z-index: 2;
-  background: var(--bg);
-}
-/* Sticky rank column */
-.rank-table thead th.col-rank,
-.rank-table tbody td.col-rank {
-  position: sticky; left: 26px; z-index: 2;
-  background: var(--bg);
-  width: 52px; min-width: 52px; max-width: 52px;
-  padding-right: 8px;
-}
-/* Sticky player column */
-.rank-table thead th.col-player,
-.rank-table tbody td.col-player {
-  position: sticky; left: 78px; z-index: 2;
-  background: var(--bg);
-  min-width: 160px; max-width: 200px; overflow: hidden; text-overflow: ellipsis;
-  padding-right: 12px;
-  border-right: 1px solid var(--border);
-}
-.rank-table thead th.col-pin  { z-index: 3; }
-.rank-table thead th.col-rank { z-index: 3; }
-.rank-table thead th.col-player { z-index: 3; }
-/* Force sticky body cells onto their own compositing layer so they always
-   paint above non-positioned cells that scroll behind them. */
-.rank-table tbody td.col-pin,
-.rank-table tbody td.col-rank,
-.rank-table tbody td.col-player { will-change: transform; }
-
-.rank-table tbody tr { border-bottom: 1px solid var(--border); }
-.rank-table tbody tr:hover td { background: rgba(200,168,75,0.04); }
-.rank-table tbody tr:hover td.col-rank { border-left: 2px solid rgba(200,168,75,0.4); }
-.rank-table tbody tr:hover td.col-pin,
-.rank-table tbody tr:hover td.col-rank,
-.rank-table tbody tr:hover td.col-player { background: var(--bg); }
-.rank-table tbody td {
-  padding: 7px 6px; color: var(--text); white-space: nowrap;
-  text-align: right; font-variant-numeric: tabular-nums;
-}
-.rank-table tbody td.left { text-align: left; font-variant-numeric: normal; }
-
-/* Rank number */
-.rank-num { font-family: var(--font-display); font-size: 18px; color: var(--text-dead); }
-tr[data-rank="1"] .rank-num,
-tr[data-rank="2"] .rank-num,
-tr[data-rank="3"] .rank-num { color: var(--gold); }
-
-/* Player link */
-.player-link { color: var(--text); text-decoration: none; cursor: pointer; border-bottom: 1px solid transparent; font-size: 13px; }
-.player-link:hover { border-bottom-color: var(--gold); }
-
-/* Rank deltas (vs composite) */
-.d-pos { color: var(--text-muted); font-size: 10px; }
-.d-neg { color: var(--text-dead); font-size: 10px; }
-
-/* Week-over-week delta */
-.wk-up   { color: var(--gold); }
-.wk-down { color: var(--red); }
-.wk-flat { color: var(--text-dead); }
-
-/* Source rank */
-.src { color: var(--text-muted); }
-.src.none { color: var(--text-dead); }
-
-/* Score */
-.score-val { font-family: var(--font-display); font-size: 16px; }
-
-/* Proj Z */
-.projz { color: var(--text-mid); }
-
-/* Analysis */
-.hkb-val { color: var(--gold); font-size: 11px; }
-.owner-cell { color: var(--text-muted); font-size: 11px; max-width: 120px; overflow: hidden; text-overflow: ellipsis; }
-.reason-cell { color: var(--text-muted); font-size: 11px; max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.eta-cell { color: var(--text-muted); font-size: 11px; }
-
-/* Stat values */
-.stat-val { color: var(--text-mid); }
-.stat-empty { color: var(--text-dead); }
-.stat-milb { display: block; color: var(--gold); opacity: 0.65; font-size: 10px; line-height: 1.3; }
-
-/* Draft pick level badge */
-.level-pick-badge {
-  font-size: 9px; font-weight: 700; letter-spacing: 0.07em;
-  padding: 1px 5px; border-radius: 3px;
-  background: #4a5568; color: #e2e8f0;
-}
-html[data-theme="light"] .level-pick-badge { background: #718096; color: #fff; }
-
-/* Pagination */
-.page-controls { display: flex; align-items: center; gap: 12px; margin-top: 14px; font-size: 12px; color: var(--text-muted); }
-.page-controls button { background: var(--bg2); border: 1px solid var(--border2); border-radius: 6px; color: var(--text); padding: 5px 12px; cursor: pointer; font-family: inherit; font-size: 12px; }
-.page-controls button:disabled { opacity: 0.3; cursor: default; }
-
-/* No results */
-.no-results { color: var(--text-dead); font-size: 13px; padding: 24px 0; display: none; }
-
-/* ── Simple / Advanced toggle ── */
-.view-toggle { display: inline-flex; border: 1px solid var(--border2); border-radius: 6px; overflow: hidden; }
-.view-toggle button {
-  background: var(--bg2); border: none; color: var(--text-dead);
-  font-family: inherit; font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
-  text-transform: uppercase; padding: 5px 10px; cursor: pointer; transition: background 0.15s, color 0.15s;
-}
-.view-toggle button.active { background: var(--gold); color: #1a1a17; }
-.view-toggle button:first-child { border-right: 1px solid var(--border2); }
-.table-wrap.simple-view .col-advanced { display: none; }
-
-/* ── TIER LEGEND ── */
-.tier-legend {
-  position: sticky; top: 48px; z-index: 10;
-  height: 36px; display: flex; align-items: center; gap: 16px; padding: 0 40px;
-  background: var(--bg); border-bottom: 1px solid var(--border2);
-  font-size: 11px; color: var(--text-muted);
-}
-.legend-item { display: flex; align-items: center; }
-.legend-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
-.dot-gold { background: var(--gold); }
-.dot-blue { background: var(--blue); }
-.dot-red  { background: var(--red);  }
-.legend-sep { color: var(--text-dead); }
-.legend-dim { color: var(--text-dead); }
-
-/* ── FILTERS ── */
-.filter-select {
-  background: var(--bg2); border: 1px solid var(--border2); border-radius: 6px;
-  color: var(--text); font-family: inherit; font-size: 13px; padding: 7px 28px 7px 10px;
-  appearance: none; outline: none; cursor: pointer;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%237a7872'/%3E%3C/svg%3E");
-  background-repeat: no-repeat; background-position: right 9px center;
-}
-.filter-select:focus { border-color: var(--gold); }
-
-.dd-wrap { position: relative; }
-.dd-trigger {
-  background: var(--bg2); border: 1px solid var(--border2); border-radius: 6px;
-  color: var(--text-muted); font-family: inherit; font-size: 13px;
-  padding: 7px 28px 7px 10px; cursor: pointer; white-space: nowrap;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%237a7872'/%3E%3C/svg%3E");
-  background-repeat: no-repeat; background-position: right 9px center;
-  min-width: 120px; text-align: left; user-select: none;
-}
-#tradeBlock, #comparePins { background-image: none; min-width: auto; padding-right: 10px; }
-#tradeBlock:disabled { opacity: .7; cursor: default; }
-.dd-trigger.has-filter { border-color: var(--gold); color: var(--gold); }
-.dd-menu {
-  display: none; position: absolute; top: calc(100% + 4px); left: 0; z-index: 200;
-  background: var(--bg2); border: 1px solid var(--border2); border-radius: 6px;
-  min-width: 180px; max-height: 280px; overflow-y: auto;
-  box-shadow: 0 8px 24px rgba(0,0,0,0.4);
-}
-.dd-menu.open { display: block; }
-.dd-item {
-  display: flex; align-items: center; gap: 8px;
-  padding: 7px 12px; font-size: 12px; color: var(--text-muted); cursor: pointer;
-}
-.dd-item:hover { background: var(--border); color: var(--text); }
-.dd-item input[type=checkbox] { accent-color: var(--gold); width: 13px; height: 13px; }
-.dd-item.checked { color: var(--text); }
-.dd-count { font-size: 10px; color: var(--text-dead); margin-left: auto; }
-
-/* ── COLUMN SUB-LABELS ── */
-.col-sub  { display:block; font-size:8px; font-weight:400; letter-spacing:0; text-transform:none; }
-.col-sub-mlb  { color: var(--text-mid); }
-.col-sub-milb { color: var(--gold); opacity: 0.6; }
-
-@media (max-width: 700px) {
-  .site-header, .content { padding-left: 16px; padding-right: 16px; }
-  .rank-table {
-    font-size: 11px;
-  }
-  .rank-table thead th {
-    padding-left: 4px;
-    padding-right: 4px;
-  }
-  .rank-table tbody td {
-    padding-left: 4px;
-    padding-right: 4px;
-  }
-  .rank-table thead th.col-rank,
-  .rank-table tbody td.col-rank {
-    left: 26px;
-    width: 52px;
-    min-width: 52px;
-    max-width: 52px;
-    padding-right: 6px;
-  }
-  .rank-table thead th.col-player,
-  .rank-table tbody td.col-player {
-    left: 78px;
-    min-width: 100px;
-    max-width: 100px;
-    padding-right: 8px;
-  }
-  .pin-btn { min-width: 22px; min-height: 30px; font-size: 9px; }
-  .rank-num {
-    font-size: 16px;
-  }
-  .player-link {
-    display: block;
-    max-width: 100%;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    font-size: 12px;
-  }
-}
-
-.deep-link-flash { animation: deepLinkFlash 2s ease; }
-@keyframes deepLinkFlash {
-  0% { background: var(--gold-tint-soft); }
-  100% { background: transparent; }
-}
-.toast {
-  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
-  z-index: 1200; border: 1px solid var(--sep-nonopaque); border-radius: var(--r-md);
-  background: var(--bg-overlay); color: var(--t-primary); padding: 10px 14px;
-  box-shadow: var(--shadow-md); font-size: 13px;
-}
-
-/* ── Sticky toolbar (below nav 48px + tier-legend 36px = 84px; tier-legend hidden until site-header scrolls away) ── */
-.toolbar {
-  position: sticky;
-  top: 84px;
-  z-index: 50;
-  background: var(--bg);
-  border-bottom: 1px solid var(--border2);
-}
-
-/* ── Position filter: muted default, gold when active ── */
-.filter-select { color: var(--text-muted); }
-.filter-select.has-filter { color: var(--gold); border-color: var(--gold); }
-
-/* ── Pin/check rows ── */
-.col-pin { width: 26px; min-width: 26px; padding: 0 2px !important; text-align: center !important; }
-.pin-btn {
-  background: none; border: none; color: var(--text-dead);
-  cursor: pointer; font-size: 10px; padding: 2px 4px; line-height: 1;
-  border-radius: 3px; transition: color 0.1s;
-}
-.pin-btn:hover { color: var(--text-muted); }
-.pin-btn.pinned { color: var(--gold); }
-.row-pinned > td { background: rgba(200, 168, 75, 0.06) !important; }
-.row-pinned > td:is(.col-pin, .col-rank, .col-player) {
-  background: var(--bg) !important;
-  box-shadow: inset 0 0 0 100px var(--gold-tint-soft);
-}
-.row-pinned > td.col-pin { border-left: 2px solid rgba(200, 168, 75, 0.4) !important; }
-.pin-sep > td { height: 2px; background: var(--border2) !important; padding: 0 !important; border: none !important; }
-
-/* ── Clear-pins button ── */
-#clearPins {
-  font-size: 11px; color: var(--text-dead); cursor: pointer;
-  background: none; border: none; padding: 0 4px; font-family: inherit;
-  display: none;
-}
-#clearPins.visible { display: inline; color: var(--text-muted); }
-#clearPins:hover { color: var(--gold); }
-</style>
+<link rel="stylesheet" href="assets/dynasty-rankings.css">
 </head>
 <body class="utility-page">
-
 <header class="site-header">
-  <div class="eyebrow">Backyard Dynasty Baseball &nbsp;&#183;&nbsp; 2026 Season</div>
-  <h1>Dynasty Rankings</h1>
-  <p>Weekly Oracle player rankings.</p>
-  <div class="meta-line" id="metaLine">Loading…</div>
+  <h1>Dynasty rankings</h1>
+  <div class="meta-line" id="metaLine" role="status">Loading Oracle rankings…</div>
 </header>
 
-<div class="tier-legend" id="tierLegend" hidden>
-  <span class="legend-item"><span class="legend-dot dot-gold"></span> Top 30</span>
-  <span class="legend-item"><span class="legend-dot dot-blue"></span> Prospect</span>
-  <span class="legend-item"><span class="legend-dot dot-red"></span> Risk</span>
-  <span class="legend-sep">·</span>
-  <span class="legend-item legend-dim">Δwk = week-over-week rank change</span>
-</div>
-
-<div class="content">
+<main class="content" id="main-content">
   <div class="toolbar">
     <input class="search-input" type="search" id="searchInput" aria-label="Search players" placeholder="Search player…" autocomplete="off">
 
-    <select class="filter-select" id="posFilter">
-      <option value="all">All positions</option>
+    <select class="filter-select" id="posFilter" aria-label="Position">
+      <option value="all">Positions</option>
       <option value="HIT">Hitters</option>
       <option value="PIT">Pitchers</option>
       <option value="SP">SP</option>
@@ -383,15 +58,22 @@ html[data-theme="light"] .level-pick-badge { background: #718096; color: #fff; }
 
     <button type="button" class="dd-trigger" id="tradeBlock" aria-pressed="false" disabled>Trade block</button>
     <button type="button" class="dd-trigger" id="comparePins" hidden>Compare</button>
-    <button id="clearPins" type="button">× clear pins</button>
-    <span class="count-badge" id="countBadge"></span>
+    <button id="clearPins" type="button">Clear pins</button>
+
     <div class="view-toggle" id="viewToggle" role="group" aria-label="Table view">
       <button id="btnSimple" class="active" type="button">Simple</button>
       <button id="btnAdvanced" type="button">Advanced</button>
     </div>
   </div>
 
-  <div class="table-wrap">
+  <div class="table-guide">
+    <span class="count-badge" id="countBadge" role="status"></span>
+    <span>Pin rows to compare.</span>
+    <button type="button" data-jump="owned_by">← Owners</button>
+    <button type="button" data-jump="mlb_hr">Hitting →</button>
+    <button type="button" data-jump="mlb_qs">Pitching →</button>
+  </div>
+  <div class="table-wrap" role="region" tabindex="0" aria-label="Dynasty rankings, scroll right for stats">
     <table class="rank-table" id="rankTable">
       <thead><tr id="tableHead"></tr></thead>
       <tbody id="tableBody"></tbody>
@@ -403,7 +85,7 @@ html[data-theme="light"] .level-pick-badge { background: #718096; color: #fff; }
     <span id="pageInfo"></span>
     <button id="pageNext">Next →</button>
   </div>
-</div>
+</main>
 
 <div class="player-modal" id="playerModal" aria-hidden="true">
   <div class="player-modal-backdrop" data-close-player-modal></div>
@@ -432,9 +114,9 @@ html[data-theme="light"] .level-pick-badge { background: #718096; color: #fff; }
     // Core
     { key: 'rank',        label: 'Rank',   sticky: 'col-rank',   tdCls: 'col-rank'   },
     { key: 'display_name',label: 'Player', sticky: 'col-player', tdCls: 'col-player left' },
-    { key: 'team',        label: 'Team',   group: true, tdCls: 'left' },
-    { key: 'positions',   label: 'Pos',    tdCls: 'left' },
-    { key: 'owned_by',    label: 'Owner',  tdCls: 'left' },
+    { key: 'positions',   label: 'Pos',    tdCls: 'left col-pos' },
+    { key: 'owned_by',    label: 'Owner',  tdCls: 'left col-owner' },
+    { key: 'team',        label: 'Team',   tdCls: 'left' },
     { key: 'age',         label: 'Age'     },
     { key: 'level',       label: 'Lvl',    tdCls: 'left' },
     { key: 'eta',         label: 'ETA',    tdCls: 'left' },
@@ -457,7 +139,7 @@ html[data-theme="light"] .level-pick-badge { background: #718096; color: #fff; }
     { key: 'st_whip',     label: 'WHIP',               adv: true, statType: 'pit' },
     { key: 'zips_era',    label: 'zERA',               adv: true, statType: 'pit' },
     { key: 'zips_k',      label: 'zK',                 adv: true, statType: 'pit' },
-    // Season stats — batting (MLB primary; MiLB in gold when present)
+    // Season stats — batting (MLB primary; MiLB labeled when present)
     { key: 'mlb_hr',      label: 'HR',     group: true,           statType: 'bat' },
     { key: 'mlb_r',       label: 'R',                             statType: 'bat' },
     { key: 'mlb_rbi',     label: 'RBI',                           statType: 'bat' },
@@ -465,7 +147,7 @@ html[data-theme="light"] .level-pick-badge { background: #718096; color: #fff; }
     { key: 'mlb_ops',     label: 'OPS',                           statType: 'bat' },
     { key: 'mlb_ab',      label: 'AB',                            statType: 'bat' },
     { key: 'mlb_bat_gp',  label: 'GP',                            statType: 'bat' },
-    // Season stats — pitching (MLB primary; MiLB in gold when present)
+    // Season stats — pitching (MLB primary; MiLB labeled when present)
     { key: 'mlb_qs',      label: 'QS',     group: true,           statType: 'pit' },
     { key: 'mlb_k',       label: 'K',                             statType: 'pit' },
     { key: 'mlb_era',     label: 'ERA',                           statType: 'pit' },
@@ -606,7 +288,8 @@ html[data-theme="light"] .level-pick-badge { background: #718096; color: #fff; }
     .then(r => { if (!r.ok) throw new Error('Failed to load rankings'); return r.json(); })
     .then(data => {
       _allRows = data.rankings || [];
-      let meta = `${_allRows.length.toLocaleString()} players · rankings ${data.generated || ''}`;
+      let meta = `${_allRows.length.toLocaleString()} players and picks · Oracle snapshot ${data.generated || 'undated'}`;
+      if (data.source_dates?.ownership) meta += ` · ownership ${data.source_dates.ownership.slice(0, 10)}`;
       if (data.stats_generated) meta += ` · stats as of ${data.stats_generated}`;
       document.getElementById('metaLine').textContent = meta;
       _buildDynFilters(_allRows);
@@ -648,7 +331,15 @@ html[data-theme="light"] .level-pick-badge { background: #718096; color: #fff; }
       if (!(col.tdCls||'').includes('left') && !col.sticky) th.classList.add('right');
       if (col.statType) th.dataset.statType = col.statType;
       th.title = col.description;
-      th.addEventListener('click', () => _onSort(col.key));
+      const button = document.createElement('button');
+      button.type = 'button';
+      if (col.key === 'rank') {
+        th.innerHTML = '<span class="rank-label">Rank</span>';
+        button.setAttribute('aria-label', 'Rank');
+      }
+      button.append(...th.childNodes);
+      button.addEventListener('click', () => _onSort(col.key));
+      th.append(button);
       tr.appendChild(th);
     });
     _updateSortHeaders();
@@ -656,23 +347,26 @@ html[data-theme="light"] .level-pick-badge { background: #718096; color: #fff; }
 
   function _onSort(col) {
     if (_sortCol !== col) { _sortCol = col; _sortDir = _descFirstCols.has(col) ? -1 : 1; }
-    else if (_sortDir === 1) { _sortDir = -1; }
+    else if (_sortDir === (_descFirstCols.has(col) ? -1 : 1)) { _sortDir *= -1; }
     else { _sortCol = 'rank'; _sortDir = 1; }
     _page = 1;
-    _updateSortHeaders();
     _renderTable(_filteredRows());
+    document.querySelector(`#tableHead [data-col="${col}"] button`).focus({ preventScroll: true });
   }
 
   function _updateSortHeaders() {
     document.querySelectorAll('#tableHead th').forEach(th => {
       const a = th.querySelector('.sort-arrow'); if (a) a.remove();
       th.classList.remove('sort-active');
+      th.removeAttribute('aria-sort');
       if (th.dataset.col === _sortCol) {
         th.classList.add('sort-active');
         const sp = document.createElement('span');
         sp.className = 'sort-arrow';
         sp.textContent = _sortDir === 1 ? '↑' : '↓';
-        th.appendChild(sp);
+        th.setAttribute('aria-sort', _sortDir === 1 ? 'ascending' : 'descending');
+        sp.setAttribute('aria-hidden', 'true');
+        th.querySelector('button').appendChild(sp);
       }
     });
   }
@@ -687,7 +381,10 @@ html[data-theme="light"] .level-pick-badge { background: #718096; color: #fff; }
       for (const {player, team} of data.entries) {
         if (player && team) _listed.add(JSON.stringify([_slugify(player), team]));
       }
-      _block.textContent = 'Trade block' + (data.generated ? ' · ' + data.generated : '');
+      if (data.generated) {
+        const meta = document.getElementById('metaLine');
+        meta.textContent += ' · trade block ' + data.generated;
+      }
       _block.disabled = false;
     } catch {
       _block.textContent = 'Trade block unavailable';
@@ -696,6 +393,7 @@ html[data-theme="light"] .level-pick-badge { background: #718096; color: #fff; }
 
   function _applyFilters() {
     _setComparison(false);
+    _tableWrap.scrollLeft = 0;
     _page = 1;
     _renderTable(_filteredRows());
   }
@@ -749,21 +447,19 @@ html[data-theme="light"] .level-pick-badge { background: #718096; color: #fff; }
     const menu    = document.getElementById(menuId);
     const trigger = document.getElementById(triggerId);
     items.forEach(item => {
-      const div = document.createElement('div');
+      const div = document.createElement('label');
       div.className = 'dd-item';
       div.dataset.val = item.value;
       const cb = document.createElement('input');
-      cb.type = 'checkbox'; cb.tabIndex = -1;
+      cb.type = 'checkbox';
       const label = document.createElement('span');
       label.textContent = item.label;
       const cnt = document.createElement('span');
       cnt.className = 'dd-count'; cnt.textContent = item.count;
       div.append(cb, label, cnt);
-      div.addEventListener('click', e => {
-        e.stopPropagation();
-        if (selectedSet.has(item.value)) selectedSet.delete(item.value);
-        else selectedSet.add(item.value);
-        cb.checked = selectedSet.has(item.value);
+      cb.addEventListener('change', () => {
+        if (cb.checked) selectedSet.add(item.value);
+        else selectedSet.delete(item.value);
         div.classList.toggle('checked', cb.checked);
         _updateTriggerLabel(trigger, labelFn());
         onchange();
@@ -778,18 +474,33 @@ html[data-theme="light"] .level-pick-badge { background: #718096; color: #fff; }
   }
 
   function _closeAllDd() {
-    document.querySelectorAll('.dd-menu').forEach(m => m.classList.remove('open'));
+    document.querySelectorAll('.dd-menu').forEach(m => {
+      m.classList.remove('open');
+      m.previousElementSibling.setAttribute('aria-expanded', 'false');
+    });
   }
 
   function _setupDdToggle(triggerId, menuId) {
     const trigger = document.getElementById(triggerId);
     const menu    = document.getElementById(menuId);
     trigger.dataset.default = trigger.textContent;
+    trigger.setAttribute('aria-expanded', 'false');
+    trigger.setAttribute('aria-controls', menuId);
+    menu.addEventListener('click', e => e.stopPropagation());
+    trigger.parentElement.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { _closeAllDd(); trigger.focus(); }
+    });
+    trigger.parentElement.addEventListener('focusout', e => {
+      if (e.relatedTarget && !trigger.parentElement.contains(e.relatedTarget)) _closeAllDd();
+    });
     trigger.addEventListener('click', e => {
       e.stopPropagation();
       const wasOpen = menu.classList.contains('open');
       _closeAllDd();
-      if (!wasOpen) menu.classList.add('open');
+      if (!wasOpen) {
+        menu.classList.add('open');
+        trigger.setAttribute('aria-expanded', 'true');
+      }
     });
   }
 
@@ -859,9 +570,17 @@ html[data-theme="light"] .level-pick-badge { background: #718096; color: #fff; }
     if (_comparing) _toast('Share this page’s URL to share your comparison.');
   });
 
-  function _renderTable(rows) {
+  function _renderTable(rows, keepScroll = false) {
     _renderCols = _visibleCols();
+    if (!_renderCols.some(col => col.key === _sortCol)) {
+      _sortCol = 'rank';
+      _sortDir = 1;
+    }
     _buildHeaders();
+    if (!keepScroll) _tableWrap.scrollTop = 0;
+    for (const button of document.querySelectorAll('[data-jump]')) {
+      button.hidden = !_renderCols.some(col => col.key === button.dataset.jump);
+    }
     const sorted = [...rows].sort((a, b) => {
       let av = a[_sortCol], bv = b[_sortCol];
       if (_numericCols.has(_sortCol)) {
@@ -927,6 +646,17 @@ html[data-theme="light"] .level-pick-badge { background: #718096; color: #fff; }
     }
   }
 
+  document.querySelectorAll('[data-jump]').forEach(button => {
+    button.addEventListener('click', () => {
+      const key = button.dataset.jump;
+      const target = document.querySelector(`#tableHead [data-col="${key}"]`);
+      if (!target) return;
+      const edge = document.querySelector('#tableHead .col-player').getBoundingClientRect().right;
+      _tableWrap.scrollLeft = key === 'owned_by' ? 0
+        : _tableWrap.scrollLeft + target.getBoundingClientRect().left - edge;
+    });
+  });
+
   document.getElementById('pagePrev').addEventListener('click', () => {
     if (_page > 1) { _page--; _renderTable(_filteredRows()); }
   });
@@ -965,13 +695,17 @@ html[data-theme="light"] .level-pick-badge { background: #718096; color: #fff; }
     pinBtn.title = _pinnedNames.has(pinKey) ? 'Unpin row' : 'Pin row for comparison';
     pinBtn.setAttribute('aria-label', 'Pin ' + p.display_name + ' for comparison');
     pinBtn.setAttribute('aria-pressed', String(_pinnedNames.has(pinKey)));
-    pinBtn.textContent = '●';
+    pinBtn.textContent = _pinnedNames.has(pinKey) ? '✓' : '○';
     pinBtn.addEventListener('click', e => {
       e.stopPropagation();
       if (_pinnedNames.has(pinKey)) _pinnedNames.delete(pinKey);
       else _pinnedNames.add(pinKey);
       if (_comparing) _setComparison(_pinnedNames.size > 0);
-      _renderTable(_filteredRows());
+      _renderTable(_filteredRows(), true);
+      if (e.detail === 0) {
+        const row = document.querySelector(`#tableBody tr[data-rank="${p.rank}"] .pin-btn`);
+        (row || document.getElementById('searchInput')).focus();
+      }
     });
     const pinTd = document.createElement('td');
     pinTd.className = 'col-pin';
@@ -1069,18 +803,13 @@ html[data-theme="light"] .level-pick-badge { background: #718096; color: #fff; }
         return _decorateCell(_td(rankWrap), col);
       }
       case 'display_name': {
-        const link = document.createElement('span');
+        const link = document.createElement('button');
+        link.type = 'button';
         link.className = 'player-link';
         link.textContent = p.display_name;
         link.dataset.playerKey = p.name;
         link.tabIndex = 0;
         link.addEventListener('click', () => p.level === 'PICK' ? openPickRow(p) : openPlayer(p.name));
-        link.addEventListener('keydown', e => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            p.level === 'PICK' ? openPickRow(p) : openPlayer(p.name);
-          }
-        });
         return _decorateCell(_td(link), col);
       }
       case 'positions':
@@ -1401,14 +1130,6 @@ html[data-theme="light"] .level-pick-badge { background: #718096; color: #fff; }
   window.addEventListener('keydown',e=>{if(e.key==='Escape')closePlayer();});
   const hash=window.location.hash;
   if (hash.startsWith('#player=')) openPlayer(decodeURIComponent(hash.slice('#player='.length)));
-
-  // ── Sticky legend via IntersectionObserver ────────────────────────────────
-  const tierLegend = document.getElementById('tierLegend');
-  if (tierLegend && 'IntersectionObserver' in window) {
-    new IntersectionObserver(entries => {
-      tierLegend.hidden = entries[0].isIntersecting;
-    }, { threshold: 0 }).observe(document.querySelector('.site-header'));
-  }
 
 })();
 </script>
