@@ -7,7 +7,7 @@
   outline: 2px solid var(--gold);
   outline-offset: 2px;
 }
-[data-tool] :is(.legend-card, .intel-glossary) > summary {
+[data-tool] :is(.legend-card, #scatterDetails) > summary {
   font-weight: 600;
   color: var(--gold);
   font-size: 14px;
@@ -158,19 +158,7 @@
 .chart-block h2 { font-size: 20px; letter-spacing: normal; text-transform: none; color: var(--text); padding: 0; margin-bottom: 12px; border: 0; }
 .scatter-wrap { border-radius: 0; background: var(--bg); }
 .scatter-canvas g:focus-visible circle:first-child { opacity: 1; fill: none; stroke: var(--text); stroke-width: 2px; }
-.intel-glossary { margin-bottom: 10px; border-bottom: 1px solid var(--border); }
-.intel-glossary .help-card, .intel-glossary .card, .intel-card, .team-signal-card {
-  background: transparent;
-  border: 0;
-  border-radius: 0;
-  padding: 8px 0;
-}
-.intel-grid, .team-board-grid { gap: 12px 22px; }
-.team-board-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
-.team-signal-card { border-top: 2px solid var(--text); overflow-wrap: anywhere; }
-.intel-value { font-size: 24px; line-height: 1.2; font-weight: 650; color: var(--text); letter-spacing: normal; }
-.intel-label, .help-title { font-size: 14px; text-transform: none; letter-spacing: normal; }
-.intel-meta, .help-copy, .section-copy { font-size: 14px; }
+.section-copy { font-size: 14px; }
 .bar-label, .bar-meta { white-space: normal; font-size: 13px; }
 .bar-meta { font-size: 12px; }
 .bar-row { grid-template-columns: 185px 1fr 80px; }

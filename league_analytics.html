@@ -8,18 +8,18 @@
 <title>League Analytics — Backyard Dynasty Baseball 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<meta name="description" content="Total Oracle roster value — MLB vs. farm system depth — for all 12 dynasty teams.">
+<meta name="description" content="Total Oracle roster value — MLB and other player values — for all 12 dynasty teams.">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
 <meta property="og:title" content="League Analytics — Backyard Dynasty Baseball 2026">
-<meta property="og:description" content="Total Oracle roster value — MLB vs. farm system depth — for all 12 dynasty teams.">
+<meta property="og:description" content="Total Oracle roster value — MLB and other player values — for all 12 dynasty teams.">
 <meta property="og:url" content="https://baseball.stephenmandella.com/league_analytics.html">
 <meta property="og:image" content="https://baseball.stephenmandella.com/preview_analytics.png">
 <meta name="twitter:image" content="https://baseball.stephenmandella.com/preview_analytics.png">
 <meta property="og:site_name" content="Backyard Dynasty Baseball">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="League Analytics — Backyard Dynasty Baseball 2026">
-<meta name="twitter:description" content="Total Oracle roster value — MLB vs. farm system depth — for all 12 dynasty teams.">
+<meta name="twitter:description" content="Total Oracle roster value — MLB and other player values — for all 12 dynasty teams.">
 <script src="assets/fouc-prevention.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300..900;1,8..60,300..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/theme.css">
@@ -33,7 +33,7 @@
   padding: 40px 40px 60px;
 }
 .chart-block { margin-bottom: 52px; }
-.chart-block h3 {
+.chart-block h2 {
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -140,22 +140,22 @@
 <div class="site-header">
   <div class="eyebrow"><a href="index.html" style="color:inherit;text-decoration:none;">Backyard Dynasty Baseball &nbsp;&#183;&nbsp; 2026 Season</a></div>
   <h1>League Analytics</h1>
-  <p>Oracle roster value by team, split between MLB players and prospects.</p>
+  <p id="valueSnapshot" role="status">Comparing player values from the weekly Oracle rankings.</p>
 </div>
 
-<div class="charts-section">
+<main class="charts-section">
   <div class="chart-block">
-    <h3>Roster value by team</h3>
+    <h2>Roster value by team</h2>
     <div class="bar-list" id="barChart"></div>
     <div class="bar-legend">
-      <span class="bar-legend-item"><span class="leg-dot leg-mlb"></span>MLB roster</span>
-      <span class="bar-legend-item"><span class="leg-dot leg-farm"></span>Farm system</span>
+      <span class="bar-legend-item"><span class="leg-dot leg-mlb"></span>MLB players</span>
+      <span class="bar-legend-item"><span class="leg-dot leg-farm"></span>Other players</span>
     </div>
   </div>
-</div>
+</main>
 
 <div class="site-footer" id="footerEl">
-  Rankings compiled using Oracle composite scores. MLB value = active roster players only. Farm value = minor league players and draft picks.
+  MLB value covers MLB players with a listed position. Other value includes prospects and players without a position. Draft picks are excluded.
 </div>
 
 <div class="tooltip" id="tooltip">
@@ -164,6 +164,7 @@
   <span class="tt-line" id="tt-val"></span>
 </div>
 
+<script src="assets/freshness.js"></script>
 <script src="assets/oracle-public.js"></script>
 <script>
 const barEl  = document.getElementById('barChart');
@@ -211,7 +212,7 @@ function renderBars(teams) {
     row.appendChild(trackDiv);
     row.appendChild(valDiv);
     row.tabIndex = 0;
-    const breakdown = `MLB ${team.mlb_value.toLocaleString()} · Farm ${team.farm_value.toLocaleString()} (${(team.farm_share * 100).toFixed(1)}%)`;
+    const breakdown = `MLB ${team.mlb_value.toLocaleString()} · Other ${team.farm_value.toLocaleString()} (${(team.farm_share * 100).toFixed(1)}%)`;
     row.setAttribute('role', 'img');
     row.setAttribute('aria-label', `${team.oracle_rank}. ${team.team}, ${breakdown}, total ${team.total_value.toLocaleString()}`);
     function showValues() {
@@ -238,11 +239,11 @@ function renderBars(teams) {
 fetchOraclePublic()
   .then(data => {
     renderBars(data.teams || []);
-    document.getElementById('footerEl').textContent =
-      `Last updated: ${formatOracleDate(data.generated_at || data.generated)} · Snapshot ${formatOracleDate(data.snapshot_date)}.`;
+    document.getElementById('valueSnapshot').textContent = oracleSnapshotLabel(data);
   })
-  .catch(err => {
-    barEl.innerHTML = `<div class="state-msg">Could not load Oracle public data. (${escHtml(err.message)})</div>`;
+  .catch(() => {
+    document.querySelector('.charts-section').hidden = true;
+    document.getElementById('valueSnapshot').textContent = 'Roster values are currently unavailable.';
   });
 </script>
 <script src="assets/feedback.js"></script>

@@ -186,7 +186,7 @@ thead th.th-rank { width: 40px; }
 
 tr { border-bottom: 1px solid var(--depth-row-border); }
 tr:hover { background: var(--depth-hover-bg); }
-tbody tr[data-team-slug] { scroll-margin-top: 94px; }
+.mobile-team, tbody tr[data-team-slug] { scroll-margin-top: 94px; }
 tbody tr.team-target {
   background: var(--depth-target-bg);
   outline: 1px solid var(--depth-target-border);
@@ -891,10 +891,13 @@ tbody tr.team-target {
       .find((row) => rowTeamSlug(row) === targetSlug);
     if (!targetRow) return;
 
-    targetRow.classList.add('team-target');
+    const mobile = document.getElementById(`mobile-${targetSlug}`);
+    const target = mobile?.getClientRects().length ? mobile : targetRow;
+    if (target === mobile) mobile.open = true;
+    target.classList.add('team-target');
     window.requestAnimationFrame(() => {
-      targetRow.scrollIntoView({ block: 'start', behavior: 'auto' });
-      targetRow.focus({ preventScroll: true });
+      target.scrollIntoView({ block: 'start', behavior: 'auto' });
+      (target.querySelector('summary') || target).focus({ preventScroll: true });
     });
   };
 

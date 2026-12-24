@@ -43,7 +43,6 @@
     { label: "League", items: [
       ["Team Intel", "team_intel.html"],
       ["League Analytics", "league_analytics.html"],
-      ["Win Window", "win_window.html"],
       ["Franchise History", "franchise_history.html"],
       ["Rules", "rules.html"],
       ["Polls", "polls.html"],

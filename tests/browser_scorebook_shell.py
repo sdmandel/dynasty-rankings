@@ -52,6 +52,7 @@ def main():
             row.press("Escape")
             assert not page.locator("#tooltip").is_visible()
             page.goto(BASE + "win_window.html")
+            page.wait_for_url(BASE + "team_intel.html")
             page.wait_for_function("document.querySelectorAll('#ageRows tr').length === 12")
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
             if width < 620:

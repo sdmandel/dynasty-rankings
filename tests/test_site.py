@@ -422,9 +422,9 @@ def test_team_intel_table_links_and_bar_metadata_are_visible() -> None:
     html = _read(ROOT / "team_intel.html")
     assert "function rosterDepthLink(teamName" in html
     assert '<td>${rosterDepthLink(team.team)}</td>' in html
-    assert 'href="${rosterDepthHref(row.team)}"' in html
+    assert "row.href = rosterDepthHref(t.name)" in html
     assert "Avg age:" in html
-    assert "Scatter move: no prior oracle snapshot" in html
+    assert "No previous ranking" in html
 
 
 def test_prospects_desk_opens_shared_player_modal() -> None:
@@ -576,7 +576,7 @@ def test_shared_shell_exposes_accessible_grouped_navigation() -> None:
         "index.html", "standings.html", "transactions.html", "team_intel.html",
         "franchise_history.html", "rules.html", "roster_depth.html", "prospects.html",
         "closers.html", "power_rankings.html", "dynasty_rankings.html", "feed.html",
-        "league_analytics.html", "win_window.html", "polls.html",
+        "league_analytics.html", "polls.html",
     ):
         assert destination in shell_js
     assert 'nav.setAttribute("aria-label", "Site navigation")' in shell_js
@@ -938,7 +938,7 @@ def test_roster_depth_supports_team_deep_links() -> None:
     html = _read(ROOT / "roster_depth.html")
     assert "const scrollToLinkedTeam = () =>" in html
     assert "new URLSearchParams(window.location.search).get('team')" in html
-    assert "targetRow.scrollIntoView({ block: 'start', behavior: 'auto' });" in html
+    assert "target.scrollIntoView({ block: 'start', behavior: 'auto' });" in html
     assert "tbody tr.team-target" in html
 
 
