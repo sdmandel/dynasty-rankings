@@ -54,8 +54,6 @@ def build_home_preview(site_root: Path = ROOT) -> dict:
                 "previous_total_value": team.get("scatter_move", {}).get("previous_total_value"),
                 "age_delta": team.get("scatter_move", {}).get("age_delta"),
                 "value_delta": team.get("scatter_move", {}).get("value_delta"),
-                "previous_quadrant": team.get("scatter_move", {}).get("previous_quadrant"),
-                "current_quadrant": team.get("scatter_move", {}).get("current_quadrant"),
             },
         }
         for team in oracle.get("teams", [])

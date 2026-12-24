@@ -15,9 +15,7 @@ TARGET_FILES = [
     "prospects.json",
     "franchises.json",
     "managers.json",
-    "league_intelligence.json",
     "standings.json",
-    "rivalries.json",
     "rules.json",
     "weekly_player_heat.json",
 ]

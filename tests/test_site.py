@@ -672,83 +672,33 @@ def test_feed_schema() -> None:
             assert key in first
 
 
-def test_rivalries_schema() -> None:
-    data = json.loads(_read(ROOT / "data" / "rivalries.json"))
-    assert "generated" in data
-    assert "teams" in data and isinstance(data["teams"], list)
-    assert "leaders" in data and isinstance(data["leaders"], list)
-    if data["teams"]:
-        first = data["teams"][0]
-        for key in ("team", "rivals"):
-            assert key in first
-        if first["rivals"]:
-            rival = first["rivals"][0]
-            for key in (
-                "rival_team",
-                "rivalry_score",
-                "finish_proximity_score",
-                "category_similarity_score",
-                "points_stolen_score",
-                "tags",
-            ):
-                assert key in rival
+def test_retired_advice_is_absent_from_public_data_and_indexes() -> None:
+    for retired in ("league_intelligence.json", "rivalries.json"):
+        assert not (ROOT / "data" / retired).exists()
+        for index in ("llms.txt", "data/site_manifest.json", "scripts/normalize_team_names.py"):
+            assert retired not in _read(ROOT / index)
 
 
-def test_league_intelligence_schema() -> None:
-    data = json.loads(_read(ROOT / "data" / "league_intelligence.json"))
-    assert "generated" in data
-    assert "snapshot_date" in data
-    assert "teams" in data and isinstance(data["teams"], list)
-    for key in ("contention", "luck", "volatility"):
-        assert key in data and isinstance(data[key], list)
-    if data["teams"]:
-        first = data["teams"][0]
-        for key in ("team", "tier", "points_back", "reachable_points", "tight_categories", "luck", "volatility"):
-            assert key in first
-
-
-def test_oracle_public_pressure_and_trend_schema() -> None:
-    data = json.loads(_read(ROOT / "data" / "oracle_public.json"))
-    assert "generated" in data
-    assert "season" in data
-    assert "snapshot_date" in data
-    assert "sources" in data and isinstance(data["sources"], dict)
-    assert "teams" in data and isinstance(data["teams"], list)
-    assert data["teams"], "oracle_public has no teams"
-    first = data["teams"][0]
-    for key in (
-        "team",
-        "oracle_rank",
-        "standings_rank",
-        "total_value",
-        "mlb_value",
-        "farm_value",
-        "avg_age",
-        "public_archetypes",
-        "pressure",
-        "trade_needs",
-        "trend",
-    ):
-        assert key in first, f"oracle_public team missing {key}"
-    assert isinstance(first["public_archetypes"], list)
-    assert isinstance(first["trade_needs"], list)
-    for key in ("score", "gain_target", "loss_risk", "summary"):
-        assert key in first["pressure"], f"oracle_public pressure missing {key}"
-    for key in ("pts_change", "stock", "summary"):
-        assert key in first["trend"], f"oracle_public trend missing {key}"
-
-
-def test_every_oracle_team_has_complete_contract() -> None:
-    teams = json.loads(_read(ROOT / "data/oracle_public.json"))["teams"]
-    assert teams
-    for team in teams:
-        assert {"team", "oracle_rank", "standings_rank", "total_value", "mlb_value",
-                "farm_value", "avg_age", "contention_tier", "public_archetypes",
-                "pressure", "trade_needs", "trend"} <= team.keys(), team.get("team")
-        assert {"score", "gain_target", "loss_risk", "summary"} <= team["pressure"].keys()
-        assert {"pts_change", "stock", "summary"} <= team["trend"].keys()
-        assert isinstance(team["public_archetypes"], list)
-        assert isinstance(team["trade_needs"], list)
+def test_oracle_and_home_preview_show_the_same_12_rosters() -> None:
+    data = json.loads(_read(ROOT / "data/oracle_public.json"))
+    registry = json.loads(_read(ROOT / "data/team_registry.json"))["teams"]
+    preview = json.loads(_read(ROOT / "data/home_preview.json"))["oracle_teams"]
+    teams = data["teams"]
+    assert data["snapshot_date"] == data["generated"]
+    assert int(data["snapshot_date"][:4]) == data["season"]
+    assert len(preview) == len(teams) == len(registry) == 12
+    assert {t["team"] for t in teams} == {r["display_name"] for r in registry}
+    assert sorted(t["oracle_rank"] for t in teams) == list(range(1, 13))
+    assert sorted(t["standings_rank"] for t in teams) == list(range(1, 13))
+    for team, home in zip(teams, preview):
+        assert set(team) == {"team", "oracle_rank", "standings_rank", "total_value",
+                            "mlb_value", "farm_value", "avg_age", "farm_share", "scatter_move"}
+        assert set(team["scatter_move"]) == {
+            "previous_avg_age", "previous_total_value", "age_delta", "value_delta"
+        }
+        assert round(team["mlb_value"] + team["farm_value"], 1) == team["total_value"]
+        assert team["avg_age"] > 0 and team["total_value"] > 0
+        assert home == {k: v for k, v in team.items() if k not in {"standings_rank", "farm_share"}}
 
 
 def test_home_preview_schema_and_freshness() -> None:
@@ -901,15 +851,10 @@ def test_oracle_public_schema() -> None:
             "mlb_value",
             "farm_value",
             "avg_age",
-            "contention_tier",
-            "public_archetypes",
-            "pressure",
-            "trade_needs",
-            "trend",
+            "farm_share",
+            "scatter_move",
         ):
             assert key in first, f"oracle_public team missing {key}"
-        assert isinstance(first["public_archetypes"], list)
-        assert isinstance(first["trade_needs"], list)
 
 
 def test_feedback_js_uses_no_login_issue_endpoint() -> None:
