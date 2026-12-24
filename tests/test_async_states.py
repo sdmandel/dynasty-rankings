@@ -17,10 +17,9 @@ def test_feed_exposes_accessible_async_states_and_retry() -> None:
     assert "No events match this filter." in html
 
 
-def test_rivalries_exposes_accessible_async_states_and_retry() -> None:
+def test_retired_rivalries_redirects_to_standings() -> None:
     html = page("rivalries.html")
-    assert 'id="loadingMsg" class="state-msg" role="status" aria-live="polite"' in html
-    assert "function loadRivalries()" in html
-    assert "status.setAttribute('role','alert')" in html
-    assert 'type="button" onclick="loadRivalries()">Retry loading rivalries</button>' in html
-    assert "No team rivalry matchups are available in this snapshot." in html
+    assert 'http-equiv="refresh" content="0; url=standings.html"' in html
+    assert 'href="standings.html"' in html
+    assert 'rivalries.json' not in html
+    assert 'rivalries.html' not in page("assets/site-shell.js")

@@ -576,7 +576,7 @@ def test_shared_shell_exposes_accessible_grouped_navigation() -> None:
         "index.html", "standings.html", "transactions.html", "team_intel.html",
         "franchise_history.html", "rules.html", "roster_depth.html", "prospects.html",
         "closers.html", "power_rankings.html", "dynasty_rankings.html", "feed.html",
-        "league_analytics.html", "win_window.html", "rivalries.html", "polls.html",
+        "league_analytics.html", "win_window.html", "polls.html",
     ):
         assert destination in shell_js
     assert 'nav.setAttribute("aria-label", "Site navigation")' in shell_js
